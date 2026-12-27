@@ -8,7 +8,7 @@ import { checkpointEnds, getState, getToday, setBlockDone, shortCheckpoint, togg
 export default function Checkpoint({ id }: { id: string }) {
   const s = useApp(), day = plan.days.find((d) => d.checkpoint?.id === id), cp = day?.checkpoint, run = cp && s.checkpoints[cp.id];
   const now = useNow(!!run);
-  useToday();
+  const today = useToday();
   if (!day || !cp) return <NotFound what="checkpoint" />;
   // On a minimum day only part of it is taken, with its own clock and its own score.
   const offer = run ? null : shortCheckpoint(cp.id), short = run ? run.short : offer;
@@ -34,7 +34,8 @@ export default function Checkpoint({ id }: { id: string }) {
     const it = shortCheckpoint(cp!.id);
     if (it) update((st) => ({ ...st, minimum: { ...st.minimum, [it.key]: getToday() } }));
   }
-  const next = plan.days[day.day], hasSecondPass = !!next?.reteach;
+  // It is about the day after it is taken, wherever that is. After the last day nothing can follow.
+  const hasSecondPass = !!plan.days[day.day]?.reteach && (run?.date ?? today) < plan.end;
   return (
     <Page className="narrow" title={cp.title} above={<a href="#/">Today</a>}
       lead={!run ? `${short ? 'Short version for a minimum day: ' : ''}${plural(problems.length, 'problem')}, ${minutes} minutes, no notes. The clock keeps running if you leave the page.` : live ? 'Skip a stuck one and come back. Hints and solutions stay locked until the end.' : undefined}

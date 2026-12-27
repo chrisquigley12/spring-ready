@@ -77,6 +77,13 @@ function Work({ meta }: { meta: ProblemMetaT }) {
   );
 }
 
+/** Keeps the keyboard where the work is when the control that was used goes away. */
+const focusOn = (selector: string) => requestAnimationFrame(() => {
+  const el = document.querySelector<HTMLElement>(selector);
+  if (el && !el.matches('button')) el.tabIndex = -1;
+  el?.focus({ preventScroll: true });
+});
+
 function solved(meta: ProblemMetaT) {
   const log = getState().problems[meta.id] ?? blankProblem();
   if (!log.recorded) recordSolve(meta.id, outcomeOf(log));
@@ -112,6 +119,7 @@ function WriteBox({ meta, body, log }: { meta: ProblemMetaT; body: ProblemBody; 
       body: `Your code isn't on this page, so it can't check. Say yes only if you wrote the solution yourself and ran ${testClass ?? 'the tests'} with no failures. ${checkpointOf(meta.id) ? 'It counts toward your checkpoint score.' : 'It is recorded as solved, and the solution opens.'}`,
     })) return;
     solved(meta);
+    focusOn('.result');
   };
   if (meta.runner === 'python') return (
     <>
@@ -187,23 +195,25 @@ function Ladder({ meta, body, log, now, timed }: { meta: ProblemMetaT; body: Pro
   const { id } = meta;
   if (timed) return <section className="ladder"><h2>Hints and solution</h2><p className="muted locked"><Icon name="lock" />These open when the checkpoint ends.</p></section>;
   const tried = hasAttempt(meta, log, body.starter), open = tried || log.tried || log.recorded, left = stuckLeft(log, now);
-  const openHint = (n: number) => patchProblem(id, { hints: n });
+  const openHint = (n: number) => { patchProblem(id, { hints: n }); focusOn(`.rungs li:nth-child(${n}) h3`); };
+  const tryNow = () => { patchProblem(id, { tried: true }); focusOn('.rungs button:not(:disabled)'); };
   const openSolution = async () => {
     if (!log.recorded && !await confirm({ title: 'Open the solution?', body: "This records the problem as read, not solved, and adds it to tomorrow's review.", action: 'Open the solution' })) return;
     patchProblem(id, { solution: true });
     if (!log.recorded) recordSolve(id, 'read');
+    focusOn('.rungs li:last-child h3');
   };
   const early = async () => {
-    if (await confirm({ title: 'Did you try for 10 minutes?', body: 'Only say yes if you worked on it away from this page, on paper or in IntelliJ.', action: 'Yes, I tried' })) patchProblem(id, { tried: true });
+    if (await confirm({ title: 'Did you try for 10 minutes?', body: 'Only say yes if you worked on it away from this page, on paper or in IntelliJ.', action: 'Yes, I tried' })) tryNow();
   };
   return (
     <section className="ladder"><h2>Hints and solution</h2>
       {!open && <div className="gate">
         <p className="muted">{meta.type === 'write' ? 'They open once you have written some code of your own.' : 'They open once you have checked a real answer to every question.'} Stuck before that? Give it 10 honest minutes.</p>
         <div className="row">
-          {left === null ? <button className="btn" onClick={() => patchProblem(id, { stuckAt: Date.now() })}><Icon name="today" />Start 10 minutes</button>
+          {left === null ? <button className="btn" onClick={() => { patchProblem(id, { stuckAt: Date.now() }); focusOn('.gate .time'); }}><Icon name="today" />Start 10 minutes</button>
             : left > 0 ? <span className="num time" role="timer">{clock(Math.ceil(left / 1000))} left</span> : null}
-          {left !== null && <button className="btn" disabled={left > 0} onClick={() => patchProblem(id, { tried: true })}>I tried for 10 minutes</button>}
+          {left !== null && <button className="btn" disabled={left > 0} onClick={tryNow}>I tried for 10 minutes</button>}
           {left !== 0 && <button className="link" onClick={early}>I already tried elsewhere</button>}
         </div></div>}
       <ol className="rungs">
@@ -224,6 +234,7 @@ function Result({ meta, log }: { meta: ProblemMetaT; log: ProblemLog }) {
   const again = () => {
     const before = log;
     patchProblem(meta.id, { ...blankProblem(), solves: log.solves });
+    focusOn('.attempt');
     toast('Cleared. Solve it again from a blank page.', { label: 'Undo', run: () => patchProblem(meta.id, before) });
   };
   return (

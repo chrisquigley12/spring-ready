@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { shortDate } from '../lib/dates.ts';
-import { dayNumber, streak } from '../lib/plan.ts';
+import { dayNumber, effectivePlan, streak } from '../lib/plan.ts';
 import { applicationsSent, checkpointResults, hoursByArea, neetcodeCount, solveCounts, verdict } from '../lib/progress.ts';
 import { retention } from '../lib/scheduler.ts';
 import { Page } from '../ui/bits.tsx';
@@ -11,9 +11,11 @@ import { VERDICTS } from './today.tsx';
 const h = (min: number) => (min / 60).toFixed(1).replace(/\.0$/, '');
 
 export default function Progress() {
-  const s = useApp(), today = useToday(), v = verdict(plan, s, today), hours = hoursByArea(plan, s, today), n = dayNumber(plan, today);
+  const s = useApp(), today = useToday(), v = verdict(plan, s, today), hours = hoursByArea(plan, s, today), n = dayNumber(plan, today), eff = effectivePlan(plan, s, today);
   const c = solveCounts(core.problems, s), kept = retention(s), results = checkpointResults(plan, s), max = Math.max(...hours.map((r) => r.planned), 1);
   const sum = (k: 'done' | 'plannedSoFar' | 'planned') => hours.reduce((t, r) => t + r[k], 0);
+  // Where each checkpoint is now, by the day it was written for.
+  const planned = new Map(plan.days.flatMap((d) => { const at = eff.days.find((x) => x.date >= today && x.blocks.some((b) => b.action === 'checkpoint' && d.blocks.some((w) => w.id === b.id))); return d.checkpoint && at ? [[d.day, at.day] as const] : []; }));
   const checkins = Object.entries(s.checkins).filter(([, x]) => x.confidence).sort();
   const stat = (label: string, value: ReactNode, more?: ReactNode) => <div><dt>{label}</dt><dd className="num">{value}</dd>{more && <dd className="more">{more}</dd>}</div>;
   return (
@@ -35,7 +37,7 @@ export default function Progress() {
         <p className="muted small">The bar is the whole plan, the filled part is done, and the mark is where the plan is today.</p></section>
       <section className="section"><h2>Checkpoints</h2>
         <ul className="plain rows">{plan.days.filter((d) => d.checkpoint).map((d) => { const r = results.find((x) => x.id === d.checkpoint!.id); return (
-          <li key={d.day}><a href={`#/checkpoint/${d.checkpoint!.id}`}>{d.checkpoint!.title}</a><span className="num">{r ? `${r.points} of ${r.of}, ${r.weak ? 'below' : 'reached'} the mark of ${r.pass}${r.short ? ', short version' : ''}` : <span className="muted">Day {d.day}</span>}</span></li>); })}</ul></section>
+          <li key={d.day}><a href={`#/checkpoint/${d.checkpoint!.id}`}>{d.checkpoint!.title}</a><span className="num">{r ? `${r.points} of ${r.of}, ${r.weak ? 'below' : 'reached'} the mark of ${r.pass}${r.short ? ', short version' : ''}` : <span className="muted">{planned.has(d.day) ? `Day ${planned.get(d.day)}` : 'No longer fits'}</span>}</span></li>); })}</ul></section>
       {checkins.length > 0 && <section className="section"><h2>Confidence</h2><ol className="plain dots">{checkins.map(([d, x]) => <li key={d}><span className="dot-col" aria-hidden="true">{[5, 4, 3, 2, 1].map((k) => <i key={k} className={k <= x.confidence ? 'on' : ''} />)}</span><span className="num">{shortDate(d)}</span><span className="sr">: {x.confidence} of 5</span></li>)}</ol></section>}
     </Page>
   );

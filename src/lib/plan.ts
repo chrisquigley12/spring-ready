@@ -1,8 +1,9 @@
 /**
  * Works out what each day really holds, from the written plan and what has been done.
  *
- * Essential Java is one sequence. Each day takes from the front of it whatever fits, never something
- * from a later day, so missed work pushes later topics back instead of being skipped or jumped over.
+ * Essential Java is one sequence, checkpoints included. Each day takes from the front of it whatever fits,
+ * never something from a later day, so missed work pushes later topics back instead of being skipped or
+ * jumped over, and a checkpoint never comes before what it tests.
  * What no longer fits by the last day falls off the end and is listed.
  *
  * Everything is recomputed from dated records, and only records from before a day can change that day.
@@ -20,7 +21,7 @@ export interface Move { block: BlockT; from: number; to: number; reason: string 
 export type DropKind = 'missed' | 'minimum' | 'no-room' | 'late-start' | 'replaced' | 'order';
 export interface Drop { block: BlockT; day: number; kind: DropKind; reason: string }
 /** What a second pass took out of the plan. Still on the site, no longer scheduled. */
-export interface Swap { day: number; title: string; lessons: string[]; problems: string[] }
+export interface Swap { /** The day the second pass starts. */ day: number; title: string; lessons: string[]; problems: string[] }
 export interface CheckpointResult {
   id: string; title: string; day: number; points: number; of: number; pass: number; weak: boolean; declined: boolean;
   /** Taken as the minimum-day version, with only some of the problems. */
@@ -110,7 +111,8 @@ interface Unit {
   order: number;
   kind: 'java' | 'checkpoint' | 'over' | 'other';
 }
-const SETUP = -3, CHECK = -2, OVER = -1;
+/** Setup, and going over a checkpoint already taken, come before the rest of the sequence. */
+const SETUP = -2, OVER = -1;
 
 export function effectivePlan(plan: PlanT, state: State, today: Iso): EffPlan {
   const offset = offsetOn(plan, state, today), total = plan.days.length, last = total - offset;
@@ -158,8 +160,8 @@ export function effectivePlan(plan: PlanT, state: State, today: Iso): EffPlan {
         const at = order.get(block.id)!;
         if (!isJava(block)) add({ block, k, order: at, kind: 'other' });
         else if (block === cp) add({ block, k, order: at, kind: 'checkpoint' });
-        // Going over a checkpoint follows it: right away once it is taken, behind it while it waits.
-        else if (cp) add({ block, k, order: doneBy(cp, k, cut) || scheduled.has(cp.id) ? OVER : at, kind: 'over' });
+        // Going over a checkpoint follows it: behind it while it waits, first thing once it is taken.
+        else if (cp) add({ block, k, order: doneBy(cp, k, cut) ? OVER : at, kind: 'over' });
         else add({ block, k, order: block.id === setup ? SETUP : at, kind: 'java' });
       }
       for (const b of secondPass(k, cut)?.extra ?? []) add({ block: { ...b, id: `${b.id}-again`, priority: 1 }, k, order: order.get(b.id)! + 0.5, kind: 'java' });
@@ -167,11 +169,9 @@ export function effectivePlan(plan: PlanT, state: State, today: Iso): EffPlan {
     return out.sort((a, b) => a.order - b.order);
   };
 
-  /** Going over a checkpoint needs the checkpoint first. */
-  const overReady = (u: Unit, chosen: Unit[], cut: Iso) => {
-    const cp = plan.days[u.k - 1].blocks.find((b) => b.action === 'checkpoint')!;
-    return doneBy(cp, u.k, cut) || scheduled.has(cp.id) || chosen.some((c) => c.block.id === cp.id);
-  };
+  /** Second-pass blocks that made it into a day, with the first day they did. The rest of the swap never happened. */
+  const placed = new Map<string, number>();
+  const asWritten = (b: BlockT) => placed.has(b.id) ? b : plan.days.flatMap((d) => d.blocks).find((x) => x.id === b.id) ?? b;
 
   /** A title and a reason that match what the day holds now, not what was written for that date. */
   const describe = (own: number, chosen: Unit[], blocks: Planned[], cut: Iso) => {
@@ -220,11 +220,6 @@ export function effectivePlan(plan: PlanT, state: State, today: Iso): EffPlan {
     const past = date < today, cut = past ? date : today;
     const written = blocksOf(own, cut), at = new Map(written.map((b, i) => [b.id, i]));
     const queue = waiting(own, cut), chosen: Unit[] = [];
-    const ownCheck = queue.find((u) => u.kind === 'checkpoint' && u.k === own);
-    if (ownCheck) ownCheck.order = CHECK; // checkpoints stay on their date
-    const ownOver = queue.find((u) => u.kind === 'over' && u.k === own);
-    if (ownCheck && ownOver) ownOver.order = OVER;
-    queue.sort((a, b) => a.order - b.order || a.k - b.k);
 
     const kept = written.filter((b) => isDeckBlock(b) || (b.priority === 1 && !isJava(b)) || doneBy(b, own, cut));
     let used = sum(kept);
@@ -233,29 +228,30 @@ export function effectivePlan(plan: PlanT, state: State, today: Iso): EffPlan {
     let open = true;
     for (const u of queue) {
       if (kept.some((b) => b.id === u.block.id)) continue;
-      // On the last day a missed checkpoint could no longer change anything.
-      const tooLate = u.kind === 'checkpoint' && u.k !== own && n === total;
-      const inLine = u.kind === 'java' || (u.kind === 'checkpoint' && u.order >= 0);
-      const ready = inLine ? open && !tooLate : u.kind !== 'over' || overReady(u, chosen, cut);
-      if (ready && take(u)) continue;
+      const inLine = u.kind !== 'other';
+      if ((open || !inLine) && take(u)) continue;
       left.push(u);
       // Nothing later in the sequence may jump ahead of what didn't fit.
-      if (inLine && !tooLate) open = false;
+      if (inLine) open = false;
     }
 
     const extras = written.filter((b) => b.priority > 1 && !kept.includes(b));
-    const early = extras.filter((b) => isJava(b) && left.some((u) => u.kind === 'java' && u.order < order.get(b.id)!));
+    const early = extras.filter((b) => isJava(b) && left.some((u) => u.kind !== 'other' && u.order < order.get(b.id)!));
     const optional = extras.filter((b) => !early.includes(b));
-    const replaced = giveUp(optional, used + sum(optional) - FULL_DAY);
+    const out = giveUp(optional, used + sum(optional) - FULL_DAY);
 
     const rows: { b: Planned; o: number }[] = [
       ...chosen.map((u) => ({ b: u.k === own ? u.block : { ...u.block, from: u.k + offset }, o: u.kind === 'other' ? 900 : u.order })),
-      ...[...kept, ...optional.filter((b) => !replaced.includes(b))].map((b) => ({ b, o: isJava(b) ? order.get(b.id)! : 1000 + at.get(b.id)! })),
+      ...[...kept, ...optional.filter((b) => !out.includes(b))].map((b) => ({ b, o: isJava(b) ? order.get(b.id)! : 1000 + at.get(b.id)! })),
     ];
     const blocks = rows.sort((a, b) => a.o - b.o).map((r) => r.b);
 
+    for (const k of new Set([own, ...chosen.map((u) => u.k)])) for (const b of secondPass(k, cut)?.swap ?? []) if (blocks.some((x) => x.id === b.id) && !placed.has(b.id)) placed.set(b.id, n);
+    // What gave way is named as it was written, unless its second pass had already started.
+    const replaced = out.map(asWritten), skipped = early.map(asWritten);
+
     const pass = secondPass(own, cut), lead = chosen.find((u) => u.kind !== 'over');
-    const second = [...new Set(chosen.map((u) => u.k))].map((k) => secondPass(k, cut)).find((p) => p && chosen.some((u) => [...p.swap, ...p.extra].some((b) => b.id === u.block.id || `${b.id}-again` === u.block.id)));
+    const second = [...new Set(chosen.map((u) => u.k))].map((k) => secondPass(k, cut)).find((p) => p && chosen.some((u) => p.re.blocks.some((b) => b.id === u.block.id || `${b.id}-again` === u.block.id)));
     const day: EffDay = {
       day: n, date, content, blocks, replaced, weeklyReview: written.some((b) => b.action === 'weekly'),
       reteach: second?.result ?? (pass?.result.declined ? pass.result : null), minimum: minimumFor(own, lead, cut), ...describe(own, chosen, blocks, cut),
@@ -268,40 +264,42 @@ export function effectivePlan(plan: PlanT, state: State, today: Iso): EffPlan {
       const small = !!when && when < today;
       for (const b of extras) if (!doneBy(b, own, today)) {
         if (small) drop(b, n, 'minimum', `Day ${n} was a minimum day, so the rest was let go.`);
-        else if (replaced.includes(b)) drop(b, n, 'replaced', `Made room on Day ${n} for essential work.`);
-        else if (early.includes(b)) drop(b, n, 'order', 'Skipped, because the Java it builds on was not done yet.');
+        else if (out.includes(b)) drop(asWritten(b), n, 'replaced', `Made room on Day ${n} for essential work.`);
+        else if (early.includes(b)) drop(asWritten(b), n, 'order', 'Skipped, because the Java it builds on was not done yet.');
         else drop(b, n, 'missed', `Not done on Day ${n}. Lower priority, so it isn't carried over.`);
       }
       if (small && lead) for (const b of blocksOf(lead.k, cut)) if (b.priority === 1 && !isDeckBlock(b) && !doneBy(b, lead.k, today)) drop(b, lead.k + offset, 'minimum', `Day ${n} was a minimum day, so the rest was let go.`);
     } else {
       const names = chosen.filter((u) => u.k !== own).map((u) => `"${u.block.title}"`).join(' and ');
       for (const b of replaced) drop(b, n, 'replaced', `Made room on Day ${n} for ${names || 'essential work'}.`);
-      for (const b of early) drop(b, n, 'order', 'Skipped, because the Java it builds on now comes later.');
+      for (const b of skipped) drop(b, n, 'order', 'Skipped, because the Java it builds on now comes later.');
       for (const b of kept) scheduled.set(b.id, n);
       for (const u of chosen) {
         scheduled.set(u.block.id, n);
         const from = u.k + offset;
         if (from === n) continue;
         const reason = u.block.id.endsWith('-again') ? `${secondPass(u.k, cut)!.result.title} was taken late and showed gaps.`
-          : days[from - 1].date < today ? `Not done on Day ${from}.` : 'Moved back so earlier topics come first.';
+          // It was on that day and wasn't done, or that day never got to it.
+          : days[from - 1].date < today && days[from - 1].blocks.some((b) => b.id === u.block.id) ? `Not done on Day ${from}.`
+            : u.kind === 'checkpoint' ? 'It comes after the topics it tests.' : u.kind === 'over' ? 'It follows the checkpoint.' : 'Moved back so earlier topics come first.';
         moves.push({ block: u.block, from, to: n, reason });
       }
     }
   }
 
-  for (const u of waiting(last, today)) drop(u.block, u.k + offset, 'no-room', u.kind === 'checkpoint'
-    ? 'No day is left where its result could still change the plan. You can take it any time.'
+  for (const u of waiting(last, today)) drop(asWritten(u.block), u.k + offset, 'no-room', u.kind === 'checkpoint'
+    ? 'The days left are full with what it tests. You can still take it any time.'
     : `The days left are full with earlier work. Open Day ${u.k + offset} to do it anyway.`);
   const early = offset === 1 ? 'a day' : `${offset} days`, tail = offset === 1 ? 'day' : `${offset} days`;
   for (const d of plan.days.slice(last)) for (const b of d.blocks) if (!isDeckBlock(b)) drop(b, d.day, 'late-start', `You started ${early} in, so the plan's last ${tail} no longer fit.`);
 
   const swaps: Swap[] = [], lessonsAhead = new Set<string>();
   for (let k = 1; k <= last; k++) {
-    const pass = secondPass(k, today);
-    if (pass?.swap.length) {
-      const old = plan.days[k - 1].blocks.filter((b) => pass.swap.some((r) => r.id === b.id)), now = blocksOf(k, today);
+    const pass = secondPass(k, today), swapped = pass?.swap.filter((b) => placed.has(b.id)) ?? [];
+    if (pass && swapped.length) {
+      const old = plan.days[k - 1].blocks.filter((b) => swapped.some((r) => r.id === b.id)), now = plan.days[k - 1].blocks.map((b) => swapped.find((r) => r.id === b.id) ?? b);
       const gone = (key: 'lessons' | 'problems') => [...new Set(old.flatMap((b) => b[key]))].filter((id) => !now.some((b) => b[key].includes(id)));
-      swaps.push({ day: k + offset, title: pass.result.title, lessons: gone('lessons'), problems: gone('problems') });
+      swaps.push({ day: Math.min(...swapped.map((b) => placed.get(b.id)!)), title: pass.result.title, lessons: gone('lessons'), problems: gone('problems') });
     }
     for (const b of blocksOf(k, today)) {
       const to = scheduled.get(b.id);

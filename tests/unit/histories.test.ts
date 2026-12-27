@@ -10,8 +10,9 @@ const plan = JSON.parse(readFileSync('content/plan.json', 'utf8')) as PlanT;
 const all = plan.days.flatMap((d) => d.blocks.map((b) => ({ b, day: d.day, over: !!d.checkpoint && b.area === 'cs61b' && b.action !== 'checkpoint' })));
 const place = new Map(all.map((x, i) => [x.b.id, i]));
 const deck = (b: BlockT) => b.area === 'review';
-/** Essential Java that teaches something: not a checkpoint, and not going over one. */
-const learning = all.filter((x) => x.b.area === 'cs61b' && x.b.priority === 1 && x.b.action !== 'checkpoint' && !x.over).map((x) => x.b.id);
+/** All essential Java, checkpoints and going over them included. One sequence, in written order. */
+const sequence = all.filter((x) => x.b.area === 'cs61b' && x.b.priority === 1);
+const checks = plan.days.filter((d) => d.checkpoint).map((d) => ({ d, id: d.blocks.find((b) => b.action === 'checkpoint')!.id, over: d.blocks.find((b) => b.area === 'cs61b' && b.action !== 'checkpoint')!.id, cp: d.checkpoint!.id }));
 
 /** Small seeded generator, so a failure can be repeated. */
 function random(seed: number) {
@@ -65,11 +66,28 @@ function check(s: State, n: number) {
   expect(where.size, 'no block twice').toBe(ahead.flatMap((d) => d.blocks).length);
 
   // Essential Java runs in written order, and nothing runs while something before it has no day.
+  // Going over a checkpoint that was already taken comes first, so only then may it leave its place.
+  const taken = (cp: string) => { const w = s.checkpoints[cp]?.date; return !!w && w < day(n); };
+  const free = new Set(checks.filter((c) => taken(c.cp) || earlier(c.id)).map((c) => c.over)), learning = sequence.map((x) => x.b.id).filter((id) => !free.has(id));
   const open = learning.filter((id) => !earlier(id) && where.has(id));
   const slots = open.map((id) => where.get(id)!);
   expect(slots, 'Java order').toEqual([...slots].sort((a, b) => a - b));
   const firstLost = learning.find((id) => !s.blocks[id]?.done && listed.get(id)?.kind === 'no-room');
   if (firstLost) for (const id of open) expect(place.get(id)!, `${id} runs although ${firstLost} is out`).toBeLessThan(place.get(firstLost)!);
+  // No checkpoint before anything it builds on, whether that has a day or fell off the end.
+  for (const c of checks) if (where.has(c.id) && !earlier(c.id) && !taken(c.cp)) {
+    for (const x of sequence) if (place.get(x.b.id)! < place.get(c.id)! && !free.has(x.b.id)) {
+      if (where.has(x.b.id) && !earlier(x.b.id)) expect(where.get(x.b.id)!, `${x.b.id} before ${c.id}`).toBeLessThan(where.get(c.id)!);
+      expect(listed.get(x.b.id)?.kind, `${c.id} runs although ${x.b.id} has no day`).not.toBe('no-room');
+    }
+    // Going over it follows on the same day, or first thing the next.
+    if (where.has(c.over)) {
+      const gap = (where.get(c.over)! / 100 | 0) - (where.get(c.id)! / 100 | 0);
+      expect(where.get(c.over)! - where.get(c.id)! === 1 || (gap === 1 && where.get(c.over)! % 100 === 0), `${c.over} follows ${c.id}`).toBe(true);
+    } else if ((where.get(c.id)! / 100 | 0) < 24 && !earlier(c.over)) expect(listed.has(c.over)).toBe(true);
+  }
+  // A second pass starts after its checkpoint was taken.
+  for (const x of e.swaps) expect(day(x.day) > s.checkpoints[checks.find((c) => c.d.checkpoint!.title === x.title)!.cp].date, `${x.title}, second pass on day ${x.day}`).toBe(true);
   // Optional Java never comes before essential Java it builds on.
   for (const x of all) if (x.b.area === 'cs61b' && x.b.priority > 1 && where.has(x.b.id) && !earlier(x.b.id))
     for (const id of open) if (place.get(id)! < place.get(x.b.id)!) expect(where.get(id)!, `${x.b.id} before ${id}`).toBeLessThan(where.get(x.b.id)!);

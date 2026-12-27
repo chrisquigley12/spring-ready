@@ -24,16 +24,15 @@ function changed(a: string, b: string) {
 }
 
 /**
- * How much code is really new. Lines from the starter don't count, wherever they are now, and neither do comments
+ * How much code is really new. Lines from the starter don't count, wherever and however often they appear, and neither do comments
  * and spaces. An edited starter line counts only for the words that changed, and an edited word only for its new letters.
  */
 export function newCode(attempt: string, starter: string, python = false): { chars: number; pieces: number } {
-  const old = lines(starter, python), same = (l: string[]) => old.findIndex((o) => o.join(' ') === l.join(' '));
-  const edited = lines(attempt, python).filter((l) => { const i = same(l); if (i >= 0) old.splice(i, 1); return i < 0; });
+  const old = lines(starter, python), known = new Set(old.map((o) => o.join(' '))), edited = lines(attempt, python).filter((l) => !known.has(l.join(' ')));
   let chars = 0, pieces = 0;
   for (const line of edited) {
     // The starter line this one came from, if it shares more than half its words with one.
-    const kept = old.map((o) => o.length - minus(o, line).length), i = kept.indexOf(Math.max(...kept)), from = i >= 0 && kept[i] * 2 > Math.min(line.length, old[i].length) ? old.splice(i, 1)[0] : [];
+    const kept = old.map((o) => o.length - minus(o, line).length), i = kept.indexOf(Math.max(...kept)), from = i >= 0 && kept[i] * 2 > Math.min(line.length, old[i].length) ? old[i] : [];
     const gone = minus(from, line).filter((t) => /^\w/.test(t));
     for (const t of minus(line, from)) {
       const near = gone.findIndex((g) => changed(t, g) <= t.length / 2);

@@ -3,7 +3,7 @@ import { dayNumber, effectivePlan, statusOf, type DayStatus, type Drop } from '.
 import { Icon, Page, type IconName } from '../ui/bits.tsx';
 import { AREAS, plan } from '../ui/data.ts';
 import { useApp, useToday } from '../ui/store.ts';
-import { Swapped } from './today.tsx';
+import { checkpointMoves, Swapped } from './today.tsx';
 
 const LABEL: Record<DayStatus, [string, IconName]> = {
   done: ['Done', 'check'], minimum: ['Minimum day', 'check'], partly: ['Partly done', 'half'], missed: ['Missed', 'dash'],
@@ -19,13 +19,15 @@ const column = (iso: string) => ((new Date(iso).getUTCDay() + 6) % 7) + 1;
 export default function Plan() {
   const s = useApp(), today = useToday(), eff = effectivePlan(plan, s, today), now = dayNumber(plan, today);
   const status = eff.days.map((d) => statusOf(s, d, today));
+  // The flag is where a checkpoint is, or was really taken, not where it was missed.
+  const taken = new Set(plan.days.flatMap((d) => { const b = d.checkpoint && d.blocks.find((x) => x.action === 'checkpoint'); return b ? [s.checkpoints[d.checkpoint!.id]?.date ?? s.blocks[b.id]?.done] : []; }));
   const done = status.filter((x) => x === 'done' || x === 'minimum').length;
   return (
     <Page className="wide" title="Plan" lead={<><span className="num">{done} of {plan.days.length}</span> days done. {shortDate(plan.start)} to {shortDate(plan.end)}, 3 hours a day. Classes start {longDate(plan.classesStart)}.</>}>
       <ol className="calendar">
         {plan.days.map((_, i) => {
           const n = i + 1, st = status[i], [text, icon] = LABEL[st], day = eff.days[i];
-          const cp = day.blocks.some((b) => b.action === 'checkpoint'), left = day.blocks.filter((b) => s.blocks[b.id]?.done).length;
+          const cp = day.date < today ? taken.has(day.date) : day.blocks.some((b) => b.action === 'checkpoint'), left = day.blocks.filter((b) => s.blocks[b.id]?.done).length;
           return (
             <li key={n} className={`cell is-${st}`} style={{ gridColumn: `var(--col, ${column(day.date)})` }}>
               <a href={n === now ? '#/' : `#/day/${n}`} aria-current={n === now ? 'date' : undefined}>
@@ -44,6 +46,7 @@ export default function Plan() {
       <section className="section" id="changes">
         <h2>What changed</h2>
         {!eff.moves.length && !eff.drops.length && !eff.swaps.length ? <p className="muted">Nothing has moved. If you miss an essential block, it moves to the next day with room, later topics wait their turn, and what no longer fits is listed here.</p> : <>
+          {checkpointMoves(eff).map((x) => <p key={x}>{x}</p>)}
           {eff.swaps.map((x) => <div key={x.day} className="swap"><h3>Day {x.day}, after {x.title}</h3><Swapped swap={x} /></div>)}
           {eff.moves.length > 0 && <div className="table-wrap" tabIndex={0} role="region" aria-label="Moved blocks"><table><caption>Moved</caption>
             <thead><tr><th>Block</th><th>From</th><th>To</th><th>Why</th></tr></thead>

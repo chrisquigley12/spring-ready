@@ -86,10 +86,10 @@ function Running() {
   if (!s.timer || !block) return null;
   const left = targetMinutes(block.id) * 60 - elapsed(s, block.id, now);
   return (
-    <div className="running">
+    <section className="running" aria-label="Running timer">
       <a href="#/"><span className="num">{left >= 0 ? clock(left) : `+${clock(-left)}`}</span><span className="running-title">{titleToday(block.id)}</span></a>
       <button className="icon-btn" onClick={() => toggleTimer(block.id)} aria-label="Pause timer"><Icon name="pause" /></button>
-    </div>
+    </section>
   );
 }
 function CheckpointBar({ here }: { here: string }) {

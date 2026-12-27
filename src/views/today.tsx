@@ -1,13 +1,14 @@
+import type { BlockT } from '../../scripts/schema.ts';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { daysBetween, longDate, minutesText, plural, shortDate } from '../lib/dates.ts';
-import { dayAsSeen, dayNumber, effectivePlan, minimumDoneOn, streak, type EffDay, type Planned, type Swap } from '../lib/plan.ts';
+import { dayAsSeen, dayNumber, effectivePlan, minimumDoneOn, streak, type EffDay, type EffPlan, type Planned, type Swap } from '../lib/plan.ts';
 import { needsBackup, verdict } from '../lib/progress.ts';
 import type { State } from '../lib/state.ts';
 import { elapsed } from '../lib/timer.ts';
 import { Icon, NotFound, Out, Page, termLabel, type IconName } from '../ui/bits.tsx';
 import { AREAS, blockOf, core, found, lessonOf, linkOf, plan, problemOf, referenceOf, TYPES } from '../ui/data.ts';
 import { BlockTimer, Checklist, ErrorForm, problemStatus, Status } from '../ui/log.tsx';
-import { queueOn, setBlockDone, shortCheckpoint, titleToday, update, useApp, useNow, useToday } from '../ui/store.ts';
+import { queueOn, setBlockDone, setMinimumDay, shortCheckpoint, titleToday, update, useApp, useNow, useToday } from '../ui/store.ts';
 import { toast } from '../ui/toast.ts';
 
 const total = plan.days.length;
@@ -47,10 +48,11 @@ function DayView({ n, s, today }: { n: number; s: State; today: string }) {
   const allDone = day.blocks.every((b) => s.blocks[b.id]?.done);
   const finished = allDone || (small && minDone);
   const above = preview ? `Starts in ${plural(1 - now, 'day')} · Day 1 of ${total}, ${longDate(day.date)}` : `${longDate(day.date)} · Day ${n} of ${total}`;
-  const setSmall = (on: boolean) => update((st) => ({ ...st, minimumOn: { ...st.minimumOn, [c.day]: on } }));
+  const setSmall = (on: boolean) => setMinimumDay(c.day, on);
   return (
     <Page className="today" title={day.theme} above={<>{above}{!isToday && !preview && <> · <a href="#/">Go to today</a></>}</>} lead={day.why} side={<Facts s={s} today={today} />}>
       {(isToday || preview) && <Notes day={day} s={s} today={today} />}
+      {!isToday && !preview && <SlideNote day={day} s={s} today={today} />}
       <ReteachNote day={day} s={s} today={today} />
       <div className="day-bar">
         <Track day={day} s={s} small={small} />
@@ -71,12 +73,29 @@ function DayView({ n, s, today }: { n: number; s: State; today: string }) {
   );
 }
 
+/** Where checkpoints went and why, in one sentence each. With a day, only what concerns that day. */
+export function checkpointMoves(eff: EffPlan, day?: EffDay): string[] {
+  const name = (b: BlockT) => b.title.replace(/ \(\d+ minutes\)$/, ''), gone = (n: number) => !day || (day.day === n && !day.blocks.some((b) => b.action === 'checkpoint' && b.from === undefined));
+  return [
+    ...eff.moves.filter((m) => m.block.action === 'checkpoint').flatMap((m) => day?.day === m.to ? [`${name(m.block)} moved here from Day ${m.from}. ${m.reason}`]
+      : gone(m.from) ? [`${name(m.block)} moved from Day ${m.from} to Day ${m.to}. ${m.reason}`] : []),
+    ...eff.drops.filter((d) => d.block.action === 'checkpoint' && d.kind === 'no-room' && gone(d.day)).map((d) => `${name(d.block)} no longer fits before classes start. ${d.reason}`),
+  ];
+}
+function SlideNote({ day, s, today }: { day: EffDay; s: State; today: string }) {
+  const lines = checkpointMoves(effectivePlan(plan, s, today), day);
+  return lines.length > 0 && <div className="note"><p>{lines.join(' ')} <a href="#/plan">See what changed</a></p></div>;
+}
+
 /** What changed today and why, plus the late-start offer and the backup reminder. */
 function Notes({ day, s, today }: { day: EffDay; s: State; today: string }) {
-  const eff = effectivePlan(plan, s, today), here = eff.moves.filter((m) => m.to === day.day);
+  const eff = effectivePlan(plan, s, today), checkMoved = (n: 'to' | 'from') => eff.moves.some((m) => m[n] === day.day && m.block.action === 'checkpoint');
+  // Going over a checkpoint moves along with it, so it isn't news of its own.
+  const along = (b: BlockT) => plan.days.some((d) => d.checkpoint && d.blocks.some((x) => x.id === b.id && x.area === 'cs61b'));
+  const here = eff.moves.filter((m) => m.to === day.day && !(checkMoved('to') && along(m.block))), checks = checkpointMoves(eff, day);
   const late = !s.startFrom && today <= plan.end && !Object.values(s.blocks).some((b) => b.done) && !Object.keys(s.minimum).length && day.day > 1;
   // What this day was written for but no longer holds: given up, or moved further back.
-  const pushed = eff.moves.filter((m) => m.from === day.day).map((m) => m.block), gaveWay = [...day.replaced, ...pushed];
+  const pushed = eff.moves.filter((m) => m.from === day.day && !(checkMoved('from') && along(m.block))).map((m) => m.block), gaveWay = [...day.replaced, ...pushed];
   const restart = () => {
     update((st) => ({ ...st, startFrom: today }));
     toast('Day 1 now starts today.', { label: 'Undo', run: () => update((st) => ({ ...st, startFrom: null })) });
@@ -87,11 +106,11 @@ function Notes({ day, s, today }: { day: EffDay; s: State; today: string }) {
       {late ? (
         <div className="note"><h2>You're starting on Day {day.day}. That's fine.</h2>
           <p>{past === 1 ? "Day 1's setup and first program come first today, because everything else needs them." : 'Setup and the first program come first today, because everything else needs them. The other essential blocks you missed are spread over the next days.'}
-            {gaveWay.length > 0 && ' To keep the day under 3 hours, some of today\'s work moved later or was dropped.'} <a href="#/plan">See what changed</a></p>
+            {gaveWay.length > 0 && ' To keep the day under 3 hours, some of today\'s work moved later or was dropped.'} {checks.join(' ')} <a href="#/plan">See what changed</a></p>
           <p>You can also start the whole plan at Day 1 today. Nothing is skipped at the start, but the plan's last {past === 1 ? 'day' : `${past} days`} won't fit.</p>
           <button className="btn" onClick={restart}>Start from today</button></div>
-      ) : here.length > 0 && (
-        <div className="note"><p>{here.length === 1 ? `"${here[0].block.title}" moved here from Day ${here[0].from}.` : `${here.length} blocks moved here from earlier days.`}
+      ) : here.length + checks.length > 0 && (
+        <div className="note"><p>{checks.join(' ')} {here.length === 0 ? '' : here.length === 1 ? `"${here[0].block.title}" moved here from Day ${here[0].from}.` : `${here.length} blocks moved here from earlier days.`}
           {gaveWay.length > 0 && <> {gaveWay.length <= 2 ? gaveWay.map((b) => `"${b.title}"`).join(' and ') : `${gaveWay.length} blocks`} made room.</>} <a href="#/plan">See what changed</a></p></div>
       )}
       {needsBackup(s, today) && <div className="note"><p>{s.lastExport ? `Your last backup was ${plural(daysBetween(s.lastExport, today), 'day')} ago.` : "You haven't made a backup yet."} Progress lives only in this browser. <a href="#/settings">Export a copy</a></p></div>}

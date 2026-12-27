@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { CardT, LessonMetaT, ProblemMetaT } from '../../scripts/schema.ts';
 import { checkAnswers, hasAttempt, matches, newCode, outcomeOf, stuckLeft, TEN_MINUTES } from '../../src/lib/answers.ts';
 import { addDays, clock, daysBetween, isIso, isoOf, isSunday, minutesText } from '../../src/lib/dates.ts';
+import { effectivePlan } from '../../src/lib/plan.ts';
 import { hoursByArea, needsBackup, neetcodeCount, patternCounts, solveCounts, verdict } from '../../src/lib/progress.ts';
 import { aheadCards, buildQueue, gradeAhead, gradeCard, NEW_PER_DAY, nextBox, queueFor, retention } from '../../src/lib/scheduler.ts';
 import { BEFORE_IMPORT_KEY, blankProblem, blankState, DAMAGED_KEY, exportText, KEY, load, MAX_CHARS, migrate, normalize, readImport, replaceSaved, save, VERSION } from '../../src/lib/state.ts';
@@ -63,6 +64,7 @@ describe('answers', () => {
   it.each([
     ['one added letter', java.replace('TODO', 'TODOx')], ['a comment', java.replace('throw', '// I have no idea where to begin here\n        throw')],
     ['a long note in the message', java.replace('TODO: larger', 'TODO: largerabcdefghijklmnop')], ['new spacing', java.replaceAll('    ', '\t\t')],
+    ['the starter twice', java + java], ['the starter three times, once edited', java + java.replace('TODO', 'TODOx') + java],
     ['moved lines', java.split('\n').reverse().join('\n')], ['a deleted line', java.replace(/.*throw.*\n/, '')], ['one long word', java.replace('throw', 'asdfasdfasdfasdf throw')],
   ])('does not take %s for an attempt', (_, text) => expect(wrote(text)).toBe(false));
   it.each([
@@ -210,7 +212,23 @@ describe('progress', () => {
   it('counts what a minimum day gave up', () => {
     const s = finish(fresh(), plan, [1]);
     s.minimumOn = { 2: true }; s.minimum = { '2:0': day(2), '2:1': day(2) };
-    expect(verdict(plan, s, day(3))).toMatchObject({ level: 'slightly-behind', behind: 105 });
+    expect(verdict(plan, s, day(3))).toMatchObject({ level: 'slightly-behind', behind: 70 }); // 35 of 105 minutes were done
+    expect(verdict(plan, s, day(3)).reason).toContain('minimum days left out');
+  });
+  it('counts minimum items per area, or the timer if it ran longer', () => {
+    const s = finish(fresh(), plan, [1]), done = (area: string) => hoursByArea(plan, s, day(3)).find((r) => r.area === area)!.done;
+    s.minimumOn = { 2: true }; s.minimum = { '2:0': day(2), '2:1': day(2) };
+    expect([done('cs61b'), done('review')]).toEqual([105 + 35, 20]);
+    s.blocks['d02-java'] = { done: null, seconds: 48 * 60 };
+    expect(done('cs61b')).toBe(105 + 48);
+    s.blocks['d02-java'] = { done: day(2), seconds: 0 };
+    expect(done('cs61b'), 'a finished block is not counted twice').toBe(105 + 55);
+  });
+  it('is behind when every day so far was a minimum day, with the hours counted', () => {
+    const s = fresh();
+    for (const n of range(1, 6)) { s.minimumOn[n] = true; for (const m of effectivePlan(plan, s, day(n)).days[n - 1].minimum) s.minimum[m.key] = day(n); }
+    expect(hoursByArea(plan, s, day(7)).reduce((t, r) => t + r.done, 0)).toBe(6 * 45);
+    expect(verdict(plan, s, day(7)).level).toBe('behind');
   });
   it('mentions a weak checkpoint', () => {
     const s = finish(fresh(), plan, range(1, 7));

@@ -106,6 +106,19 @@ export function shortCheckpoint(id: string) {
   const item = day?.content && state.minimumOn[day.content.day] ? day.minimum.find((m) => m.block === block && m.problems.length) : undefined;
   return item ? { key: item.key, problems: item.problems, minutes: item.minutes } : null;
 }
+/** Switches a day between full and minimum. A checkpoint being taken today changes with it, answers and all. */
+export function setMinimumDay(day: number, on: boolean) {
+  update((s) => ({ ...s, minimumOn: { ...s.minimumOn, [day]: on } }));
+  const now = Date.now(), cp = activeCheckpoint(state, now), run = cp && state.checkpoints[cp.id];
+  if (!cp || !run || on === !!run.short || todayPlan()?.content?.day !== day) return;
+  const part = on ? shortCheckpoint(cp.id) : null;
+  if (on && !part) return;
+  // The short version's own time starts at the switch, and never runs past the full checkpoint.
+  const short = part && { problems: part.problems, minutes: Math.min(cp.minutes, Math.ceil((now - run.startedAt) / 60_000) + part.minutes) };
+  update((s) => ({ ...s, checkpoints: { ...s.checkpoints, [cp.id]: { ...run, short } } }));
+  const left = minutesText(Math.ceil((checkpointEnds({ ...run, short }, cp.minutes) - now) / 60_000));
+  toast(short ? `Your checkpoint is now the short version: only ${short.problems.length === 1 ? '1 problem counts' : `${short.problems.length} problems count`}, ${left} left. Your answers are kept.` : `Your checkpoint is the full one again, ${left} left.`);
+}
 /** A block's title as today has it: a second pass keeps the id but not the work, and a short checkpoint isn't the full one. */
 export function titleToday(id: string): string {
   const day = todayPlan(), block = day?.blocks.find((b) => b.id === id) ?? blockOf(id), title = block?.title ?? '';
@@ -121,6 +134,8 @@ export const queueOn = (s: State, date: Iso) => buildQueue(deck, s, date, conten
  * up to and including its first open item, since a block can appear twice.
  */
 export function targetMinutes(id: string): number {
+  const now = Date.now(), cp = activeCheckpoint(state, now);
+  if (cp && plan.days.some((d) => d.checkpoint === cp && d.blocks.some((b) => b.id === id && b.action === 'checkpoint'))) return state.checkpoints[cp.id].short?.minutes ?? cp.minutes;
   const day = todayPlan();
   if (!day?.content || !state.minimumOn[day.content.day]) return plannedMinutes(id);
   let sum = 0;

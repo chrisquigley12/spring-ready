@@ -1,4 +1,5 @@
 /** Regressions: each test here once failed. */
+import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { blocksDone, core, date, expect, noSideScroll, open, plan, saved, solve, test } from './help.ts';
 
@@ -208,4 +209,126 @@ test('an import that does not fit says so and changes nothing', async ({ page })
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Backup' })).toBeVisible();
   expect(await saved(page)).toMatchObject(before);
+});
+
+test('switching to a minimum day during a checkpoint makes it the short one, and back again', async ({ page }) => {
+  const day = plan.days[6], cp = day.checkpoint!, item = day.minimum[0], other = cp.problems.find((id) => !item.problems.includes(id))!;
+  await open(page, { day: 7, hash: `#/checkpoint/${cp.id}`, state: { blocks: blocksDone(upTo(6)) } });
+  await page.getByRole('button', { name: `Start the ${cp.minutes} minutes` }).click();
+  await expect(page.locator('.problem-list li')).toHaveCount(cp.problems.length);
+  const trace = item.problems.find((id) => core.problems.find((p) => p.id === id)!.type === 'trace')!, write = item.problems.find((id) => id !== trace)!;
+  await page.goto(`#/practice/${trace}`);
+  await page.getByLabel('Question 1', { exact: true }).fill('kept');
+  await page.clock.fastForward(30 * 60_000);
+  await page.goto('#/');
+  await page.getByRole('button', { name: /Minimum day/ }).click();
+  await expect(page.locator('.toast')).toContainText('short version');
+  await page.goto(`#/checkpoint/${cp.id}`);
+  await expect(page.locator('.problem-list li')).toHaveCount(item.problems.length);
+  await expect(page.locator('.bigclock')).toHaveText(/^2[45]:\d\d/);
+  await page.goto(`#/practice/${other}`);
+  await expect(page.getByText('not part of the short checkpoint')).toBeVisible();
+  // Changing one's mind gives the full one back.
+  await page.goto('#/');
+  await page.getByRole('button', { name: /Full day/ }).click();
+  expect((await saved(page)).checkpoints[cp.id].short).toBeNull();
+  await page.getByRole('button', { name: /Minimum day/ }).click();
+  await page.goto(`#/practice/${trace}`);
+  await expect(page.getByLabel('Question 1', { exact: true })).toHaveValue('kept');
+  await answerAll(page, trace);
+  await page.goto(`#/practice/${write}`);
+  await page.getByRole('button', { name: 'All tests pass' }).click();
+  await page.getByRole('button', { name: GREEN }).click();
+  await page.goto(`#/checkpoint/${cp.id}`);
+  await page.getByRole('button', { name: 'Finish the checkpoint' }).click();
+  await expect(page.locator('.note')).toContainText('2 of 2 points, short version. Enough to move on.');
+  expect((await saved(page)).minimum['7:0']).toBe(date(7));
+  await page.goto(`#/?date=${date(8)}`); await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(plan.days[7].theme);
+});
+
+test('starting on January 5: checkpoints wait for their material, and the site says so', async ({ page }) => {
+  await open(page, { on: '2027-01-05', hash: '#/plan' });
+  const flagged = await page.locator('.calendar .cell').evaluateAll((cells) => cells.map((c, i) => c.querySelector('.is-checkpoint') ? i + 1 : 0).filter((n) => n >= 11));
+  expect(flagged).not.toContain(16);
+  const line = page.locator('#changes p').filter({ hasText: 'Checkpoint 1 moved from Day 7' });
+  await expect(line).toContainText('It comes after the topics it tests.');
+  const to = Number(/to Day (\d+)/.exec((await line.textContent())!)![1]);
+  expect(flagged).toContain(to);
+  await expect(page.locator('#changes p').filter({ hasText: /^Checkpoint 2 (moved from Day 16|no longer fits)/ })).toBeVisible();
+  await page.goto(`#/day/${to}`);
+  await expect(page.locator('.note')).toContainText('Checkpoint 1 moved here from Day 7.');
+  await expect(page.locator('.block h2').filter({ hasText: 'Checkpoint 1' })).toBeVisible();
+  await page.goto('#/day/16');
+  await expect(page.locator('.note')).toContainText('Checkpoint 2');
+  await expect(page.getByRole('heading', { level: 1 })).not.toContainText('Checkpoint 2');
+});
+
+test('the short checkpoint works on the day it slid to', async ({ page }) => {
+  const day = plan.days[6], cp = day.checkpoint!, item = day.minimum[0], late = plan.days[5].blocks.filter((b) => b.area === 'cs61b').map((b) => b.id);
+  await open(page, { day: 8, state: { blocks: { ...blocksDone(upTo(5)), ...Object.fromEntries(late.map((id) => [id, { done: date(7), seconds: 0 }])) } } });
+  await expect(page.locator('.note').first()).toContainText('Checkpoint 1 moved here from Day 7. It comes after the topics it tests.');
+  await page.getByRole('button', { name: /Minimum day/ }).click();
+  await page.getByRole('link', { name: 'Go to the checkpoint' }).click();
+  await page.getByRole('button', { name: `Start the ${item.minutes} minutes` }).click();
+  await page.clock.fastForward(item.minutes * 60_000 + 60_000);
+  await expect(page.locator('.note')).toContainText(`0 of ${item.problems.length} points`);
+  await page.getByRole('button', { name: 'Mark the checkpoint done' }).click();
+  await page.goto(`#/?date=${date(9)}`); await page.reload();
+  await expect(page.locator('.note').filter({ hasText: cp.title })).toContainText('Swapped out for reteaching');
+  await expect(page.locator('.block h2').filter({ hasText: plan.days[7].reteach!.blocks[0].title })).toBeVisible();
+});
+
+test('minimum days count their minutes on Progress', async ({ page }) => {
+  const minimum = Object.fromEntries(plan.days.slice(0, 4).flatMap((d) => d.minimum.map((_, i) => [`${d.day}:${i}`, date(d.day)])));
+  const hours = plan.days.slice(0, 4).flatMap((d) => d.minimum).reduce((t, m) => t + m.minutes, 0) / 60;
+  await open(page, { day: 5, hash: '#/progress', state: { minimum, minimumOn: { 1: true, 2: true, 3: true, 4: true } } });
+  await expect(page.locator('.section').filter({ hasText: 'Hours by course' }).locator('p').first()).toContainText(`${hours.toFixed(1).replace(/\.0$/, '')} of`);
+  await expect(page.locator('.verdict')).toContainText('Behind');
+  await expect(page.locator('.verdict')).toContainText('what your minimum days left out');
+});
+
+test('opening hints and the solution by keyboard keeps focus on what opened', async ({ page }) => {
+  await open(page, { hash: '#/practice/first-methods' });
+  const press = async (name: string) => { await page.getByRole('button', { name }).focus(); await page.keyboard.press('Enter'); };
+  await press('I already tried elsewhere'); await press('Yes, I tried');
+  await expect(page.getByRole('button', { name: 'Hint 1' })).toBeFocused();
+  for (const n of [1, 2, 3]) { await press(`Hint ${n}`); await expect(page.getByRole('heading', { name: `Hint ${n}` })).toBeFocused(); }
+  await press('Solution'); await press('Open the solution');
+  await expect(page.getByRole('heading', { name: 'Solution', exact: true })).toBeFocused();
+});
+
+test('pasting the starter twice does not open the hints', async ({ page }) => {
+  await open(page, { hash: '#/practice/first-methods' });
+  const box = page.getByLabel('Your attempt'), starter = await box.inputValue();
+  await box.fill(starter + starter);
+  await expect.poll(async () => (await saved(page)).problems['first-methods']?.attempt).toBe(starter + starter);
+  await expect(page.getByRole('button', { name: 'Hint 1' })).toBeDisabled();
+});
+
+for (const width of [375, 1440]) test(`axe with the timer running, a short checkpoint and Review ahead, ${width} px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 812 });
+  const cards = Object.fromEntries(core.cards.map((c) => [c.id, { box: 3, due: date(20), added: date(1), last: date(4), reps: 2, lapses: 0 }]));
+  await open(page, { day: 7, state: { blocks: blocksDone(upTo(6)), cards } });
+  const scan = async () => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
+  await page.getByRole('button', { name: /Minimum day/ }).click();
+  await page.goto(`#/checkpoint/${plan.days[6].checkpoint!.id}`);
+  await expect(page.getByRole('button', { name: /^Start the/ })).toBeVisible();
+  expect(await scan(), 'before the short checkpoint').toEqual([]);
+  await page.getByRole('button', { name: /^Start the/ }).click();
+  await expect(page.locator('.running:visible')).toBeVisible();
+  expect(await scan(), 'running').toEqual([]);
+  await page.goto('#/'); await expect(page.locator('.block.now')).toBeVisible();
+  expect(await scan(), 'today').toEqual([]);
+  await page.goto('#/review'); await expect(page.getByRole('heading', { name: 'Review ahead' })).toBeVisible();
+  expect(await scan(), 'review ahead').toEqual([]);
+});
+
+test('a missed checkpoint is flagged on its new day only', async ({ page }) => {
+  await open(page, { day: 8, hash: '#/plan', state: { blocks: blocksDone(upTo(6)) } });
+  await expect(page.locator('.calendar .cell').nth(7).locator('.is-checkpoint')).toBeVisible();
+  await expect(page.locator('.calendar .cell').nth(6).locator('.is-checkpoint')).toHaveCount(0);
+  await page.goto('#/');
+  await expect(page.locator('.note').first()).toContainText('Checkpoint 1 moved here from Day 7. Not done on Day 7.');
+  await expect(page.locator('.note').first()).not.toContainText('Go over the checkpoint');
 });
