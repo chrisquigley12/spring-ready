@@ -208,6 +208,13 @@ describe('streak and status', () => {
     expect(first(3)[0].block).toBe('d01-java');
     expect(first(4)[0].block).toBe('d01-java2');
   });
+  it('calls a day missed when its work was only caught up later', () => {
+    const s = fresh(), block = plan.days[0].blocks[0].id;
+    s.blocks[block] = { done: day(4), seconds: 0 };
+    expect(dayStatus(plan, s, 1, day(5))).toBe('missed');
+    s.blocks[block] = { done: day(1), seconds: 0 };
+    expect(dayStatus(plan, s, 1, day(5))).toBe('partly');
+  });
   it('counts a day whose blocks were partly replaced', () => {
     const s = finish(fresh(), plan, [1, 2], ['d01-java', 'd02-interview', 'd02-data8']);
     s.blocks['d01-java'] = { done: day(2), seconds: 0 };

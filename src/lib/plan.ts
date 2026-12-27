@@ -321,7 +321,8 @@ export function statusOf(state: State, d: EffDay, today: Iso): DayStatus {
   if (d.date > today) return 'upcoming';
   if (d.content && state.minimumOn[d.content.day] && minimumDoneOn(state, d)) return 'minimum';
   if (d.date === today) return 'today';
-  return done.length || d.minimum.some((m) => state.minimum[m.key] === d.date) ? 'partly' : 'missed';
+  // Work caught up on a later day doesn't make this one partly done.
+  return done.some((b) => state.blocks[b.id].done! <= d.date) || d.minimum.some((m) => state.minimum[m.key] === d.date) ? 'partly' : 'missed';
 }
 export const dayStatus = (plan: PlanT, state: State, day: number, today: Iso) => statusOf(state, dayAsSeen(plan, state, day, today), today);
 

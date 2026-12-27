@@ -23,7 +23,7 @@ export default function Progress() {
       <section className={`verdict is-${v.level}`} aria-label="Verdict"><p className={`pace is-${v.level}`}>{VERDICTS[v.level]}</p><p>{v.reason}</p>
         {v.cuts.length > 0 && <><h2>Cut these first</h2><ul className="plain cuts">{v.cuts.map((x) => <li key={x.block.id}><a href={`#/day/${x.day}`}>{x.block.title}</a><span className="muted num">{AREAS[x.block.area]} · Day {x.day} · {x.block.minutes} min</span></li>)}</ul></>}</section>
       <dl className="stats">
-        {stat('Streak', `${streak(plan, s, today)} days`)}
+        {stat('Streak', ((x) => `${x} ${x === 1 ? 'day' : 'days'}`)(streak(plan, s, today)))}
         {stat('Solved alone', c.total ? `${Math.round(c.alone / c.total * 100)}%` : 'None yet', c.total ? `${c.alone} alone, ${c.hints} with hints, ${c.read} read` : 'Counted from the first try')}
         {stat('Cards remembered', kept === null ? 'None yet' : `${Math.round(kept * 100)}%`, 'On repeat reviews')}
         {stat('Applications sent', applicationsSent(s), 'From your check-ins')}
@@ -37,7 +37,7 @@ export default function Progress() {
         <p className="muted small">The bar is the whole plan, the filled part is done, and the mark is where the plan is today.</p></section>
       <section className="section"><h2>Checkpoints</h2>
         <ul className="plain rows">{plan.days.filter((d) => d.checkpoint).map((d) => { const r = results.find((x) => x.id === d.checkpoint!.id); return (
-          <li key={d.day}><a href={`#/checkpoint/${d.checkpoint!.id}`}>{d.checkpoint!.title}</a><span className="num">{r ? `${r.points} of ${r.of}, ${r.weak ? 'below' : 'reached'} the mark of ${r.pass}${r.short ? ', short version' : ''}` : <span className="muted">{planned.has(d.day) ? `Day ${planned.get(d.day)}` : 'No longer fits'}</span>}</span></li>); })}</ul></section>
+          <li key={d.day}><a href={`#/checkpoint/${d.checkpoint!.id}`}>{d.checkpoint!.title}</a><span className="num">{r ? `${r.points} of ${r.of}, ${r.weak ? 'below' : 'reached'} the mark of ${r.pass}${r.short ? ', short version' : ''}` : <span className="muted">{planned.has(d.day) ? `Day ${planned.get(d.day)}` : d.blocks.some((b) => b.action === 'checkpoint' && s.blocks[b.id]?.done) ? 'Marked done, not taken' : 'No longer fits'}</span>}</span></li>); })}</ul></section>
       {checkins.length > 0 && <section className="section"><h2>Confidence</h2><ol className="plain dots">{checkins.map(([d, x]) => <li key={d}><span className="dot-col" aria-hidden="true">{[5, 4, 3, 2, 1].map((k) => <i key={k} className={k <= x.confidence ? 'on' : ''} />)}</span><span className="num">{shortDate(d)}</span><span className="sr">: {x.confidence} of 5</span></li>)}</ol></section>}
     </Page>
   );
