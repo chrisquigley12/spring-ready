@@ -27,16 +27,20 @@ Use a loop for the last two. Don't look for a built-in method that does the job.
 ```java
 package day01;
 
+/** Day 1: your first Java methods. Replace each throw with your own code. */
 public class FirstMethods {
 
+    /** Returns the larger of a and b. If they are equal, returns either one. */
     public static int larger(int a, int b) {
         throw new UnsupportedOperationException("TODO: larger");
     }
 
+    /** Returns 1 + 2 + ... + n. Returns 0 when n is 0 or negative. */
     public static int sumTo(int n) {
         throw new UnsupportedOperationException("TODO: sumTo");
     }
 
+    /** Returns how many times c appears in s. */
     public static int countChar(String s, char c) {
         throw new UnsupportedOperationException("TODO: countChar");
     }
@@ -64,29 +68,34 @@ for (int i = 1; i <= n; i += 1) {
 ## Solution
 
 ```java
-public static int larger(int a, int b) {
-    if (a > b) {
-        return a;
-    }
-    return b;
-}
+package day01;
 
-public static int sumTo(int n) {
-    int total = 0;
-    for (int i = 1; i <= n; i += 1) {
-        total += i;
-    }
-    return total;
-}
+public class FirstMethods {
 
-public static int countChar(String s, char c) {
-    int count = 0;
-    for (int i = 0; i < s.length(); i += 1) {
-        if (s.charAt(i) == c) {
-            count += 1;
+    public static int larger(int a, int b) {
+        if (a > b) {
+            return a;
         }
+        return b;
     }
-    return count;
+
+    public static int sumTo(int n) {
+        int total = 0;
+        for (int i = 1; i <= n; i += 1) {
+            total += i;
+        }
+        return total;
+    }
+
+    public static int countChar(String s, char c) {
+        int count = 0;
+        for (int i = 0; i < s.length(); i += 1) {
+            if (s.charAt(i) == c) {
+                count += 1;
+            }
+        }
+        return count;
+    }
 }
 ```
 

@@ -95,6 +95,8 @@ What must `hasNext` check so that `index + 1` is always a real box?
 ## Solution
 
 ```java
+package reteach24;
+
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 

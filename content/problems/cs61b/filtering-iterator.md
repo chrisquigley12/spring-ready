@@ -94,6 +94,8 @@ What does `ready` tell you when the source runs out?
 ## Solution
 
 ```java
+package day19;
+
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 

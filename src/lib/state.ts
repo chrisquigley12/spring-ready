@@ -24,7 +24,11 @@ export interface CardLog { box: number; due: Iso; added: Iso; last: Iso | null; 
 export interface ErrorEntry { id: string; date: Iso; problem: string; problemId: string | null; mistake: string; rule: string; pattern: string }
 export interface Checkin { alone: number; help: number; confidence: number; applications: number }
 export interface Weekly { date: Iso; wins: string; patterns: string; adjust: string }
-export interface CheckpointRun { date: Iso; startedAt: number; finishedAt: number | null; declined: boolean }
+export interface CheckpointRun {
+  date: Iso; startedAt: number; finishedAt: number | null; declined: boolean;
+  /** Set when it was taken on a minimum day: only these problems, with their own clock. */
+  short: { problems: string[]; minutes: number } | null;
+}
 export interface EthicsPlan { course: string; items: { id: string; text: string; done: boolean }[] }
 export type Theme = 'system' | 'light' | 'dark';
 
@@ -138,7 +142,8 @@ export function normalize(raw: unknown): State {
     checklist: map(s.checklist, date),
     checkpoints: map(s.checkpoints, (v) => {
       const d = isObj(v) ? date(v.date) : null, at = isObj(v) ? stamp(v.startedAt) : null;
-      return isObj(v) && d && at ? { date: d, startedAt: at, finishedAt: stamp(v.finishedAt), declined: v.declined === true } : null;
+      return isObj(v) && d && at ? { date: d, startedAt: at, finishedAt: stamp(v.finishedAt), declined: v.declined === true,
+        short: isObj(v.short) && list(v.short.problems).some(str) ? { problems: list(v.short.problems).map(str).filter(Boolean), minutes: num(v.short.minutes, 25, 1, 600) } : null } : null;
     }),
     ethics: {
       course: str(eth.course),
@@ -185,6 +190,27 @@ export function load(store: Store | null): Loaded {
 export function save(store: Store | null, s: State): SaveProblem {
   try { if (!store) return 'blocked'; store.setItem(KEY, JSON.stringify(s)); return null; }
   catch (e) { return /quota/i.test(String((e as Error)?.name) + String((e as Error)?.message)) ? 'full' : 'blocked'; }
+}
+
+/** Browsers allow about 5 million characters per site. */
+export const MAX_CHARS = 5_000_000;
+export type Replaced = { ok: true } | { ok: false; error: string };
+/**
+ * Swaps the saved state for another one and keeps a copy of the old one, or changes nothing at all.
+ * Success is only reported after reading the new text back.
+ */
+export function replaceSaved(store: Store | null, next: State, before: State, at: Iso): Replaced {
+  const text = JSON.stringify(next), old = JSON.stringify(before), mb = (n: number) => `${Math.max(0.1, Math.round(n / 1e5) / 10)} MB`;
+  if (!store) return { ok: false, error: 'This browser is blocking storage, so nothing was changed.' };
+  const tooBig = { ok: false as const, error: `That is ${mb(text.length)}, more than this browser can store for one site (about 5 MB). Nothing was changed.` };
+  if (text.length > MAX_CHARS) return tooBig;
+  const put = (key: string, value: string) => { try { store.setItem(key, value); return store.getItem(key) === value; } catch { return false; } };
+  if (!put(KEY, text)) { put(KEY, old); return tooBig; }
+  if (!put(BEFORE_IMPORT_KEY, JSON.stringify({ state: before, at }))) {
+    put(KEY, old);
+    return { ok: false, error: "There isn't room to keep a copy of what is here now, so nothing was changed." };
+  }
+  return { ok: true };
 }
 
 /* ---------- export and import ---------- */

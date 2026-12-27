@@ -1,23 +1,24 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ProblemBody, ProblemMetaT } from '../../scripts/schema.ts';
-import { attemptSize, checkAnswers, hasAttempt, lastSolve, outcomeOf, stuckLeft, tidy } from '../lib/answers.ts';
+import { checkAnswers, hasAttempt, lastSolve, outcomeOf, stuckLeft, tidy, wroteCode } from '../lib/answers.ts';
 import { clock, minutesText, shortDate } from '../lib/dates.ts';
 import { blankProblem, type ProblemLog } from '../lib/state.ts';
 import { confirm, Html, Icon, LinkRow, Loading, NotFound, Page, useCopied } from '../ui/bits.tsx';
 import { CodeBox } from '../ui/code-box.tsx';
 import { AREAS, checkpointOf, found, linkOf, neighbours, problemOf, TYPES, useBody } from '../ui/data.ts';
-import { ErrorForm, STATUS } from '../ui/log.tsx';
-import { activeCheckpoint, getState, patchProblem, recordSolve, useApp, useNow, useToday } from '../ui/store.ts';
+import { ErrorForm, sealed, STATUS } from '../ui/log.tsx';
+import { activeCheckpoint, getState, patchProblem, recordSolve, setAnswer, useApp, useNow, useToday } from '../ui/store.ts';
 import { toast } from '../ui/toast.ts';
 import { PythonConsole } from '../python/console.tsx';
 
 export default function Problem({ id }: { id: string }) {
   const meta = problemOf(id), s = useApp(), cp = checkpointOf(id);
   if (!meta) return <NotFound what="problem" />;
-  if (cp && !s.checkpoints[cp.id]) return (
-    <Page className="narrow" title={meta.title} above={cp.title} lead="This problem is part of a checkpoint. Keep it unseen until you take the checkpoint, or the result won't tell you much.">
-      <p><a className="btn" href={`#/checkpoint/${cp.id}`}>Go to the checkpoint</a></p></Page>
+  if (cp && sealed(id, s.checkpoints)) return (
+    <Page className="narrow" title={meta.title} above={cp.title} lead={s.checkpoints[cp.id] ? 'This one is not part of the short checkpoint you are taking. It opens when the checkpoint ends.'
+      : "This problem is part of a checkpoint. Keep it unseen until you take the checkpoint, or the result won't tell you much."}>
+      <p><a className="btn" href={`#/checkpoint/${cp.id}`}>{s.checkpoints[cp.id] ? 'Back' : 'Go'} to the checkpoint</a></p></Page>
   );
   return <Work meta={meta} />;
 }
@@ -47,7 +48,7 @@ function Work({ meta }: { meta: ProblemMetaT }) {
   const now = useNow(log.stuckAt !== null || Object.keys(s.checkpoints).length > 0);
   const cp = checkpointOf(id), timed = !!cp && activeCheckpoint(s, now)?.id === cp.id;
   useActiveTime(id, !log.recorded);
-  const near = neighbours(s, today, 'practice', id), inCp = cp?.problems ?? [], at = inCp.indexOf(id);
+  const near = neighbours(s, today, 'practice', id), inCp = (cp && s.checkpoints[cp.id]?.short?.problems) ?? cp?.problems ?? [], at = inCp.indexOf(id);
   const next = near?.next ?? (cp && inCp[at + 1] ? { href: `#/practice/${inCp[at + 1]}`, title: problemOf(inCp[at + 1])?.title ?? '', kind: 'Problem' } : undefined);
   const last = lastSolve(log);
   return (
@@ -81,10 +82,10 @@ function solved(meta: ProblemMetaT) {
   if (!log.recorded) recordSolve(meta.id, outcomeOf(log));
 }
 
-/** Local text, written to storage shortly after typing stops and when the page goes away. */
 /** A file path that wraps after a slash, not in the middle of a name. */
 const Path = ({ of }: { of: string }) => <code>{of.split('/').map((part, i, all) => <Fragment key={i}>{part}{i < all.length - 1 && <>/<wbr /></>}</Fragment>)}</code>;
 
+/** Local text, written to storage shortly after typing stops and when the page goes away. */
 function useDraft(id: string, saved: string, starter: string) {
   const [text, set] = useState(saved || starter), latest = useRef(text), pending = useRef(0);
   const flush = useCallback(() => {
@@ -103,6 +104,15 @@ function useDraft(id: string, saved: string, starter: string) {
 function WriteBox({ meta, body, log }: { meta: ProblemMetaT; body: ProblemBody; log: ProblemLog }) {
   const { text, type, flush, latest } = useDraft(meta.id, log.attempt, body.starter), [copied, copy] = useCopied(), [notYet, setNotYet] = useState(false);
   const file = meta.javaFile, test = meta.javaTest, testClass = test?.split('/').at(-1)?.replace('.java', '');
+  // Java is written in IntelliJ, so the page can't see it. When nothing is pasted, ask instead of assuming.
+  const passed = async () => {
+    flush();
+    if (!wroteCode(latest.current, body.starter) && !await confirm({
+      title: 'Is every test green?', action: 'I wrote this in IntelliJ and every test is green',
+      body: `Your code isn't on this page, so it can't check. Say yes only if you wrote the solution yourself and ran ${testClass ?? 'the tests'} with no failures. ${checkpointOf(meta.id) ? 'It counts toward your checkpoint score.' : 'It is recorded as solved, and the solution opens.'}`,
+    })) return;
+    solved(meta);
+  };
   if (meta.runner === 'python') return (
     <>
       <CodeBox value={text} onChange={type} label="Your code" />
@@ -118,44 +128,38 @@ function WriteBox({ meta, body, log }: { meta: ProblemMetaT; body: ProblemBody; 
         <li><span>Stuck? Paste what you have below. That opens the hints.</span></li></ol>}
       <CodeBox value={text} onChange={type} label="Your attempt" name={file?.split('/').at(-1)} />
       <div className="row">
-        <button className="btn primary" disabled={log.recorded} onClick={() => { flush(); solved(meta); }}><Icon name="check" />All tests pass</button>
+        <button className="btn primary" disabled={log.recorded} onClick={passed}><Icon name="check" />All tests pass</button>
         <button className="btn" disabled={log.recorded} onClick={() => { flush(); setNotYet(true); }}>Not yet</button>
         <button className="btn ghost" onClick={() => copy(body.starter)}>{copied ? 'Copied' : 'Copy starter'}</button>
       </div>
-      {notYet && !log.recorded && <p role="status" className="muted">Read the first failing test: what did it call, what came back, what did it want? Trace that one call on paper. {attemptSize(text, body.starter) < 20 && !log.tried ? 'Paste your code above to open the hints.' : 'If you are still stuck, open one hint.'}</p>}
+      {notYet && !log.recorded && <p role="status" className="muted">Read the first failing test: what did it call, what came back, what did it want? Trace that one call on paper. {!wroteCode(text, body.starter) && !log.tried ? 'Paste your code above to open the hints.' : 'If you are still stuck, open one hint.'}</p>}
     </>
   );
 }
 
 /** Fill-in blanks sit inside the highlighted code. If a blank can't be placed there, it is listed below. */
 function Answers({ meta, body, log }: { meta: ProblemMetaT; body: ProblemBody; log: ProblemLog }) {
-  const accepted = meta.answers ?? [], [given, setGiven] = useState<string[]>(() => accepted.map((_, i) => log.answers[i] ?? ''));
-  const [marks, setMarks] = useState<(boolean | null)[] | null>(() => log.checked ? checkAnswers(accepted.map((_, i) => log.answers[i] ?? ''), accepted) : null);
+  // The saved answers are the only copy, so another tab's typing shows up here instead of being overwritten.
+  const accepted = meta.answers ?? [], given = accepted.map((_, i) => log.answers[i] ?? '');
+  /** What was in each box at the last check. A box edited since then has no mark. */
+  const [seen, setSeen] = useState<string[] | null>(() => log.checked ? given : null);
+  const marks = seen && log.checked ? checkAnswers(given, accepted).map((m, i) => seen[i] === given[i] ? m : null) : null;
   const box = useRef<HTMLDivElement>(null), [slots, setSlots] = useState<(Element | null)[]>([]);
   const [html] = useState(() => meta.type === 'fill' ? body.starterHtml.replace(/__(\d+)__/g, '<span class="slot" data-n="$1"></span>') : '');
   useLayoutEffect(() => { if (html) setSlots(accepted.map((_, i) => box.current?.querySelector(`.slot[data-n="${i + 1}"]`) ?? null)); }, [html]); // eslint-disable-line
-  // "Start over" clears the saved answers.
-  const cleared = !log.answers.length && !log.checked;
-  useEffect(() => { if (cleared) { setMarks(null); setGiven(accepted.map(() => '')); } }, [cleared]); // eslint-disable-line
 
-  const type = (i: number, v: string) => {
-    const next = given.map((g, j) => j === i ? v : g);
-    setGiven(next);
-    if (marks) setMarks(marks.map((m, j) => j === i ? null : m));
-    patchProblem(meta.id, { answers: next });
-  };
   const check = () => {
-    const m = checkAnswers(given, accepted);
-    setMarks(m);
-    patchProblem(meta.id, { answers: given, checked: true });
-    if (m.every(Boolean)) solved(meta);
+    patchProblem(meta.id, { checked: true });
+    const now = getState().problems[meta.id].answers, all = accepted.map((_, i) => now[i] ?? '');
+    setSeen(all);
+    if (checkAnswers(all, accepted).every(Boolean)) solved(meta);
   };
   const word = meta.type === 'fill' ? 'Blank' : 'Question';
   const input = (i: number) => {
     const mark = marks?.[i], wrong = mark === false;
     return (
       <span className={`answer ${mark === true ? 'right' : wrong ? 'wrong' : ''}`}>
-        <input value={given[i]} onChange={(e) => type(i, e.target.value)} aria-label={`${word} ${i + 1}`} aria-invalid={wrong || undefined}
+        <input value={given[i]} onChange={(e) => setAnswer(meta.id, i, e.target.value)} aria-label={`${word} ${i + 1}`} aria-invalid={wrong || undefined}
           placeholder={meta.type === 'fill' ? String(i + 1) : ''} style={meta.type === 'fill' ? { width: `${Math.max(8, given[i].length + 2)}ch` } : undefined}
           autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} />
         {mark != null && <><Icon name={mark ? 'check' : 'cross'} /><span className="sr">{mark ? 'Right' : 'Not right'}</span></>}
@@ -195,7 +199,7 @@ function Ladder({ meta, body, log, now, timed }: { meta: ProblemMetaT; body: Pro
   return (
     <section className="ladder"><h2>Hints and solution</h2>
       {!open && <div className="gate">
-        <p className="muted">{meta.type === 'write' ? 'They open once you have written some code of your own.' : 'They open once you have answered every question and checked.'} Stuck before that? Give it 10 honest minutes.</p>
+        <p className="muted">{meta.type === 'write' ? 'They open once you have written some code of your own.' : 'They open once you have checked a real answer to every question.'} Stuck before that? Give it 10 honest minutes.</p>
         <div className="row">
           {left === null ? <button className="btn" onClick={() => patchProblem(id, { stuckAt: Date.now() })}><Icon name="today" />Start 10 minutes</button>
             : left > 0 ? <span className="num time" role="timer">{clock(Math.ceil(left / 1000))} left</span> : null}

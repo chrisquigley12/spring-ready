@@ -25,12 +25,14 @@ A **bag** holds items in no particular order, and the same item can be in it man
 
 `ListBag` keeps every item in a `List<T>`. `CountBag` keeps a `Map<T, Integer>` from each item to its count. Items can be `null`: both `ArrayList` and `HashMap` allow it.
 
-The same tests run on both classes.
+The same tests run on both classes. The box below shows all three files together. In the project they are separate.
 
 ## Starter
 
 ```java
 // ---- Bag.java ----
+package day14;
+
 /** Day 14: a collection with no order, where an item can appear many times. */
 public interface Bag<T> {
 
@@ -55,6 +57,8 @@ public interface Bag<T> {
 }
 
 // ---- ListBag.java ----
+package day14;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -82,6 +86,8 @@ public class ListBag<T> implements Bag<T> {
 }
 
 // ---- CountBag.java ----
+package day14;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -128,8 +134,11 @@ A second field that holds the total saves you from adding up the whole map each 
 
 ## Solution
 
+`Bag.java`
+
 ```java
-// ---- Bag.java ----
+package day14;
+
 /** Day 14: a collection with no order, where an item can appear many times. */
 public interface Bag<T> {
 
@@ -157,8 +166,13 @@ public interface Bag<T> {
         }
     }
 }
+```
 
-// ---- ListBag.java ----
+`ListBag.java`
+
+```java
+package day14;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -190,8 +204,13 @@ public class ListBag<T> implements Bag<T> {
         return items.size();
     }
 }
+```
 
-// ---- CountBag.java ----
+`CountBag.java`
+
+```java
+package day14;
+
 import java.util.HashMap;
 import java.util.Map;
 

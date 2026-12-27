@@ -63,6 +63,8 @@ Where should `p` go, to avoid putting an `x` next to the `x` you just added?
 ## Solution
 
 ```java
+package check2;
+
 /** Checkpoint 2: one method that builds a new list, and one that changes a list. The empty list is null. */
 public class IntListTasks {
 

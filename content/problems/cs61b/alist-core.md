@@ -98,6 +98,8 @@ What should happen when `capacity` comes out of this loop unchanged?
 ## Solution
 
 ```java
+package day12;
+
 /** Day 12: a list of any type, stored in an array that grows. */
 public class AList<T> {
 

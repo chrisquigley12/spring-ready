@@ -78,6 +78,8 @@ Which two places need this loop?
 ## Solution
 
 ```java
+package check3;
+
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 

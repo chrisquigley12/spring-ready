@@ -95,6 +95,35 @@ After the loop in `sameItems`, what must be true about both iterators if the lis
 ## Solution
 
 ```java
+package day18;
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import java.util.Objects;
+
+/** Day 18: a singly linked list that you can use in a for-each loop. */
+public class LinkedBag<T> implements Iterable<T> {
+
+    private class Node {
+        T item;
+        Node next;
+
+        Node(T item, Node next) {
+            this.item = item;
+            this.next = next;
+        }
+    }
+
+    /** The first real item is at sentinel.next. */
+    private Node sentinel = new Node(null, null);
+    private Node last = sentinel;
+
+    /** Adds x to the end. */
+    public void addLast(T x) {
+        last.next = new Node(x, null);
+        last = last.next;
+    }
+
     /** Returns a new iterator from the first item to the last. Write its class as a private inner class below. */
     @Override
     public Iterator<T> iterator() {
@@ -126,7 +155,7 @@ After the loop in `sameItems`, what must be true about both iterators if the lis
         }
         return !mine.hasNext() && !theirs.hasNext();
     }
-//+
+
     private class NodeIterator implements Iterator<T> {
         private Node current = sentinel.next;
 
@@ -145,7 +174,7 @@ After the loop in `sameItems`, what must be true about both iterators if the lis
             return result;
         }
     }
-//+
+}
 ```
 
 ## Why it works

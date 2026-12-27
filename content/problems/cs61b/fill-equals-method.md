@@ -11,15 +11,15 @@ day: 19
 runner: none
 answers:
   - ["Object o"]
-  - ["o instanceof PlayingCard other"]
-  - ["rank == other.rank", "other.rank == rank", "this.rank == other.rank"]
-  - ["suit.equals(other.suit)", "other.suit.equals(suit)", "this.suit.equals(other.suit)"]
+  - ["o instanceof PlayingCard other", "(o instanceof PlayingCard other)"]
+  - ["rank == other.rank", "other.rank == rank", "this.rank == other.rank", "other.rank == this.rank"]
+  - ["suit.equals(other.suit)", "other.suit.equals(suit)", "this.suit.equals(other.suit)", "other.suit.equals(this.suit)", "Objects.equals(suit, other.suit)", "Objects.equals(other.suit, suit)", "Objects.equals(this.suit, other.suit)"]
   - ["false"]
   - ["rank + \" of \" + suit", "this.rank + \" of \" + this.suit"]
 ---
 ## Prompt
 
-Two playing cards are equal when they have the same rank and the same suit. Printing a card should look like `7 of hearts`. `suit` is never `null`. Fill in the blanks. Use `o` and `other` as the names of your variables.
+Two playing cards are equal when they have the same rank and the same suit. Printing a card should look like `7 of hearts`. `suit` is never `null`. Fill in the blanks. Compare the rank first, then the suit. Use `o` and `other` as the names of your variables.
 
 ## Starter
 

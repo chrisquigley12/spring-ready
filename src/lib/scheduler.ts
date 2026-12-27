@@ -38,9 +38,9 @@ const AREA: Record<string, string> = { cs61b: 'CS 61B', data8: 'Data C8', interv
 /**
  * Today's cards: everything due (longest overdue first), then new cards.
  * A new card appears once its lesson's day has come, at most NEW_PER_DAY a day.
- * `contentDay` is the plan day the reader is on, 0 before Day 1.
+ * `contentDay` is the plan day the reader is on, 0 before Day 1. `ahead` holds lessons that were moved to a later day.
  */
-export function buildQueue(deck: Deck, state: State, today: Iso, contentDay: number): ReviewItem[] {
+export function buildQueue(deck: Deck, state: State, today: Iso, contentDay: number, ahead: ReadonlySet<string> = new Set()): ReviewItem[] {
   const lessonDay = new Map(deck.lessons.map((l) => [l.id, l.day]));
   const due: (ReviewItem & { due: Iso })[] = [];
   const fresh: (ReviewItem & { day: number })[] = [];
@@ -53,7 +53,7 @@ export function buildQueue(deck: Deck, state: State, today: Iso, contentDay: num
       if (log.due <= today) due.push({ ...item, due: log.due });
     } else {
       const day = lessonDay.get(c.lesson);
-      if (day !== undefined && day <= contentDay) fresh.push({ ...item, day });
+      if (day !== undefined && day <= contentDay && !ahead.has(c.lesson)) fresh.push({ ...item, day });
     }
   }
   const byId = new Map(deck.problems.map((p) => [p.id, p]));
@@ -73,6 +73,16 @@ export function buildQueue(deck: Deck, state: State, today: Iso, contentDay: num
   fresh.sort((a, b) => a.day - b.day);
   return [...due, ...fresh.slice(0, Math.max(0, NEW_PER_DAY - addedToday))];
 }
+
+/** Cards already started that aren't due yet, soonest first. For going over a course once more. */
+export function aheadCards(deck: Deck, state: State, today: Iso, area?: string): ReviewItem[] {
+  return deck.cards.filter((c) => (!area || c.area === area) && state.cards[c.id]?.last && state.cards[c.id].due > today)
+    .sort((a, b) => state.cards[a.id].due.localeCompare(state.cards[b.id].due))
+    .map((c) => ({ id: c.id, kind: 'card', label: AREA[c.area] ?? c.area, front: c.front, back: c.back, fresh: false }));
+}
+/** Remembering a card early proves little, so its date stays. Forgetting it is real news: it comes back tomorrow. */
+export const gradeAhead = (log: CardLog, grade: Grade, today: Iso): CardLog =>
+  grade === 'again' ? { ...log, box: 1, due: addDays(today, 1), lapses: log.lapses + 1 } : log;
 
 /** Share of repeat reviews remembered, or null before there are any. */
 export function retention(state: State): number | null {

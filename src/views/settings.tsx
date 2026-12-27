@@ -1,15 +1,13 @@
 import { useRef, useState } from 'react';
 import { dateWithYear, isoOf, shortDate } from '../lib/dates.ts';
-import { BEFORE_IMPORT_KEY, blankState, exportText, readImport, summarize, type State, type Theme } from '../lib/state.ts';
+import { BEFORE_IMPORT_KEY, blankState, exportText, MAX_CHARS, readImport, summarize, type State, type Theme } from '../lib/state.ts';
 import { confirm, Icon, Page } from '../ui/bits.tsx';
-import { getState, getToday, update, useApp } from '../ui/store.ts';
+import { getState, getToday, replaceState, update, useApp } from '../ui/store.ts';
 import { applyTheme } from '../ui/theme.ts';
 import { toast } from '../ui/toast.ts';
 
 const THEMES: [Theme, string][] = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']];
 const ROWS: [keyof ReturnType<typeof summarize>, string][] = [['blocks', 'Blocks done'], ['problems', 'Problems with a result'], ['cards', 'Cards started'], ['errors', 'Error-log entries'], ['checkins', 'Check-ins']];
-/** Keeps a copy of what is about to be replaced. */
-const keepCopy = () => { try { localStorage.setItem(BEFORE_IMPORT_KEY, JSON.stringify({ state: getState(), at: getToday() })); return true; } catch { return false; } };
 const readCopy = (): { state: unknown; at: string } | null => { try { return JSON.parse(localStorage.getItem(BEFORE_IMPORT_KEY) ?? 'null'); } catch { return null; } };
 
 export default function Settings() {
@@ -27,15 +25,18 @@ export default function Settings() {
     setError(''); setPreview(null);
     if (!f) return;
     const r = readImport(await f.text());
-    if (r.ok) setPreview({ state: r.state, exportedAt: r.exportedAt, name: f.name }); else setError(r.error);
+    if (!r.ok) setError(r.error);
+    else if (JSON.stringify(r.state).length > MAX_CHARS) setError(`This file holds more than this browser can store for one site (about 5 MB). Nothing was changed.`);
+    else setPreview({ state: r.state, exportedAt: r.exportedAt, name: f.name });
     file.current!.value = '';
   };
   const replace = (next: State, text: string) => {
-    const kept = keepCopy(), before = getState();
-    update(() => next);
-    applyTheme(next.theme);
+    const before = getState(), r = replaceState(next);
     setPreview(null); setCopy(readCopy());
-    toast(kept ? `${text} A copy of what was here is kept below.` : text, { label: 'Undo', run: () => { update(() => before); applyTheme(before.theme); } });
+    if (!r.ok) { setError(r.error); return; }
+    setError('');
+    applyTheme(next.theme);
+    toast(`${text} A copy of what was here is kept below.`, { label: 'Undo', run: () => { const back = replaceState(before); if (back.ok) applyTheme(before.theme); else setError(back.error); setCopy(readCopy()); } });
   };
   const mine = summarize(s), theirs = preview && summarize(preview.state);
   return (

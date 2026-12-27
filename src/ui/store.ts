@@ -1,11 +1,11 @@
 /** The one place state lives and is saved. */
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { addDays, clock, isIso, isoOf, minutesText, type Iso } from '../lib/dates.ts';
-import { dayNumber, effectivePlan, minimumOf } from '../lib/plan.ts';
-import { problemCard, queueFor } from '../lib/scheduler.ts';
-import { blankProblem, KEY, load, migrate, save, type Outcome, type ProblemLog, type SaveProblem, type State } from '../lib/state.ts';
+import { contentDayOn, dayNumber, effectivePlan, type EffDay } from '../lib/plan.ts';
+import { buildQueue, problemCard, queueFor } from '../lib/scheduler.ts';
+import { blankProblem, KEY, load, migrate, replaceSaved, save, type CheckpointRun, type Outcome, type ProblemLog, type Replaced, type SaveProblem, type State } from '../lib/state.ts';
 import * as T from '../lib/timer.ts';
-import { core, plan, plannedMinutes } from './data.ts';
+import { blockOf, core, plan, plannedMinutes } from './data.ts';
 import { toast } from './toast.ts';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -19,20 +19,37 @@ const emit = () => listeners.forEach((f) => f());
 const subscribe = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 
 export const getState = () => state;
+const stored = () => { try { return storage?.getItem(KEY) ?? null; } catch { return null; } };
+/** The saved text this tab last wrote or read. Anything else in storage came from another tab. */
+let known = stored();
+/** Takes another tab's version first, so a change here is added to it instead of replacing it. */
+function sync() {
+  const text = stored();
+  if (text === null || text === known) return false;
+  known = text;
+  try { state = migrate(JSON.parse(text)); return true; } catch { return false; /* a broken write: keep ours */ }
+}
 export function update(fn: (s: State) => State) {
-  const next = fn(state);
-  if (next === state) return;
+  const changed = sync(), next = fn(state);
+  if (next === state) { if (changed) emit(); return; }
   state = next;
   problem = save(storage, state);
+  if (!problem) known = stored();
   emit();
+}
+/** Replaces everything (import, undo, reset), or changes nothing and says why. */
+export function replaceState(next: State): Replaced {
+  sync();
+  const r = replaceSaved(storage, next, state, today);
+  known = stored();
+  if (r.ok) { state = next; problem = null; }
+  emit();
+  return r;
 }
 export const useApp = () => useSyncExternalStore(subscribe, getState);
 export const useSaveProblem = () => useSyncExternalStore(subscribe, () => problem);
-// Another tab saved: take its version, so two tabs never overwrite each other.
-addEventListener('storage', (e) => {
-  if (e.key !== KEY || !e.newValue) return;
-  try { state = migrate(JSON.parse(e.newValue)); emit(); } catch { /* ignore a broken write */ }
-});
+// Another tab saved: show its version right away.
+addEventListener('storage', (e) => { if (e.key === KEY && sync()) emit(); });
 
 /* ---------- today ---------- */
 /** ?date=YYYY-MM-DD, before or after the #, pretends it is another day. It sticks until a reload without it. */
@@ -44,7 +61,8 @@ let override = asked();
 let today: Iso = override ?? isoOf(new Date());
 export const isPretend = () => override !== null;
 
-export const checkpointEnds = (run: { startedAt: number; finishedAt: number | null }, minutes: number) => run.finishedAt ?? run.startedAt + minutes * 60_000;
+/** `minutes` is the full length. A run on a minimum day has its own. */
+export const checkpointEnds = (run: CheckpointRun, minutes: number) => run.finishedAt ?? run.startedAt + (run.short?.minutes ?? minutes) * 60_000;
 /** The checkpoint being taken right now, if any. */
 export const activeCheckpoint = (s: State, now: number) => plan.days.find((d) => {
   const run = d.checkpoint && s.checkpoints[d.checkpoint.id];
@@ -77,15 +95,36 @@ export function useNow(on: boolean, every = 1000) {
   return now;
 }
 
+/** Today as planned, or null outside the 24 days. */
+export function todayPlan(): EffDay | null {
+  const n = dayNumber(plan, today);
+  return n >= 1 && n <= plan.days.length ? effectivePlan(plan, state, today).days[n - 1] : null;
+}
+/** Today's minimum item for this checkpoint, when today is set to the minimum version. */
+export function shortCheckpoint(id: string) {
+  const day = todayPlan(), block = plan.days.find((d) => d.checkpoint?.id === id)?.blocks.find((b) => b.action === 'checkpoint')?.id;
+  const item = day?.content && state.minimumOn[day.content.day] ? day.minimum.find((m) => m.block === block && m.problems.length) : undefined;
+  return item ? { key: item.key, problems: item.problems, minutes: item.minutes } : null;
+}
+/** A block's title as today has it: a second pass keeps the id but not the work, and a short checkpoint isn't the full one. */
+export function titleToday(id: string): string {
+  const day = todayPlan(), block = day?.blocks.find((b) => b.id === id) ?? blockOf(id), title = block?.title ?? '';
+  const cp = plan.days.find((d) => d.checkpoint && d.blocks.some((b) => b.id === id && b.action === 'checkpoint'))?.checkpoint;
+  const run = cp && state.checkpoints[cp.id];
+  return cp && (run ? run.short : shortCheckpoint(cp.id)) ? `${title.replace(/ \(\d+ minutes\)$/, '')}, short version` : title;
+}
+/** Cards due now. New cards wait until the lesson they come from has had its day. */
+export const queueOn = (s: State, date: Iso) => buildQueue(deck, s, date, contentDayOn(plan, s, date), effectivePlan(plan, s, date).lessonsAhead);
+
 /**
  * How long the timer runs for a block. On a minimum day that is the block's share of the 45 minutes,
  * up to and including its first open item, since a block can appear twice.
  */
 export function targetMinutes(id: string): number {
-  const n = dayNumber(plan, today), day = n >= 1 && n <= plan.days.length ? effectivePlan(plan, state, today).days[n - 1] : null;
+  const day = todayPlan();
   if (!day?.content || !state.minimumOn[day.content.day]) return plannedMinutes(id);
   let sum = 0;
-  for (const m of minimumOf(plan, state, day.content, day.date)) if (m.block === id) {
+  for (const m of day.minimum) if (m.block === id) {
     sum += m.minutes;
     if (!state.minimum[m.key]) break;
   }
@@ -112,11 +151,16 @@ export function currentBlock(shown?: string): string | null {
   if (state.timer) return state.timer.block;
   if (picked && !state.blocks[picked]?.done) return picked;
   if (shown) return shown;
-  const n = dayNumber(plan, today);
-  const day = n >= 1 && n <= plan.days.length ? effectivePlan(plan, state, today).days[n - 1] : null;
-  return day?.blocks.find((b) => !state.blocks[b.id]?.done)?.id ?? null;
+  return todayPlan()?.blocks.find((b) => !state.blocks[b.id]?.done)?.id ?? null;
 }
 
+/** Changes one answer and leaves the others as they are, so two open tabs can both be typed in. */
+export const setAnswer = (id: string, i: number, v: string) => update((s) => {
+  const log = s.problems[id] ?? blankProblem(), answers = [...log.answers];
+  while (answers.length <= i) answers.push('');
+  answers[i] = v;
+  return { ...s, problems: { ...s.problems, [id]: { ...log, answers } } };
+});
 export const patchProblem = (id: string, patch: Partial<ProblemLog>) =>
   update((s) => ({ ...s, problems: { ...s.problems, [id]: { ...(s.problems[id] ?? blankProblem()), ...patch } } }));
 

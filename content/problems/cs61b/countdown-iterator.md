@@ -87,6 +87,8 @@ For which values of `current` is there still something to return?
 ## Solution
 
 ```java
+package day18;
+
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 

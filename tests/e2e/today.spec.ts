@@ -61,6 +61,7 @@ test('a minimum day takes 45 minutes and keeps the streak', async ({ page }) => 
 test('a first visit on Day 2 starts with setup, explains itself, and can restart the plan', async ({ page }) => {
   await open(page, { day: 2 });
   await expect(page.getByRole('heading', { name: "You're starting on Day 2. That's fine." })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(first.theme);
   await expect(page.locator('.block h2').first()).toHaveText(first.blocks[0].title);
   await expect(page.locator('.block.now')).toContainText('Moved from Day 1');
   const minutes = (await page.locator('.block .mins').allTextContents()).reduce((n, t) => n + parseInt(t), 0);
@@ -69,7 +70,7 @@ test('a first visit on Day 2 starts with setup, explains itself, and can restart
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(first.theme);
   await expect(page.locator('.block')).toHaveCount(first.blocks.length);
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(plan.days[1].theme);
+  await expect(page.getByRole('heading', { name: "You're starting on Day 2. That's fine." })).toBeVisible();
 });
 
 test('a minimum day before setup is done asks for setup first', async ({ page }) => {

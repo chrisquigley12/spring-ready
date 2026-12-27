@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contentDayOn, dayAsSeen, dayStatus, effectivePlan, FULL_DAY, minimumDoneOn, minimumOf, scoreCheckpoint, streak } from '../../src/lib/plan.ts';
+import { contentDayOn, dayAsSeen, dayStatus, effectivePlan, FULL_DAY, minimumDoneOn, scoreCheckpoint, streak } from '../../src/lib/plan.ts';
 import type { State } from '../../src/lib/state.ts';
 import { day, finish, fixturePlan, fresh, range, solve } from './fixture.ts';
 
@@ -21,7 +21,7 @@ describe('replanning', () => {
     expect(e.moves[0]).toMatchObject({ from: 2, to: 3, block: { id: 'd02-java2' } });
     expect(e.moves[0].reason).toBeTruthy();
     // 50 minutes needs both the 25-minute priority 3 block and the 40-minute priority 2 block.
-    expect(e.moves[0].replaced.map((b) => b.id)).toEqual(['d03-data8', 'd03-interview']);
+    expect(e.days[2].replaced.map((b) => b.id)).toEqual(['d03-data8', 'd03-interview']);
     expect(e.drops.map((d) => d.block.id).sort()).toEqual(['d02-data8', 'd03-data8', 'd03-interview']);
     expect(e.drops.every((d) => d.reason)).toBe(true);
     expect(e.days[2].blocks[0]).toMatchObject({ id: 'd02-java2', from: 2 });
@@ -31,14 +31,14 @@ describe('replanning', () => {
     const p = fixturePlan();
     p.days[1].blocks[1].minutes = 20;
     const s = finish(fresh(), p, [1, 2], ['d02-java2']);
-    expect(effectivePlan(p, s, day(3)).moves[0].replaced.map((b) => b.id)).toEqual(['d03-data8']);
+    expect(effectivePlan(p, s, day(3)).days[2].replaced.map((b) => b.id)).toEqual(['d03-data8']);
   });
 
   it('keeps an early block that a later, bigger one made unnecessary', () => {
     const p = fixturePlan();
     p.days[1].blocks[1].minutes = 40;
     const s = finish(fresh(), p, [1, 2], ['d02-java2']);
-    expect(effectivePlan(p, s, day(3)).moves[0].replaced.map((b) => b.id)).toEqual(['d03-interview']);
+    expect(effectivePlan(p, s, day(3)).days[2].replaced.map((b) => b.id)).toEqual(['d03-interview']);
   });
 
   it('never exceeds 180 minutes and never stacks two days of work, however much was missed', () => {
@@ -92,8 +92,9 @@ describe('replanning', () => {
   it('says so when essential work no longer fits', () => {
     const s = finish(fresh(), plan, range(1, 23), ['d22-java', 'd22-java2']);
     const e = effectivePlan(plan, s, day(24));
-    expect(e.moves).toHaveLength(1);
-    expect(e.drops.filter((d) => d.kind === 'no-room').map((d) => d.block.id)).toEqual(['d22-java2']);
+    // Both missed blocks come first, and the plan gives up its own last block instead.
+    expect(e.moves.map((m) => m.block.id)).toEqual(['d22-java', 'd22-java2']);
+    expect(e.drops.filter((d) => d.kind === 'no-room').map((d) => d.block.id)).toEqual(['d24-java2']);
   });
 
   it('drops everything open after the last day', () => {
@@ -114,7 +115,7 @@ describe('replanning', () => {
 
   it('still moves a skipped essential block when the finished blocks happen to cover the minimum', () => {
     const s = finish(fresh(), plan, [1, 2], ['d02-java2']);
-    expect(minimumDoneOn(plan, s, plan.days[1], day(2))).toBe(day(2));
+    expect(minimumDoneOn(s, dayAsSeen(plan, s, 2, day(3)))).toBe(day(2));
     expect(effectivePlan(plan, s, day(3)).moves.map((m) => m.block.id)).toEqual(['d02-java2']);
   });
 });
@@ -122,7 +123,7 @@ describe('replanning', () => {
 describe('checkpoints', () => {
   const taken = (outcomes: ('alone' | 'hints' | 'read')[], on = 7, declined = false) => {
     let s = finish(fresh(), plan, range(1, 7));
-    s.checkpoints = { check1: { date: day(on), startedAt: 1, finishedAt: 2, declined } };
+    s.checkpoints = { check1: { date: day(on), startedAt: 1, finishedAt: 2, declined, short: null } };
     outcomes.forEach((o, i) => { s = solve(s, 'abcd'[i], day(on), o); });
     return s;
   };
@@ -160,7 +161,7 @@ describe('checkpoints', () => {
   it('schedules the second pass after a late checkpoint', () => {
     const s = taken(['read'], 8);
     s.blocks['d07-check'] = { done: day(8), seconds: 0 };
-    expect(effectivePlan(plan, s, day(8)).days[7].theme).toBe('Theme 8');
+    expect(effectivePlan(plan, s, day(8)).days[7].reteach).toBeNull();
     const e = effectivePlan(plan, finish(s, plan, [8], ['d08-interview', 'd08-data8']), day(9));
     expect(e.days[8].blocks[0]).toMatchObject({ id: 'd08-java-again', title: 'Second pass block' });
   });
@@ -201,10 +202,11 @@ describe('streak and status', () => {
   });
   it('uses the setup minimum until setup is done', () => {
     const s = fresh();
-    expect(minimumOf(plan, s, plan.days[2], day(3)).map((m) => [m.key, m.block])).toEqual([['3:0', 'd01-java'], ['3:1', 'd03-review']]);
+    const first = (n: number) => dayAsSeen(plan, s, n, day(n)).minimum;
+    expect(first(3).map((m) => [m.key, m.block])).toEqual([['1:0', 'd01-java'], ['3:1', 'd03-review']]);
     s.blocks['d01-java'] = { done: day(3), seconds: 0 };
-    expect(minimumOf(plan, s, plan.days[2], day(3))[0].block).toBe('d01-java');
-    expect(minimumOf(plan, s, plan.days[3], day(4))[0].block).toBe('d04-java');
+    expect(first(3)[0].block).toBe('d01-java');
+    expect(first(4)[0].block).toBe('d01-java2');
   });
   it('counts a day whose blocks were partly replaced', () => {
     const s = finish(fresh(), plan, [1, 2], ['d01-java', 'd02-interview', 'd02-data8']);

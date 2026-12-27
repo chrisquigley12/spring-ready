@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { LinkT } from '../../scripts/schema.ts';
 import { dateWithYear } from '../lib/dates.ts';
 import { takeScroll } from './router.ts';
@@ -79,10 +79,20 @@ export const NotFound = ({ what }: { what: string }) => (
 /** Native modal dialog: traps focus, closes on Escape, and returns focus to where it was. */
 export function Dialog({ title, onClose, children, className = '' }: { title: string; onClose: () => void; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current!;
+  useLayoutEffect(() => {
+    const d = ref.current!, opener = document.activeElement as HTMLElement | null, home = opener?.closest<HTMLElement>('section, article, main');
     if (!d.open) d.showModal();
-    return () => d.close();
+    return () => {
+      d.close();
+      if (!opener || opener === document.body) return;
+      if (opener.isConnected) opener.focus({ preventScroll: true });
+      // The action may disable or replace the button that opened this. Then stay in the same part of the page.
+      requestAnimationFrame(() => {
+        if (document.activeElement !== document.body && document.activeElement?.isConnected && !(document.activeElement as HTMLButtonElement).disabled) return;
+        if (opener.isConnected && !(opener as HTMLButtonElement).disabled) opener.focus({ preventScroll: true });
+        else if (home?.isConnected) { home.tabIndex = -1; home.focus({ preventScroll: true }); }
+      });
+    };
   }, []);
   return (
     <dialog ref={ref} className={className} aria-labelledby="dialog-title" onCancel={(e) => { e.preventDefault(); onClose(); }}

@@ -74,6 +74,8 @@ Java's own array error is already an `IndexOutOfBoundsException`. Does its messa
 ## Solution
 
 ```java
+package day13;
+
 /** Day 13: methods that check their input before they use it. */
 public class CheckedTools {
 

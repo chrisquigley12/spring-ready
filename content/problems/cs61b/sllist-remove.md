@@ -104,6 +104,9 @@ while (p.next != null) {
 ## Solution
 
 ```java
+package day10;
+
+/** Day 10: removing from a list with a sentinel. The fields and the first few methods are written for you. */
 public class ShrinkingList {
 
     private static class IntNode {
@@ -116,9 +119,11 @@ public class ShrinkingList {
         }
     }
 
+    /** The first real item is at sentinel.next. The sentinel is never null. */
     private IntNode sentinel;
     private int size;
 
+    /** Creates a list with these values in order. new ShrinkingList() is empty. */
     public ShrinkingList(int... values) {
         sentinel = new IntNode(0, null);
         for (int i = values.length - 1; i >= 0; i -= 1) {
@@ -127,10 +132,12 @@ public class ShrinkingList {
         size = values.length;
     }
 
+    /** Returns how many values are in this list. */
     public int size() {
         return size;
     }
 
+    /** Returns the values as text, such as "5 6 2". The empty list is "". */
     public String asText() {
         String text = "";
         for (IntNode p = sentinel.next; p != null; p = p.next) {
@@ -139,6 +146,7 @@ public class ShrinkingList {
         return text.trim();
     }
 
+    /** Removes the first x from this list and returns true. Returns false if x isn't there. */
     public boolean removeOne(int x) {
         IntNode p = sentinel;
         while (p.next != null) {
@@ -152,6 +160,7 @@ public class ShrinkingList {
         return false;
     }
 
+    /** Removes every x from this list. Returns how many were removed. */
     public int removeEvery(int x) {
         int removed = 0;
         IntNode p = sentinel;

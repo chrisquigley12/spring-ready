@@ -92,6 +92,8 @@ Is `==` or `equals` the right test for "the same group"? Which one looks at ever
 ## Solution
 
 ```java
+package day21;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

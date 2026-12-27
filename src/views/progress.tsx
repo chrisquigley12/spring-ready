@@ -35,7 +35,7 @@ export default function Progress() {
         <p className="muted small">The bar is the whole plan, the filled part is done, and the mark is where the plan is today.</p></section>
       <section className="section"><h2>Checkpoints</h2>
         <ul className="plain rows">{plan.days.filter((d) => d.checkpoint).map((d) => { const r = results.find((x) => x.id === d.checkpoint!.id); return (
-          <li key={d.day}><a href={`#/checkpoint/${d.checkpoint!.id}`}>{d.checkpoint!.title}</a><span className="num">{r ? `${r.points} of ${r.of}, ${r.weak ? 'below' : 'reached'} the mark of ${r.pass}` : <span className="muted">Day {d.day}</span>}</span></li>); })}</ul></section>
+          <li key={d.day}><a href={`#/checkpoint/${d.checkpoint!.id}`}>{d.checkpoint!.title}</a><span className="num">{r ? `${r.points} of ${r.of}, ${r.weak ? 'below' : 'reached'} the mark of ${r.pass}${r.short ? ', short version' : ''}` : <span className="muted">Day {d.day}</span>}</span></li>); })}</ul></section>
       {checkins.length > 0 && <section className="section"><h2>Confidence</h2><ol className="plain dots">{checkins.map(([d, x]) => <li key={d}><span className="dot-col" aria-hidden="true">{[5, 4, 3, 2, 1].map((k) => <i key={k} className={k <= x.confidence ? 'on' : ''} />)}</span><span className="num">{shortDate(d)}</span><span className="sr">: {x.confidence} of 5</span></li>)}</ol></section>}
     </Page>
   );

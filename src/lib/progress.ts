@@ -55,7 +55,8 @@ export function verdict(plan: PlanT, state: State, today: Iso): Verdict {
   const carried = eff.moves.filter((m) => eff.days[m.from - 1].date < today);
   const lost = eff.drops.filter((d) => d.kind === 'no-room' || (d.kind === 'minimum' && d.block.priority === 1));
   const minutes = (xs: { block: BlockT }[]) => xs.reduce((s, x) => s + x.block.minutes, 0);
-  const behind = minutes(carried) + minutes(lost);
+  // Later work pushed off the end is reported below, but only work already missed counts as time behind.
+  const behind = minutes(carried) + minutes(lost.filter((d) => eff.days[d.day - 1].date < today));
   const weak = checkpointResults(plan, state).filter((r) => r.weak && state.checkpoints[r.id].date < today).at(-1);
 
   const cuts: Verdict['cuts'] = [];
@@ -74,7 +75,7 @@ export function verdict(plan: PlanT, state: State, today: Iso): Verdict {
   const noRoom = lost.filter((d) => d.kind === 'no-room').length;
   const parts = [`${h(behind)} of essential work from past days isn't done.`];
   if (carried.length) parts.push(`${carried.length === 1 ? 'One block has' : `${carried.length} blocks have`} been moved to a later day.`);
-  if (noRoom) parts.push(`${noRoom === 1 ? 'One block no longer fits' : `${noRoom} blocks no longer fit`} anywhere.`);
+  if (noRoom) parts.push(`${noRoom === 1 ? 'One essential block no longer fits' : `${noRoom} essential blocks no longer fit`} before classes start.`);
   return { level: behind > SLIGHT || noRoom ? 'behind' : 'slightly-behind', behind, cuts, reason: parts.join(' ') };
 }
 

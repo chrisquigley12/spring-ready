@@ -66,6 +66,8 @@ Why does this loop stop at `size - 1` and not `size`?
 ## Solution
 
 ```java
+package reteach17;
+
 /** Day 17, second look: move items inside an array. The first size boxes are the list. */
 public class ArrayShift {
 

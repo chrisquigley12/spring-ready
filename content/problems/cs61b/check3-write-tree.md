@@ -76,6 +76,26 @@ What do you do when `t.item` is equal to `x`?
 ## Solution
 
 ```java
+package check3;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Checkpoint 3: one method for any tree, and one for a binary search tree. The empty tree is null. */
+public class TreeTasks {
+
+    public static class Node {
+        public int item;
+        public Node left;
+        public Node right;
+
+        public Node(int item, Node left, Node right) {
+            this.item = item;
+            this.left = left;
+            this.right = right;
+        }
+    }
+
     /** Returns the items exactly d links below the root, from left to right. */
     public static List<Integer> atDepth(Node t, int d) {
         List<Integer> result = new ArrayList<>();
@@ -96,7 +116,7 @@ What do you do when `t.item` is equal to `x`?
         }
         return best;
     }
-//+
+
     private static void addAtDepth(Node t, int d, List<Integer> result) {
         if (t == null) {
             return;
@@ -108,7 +128,7 @@ What do you do when `t.item` is equal to `x`?
         addAtDepth(t.left, d - 1, result);
         addAtDepth(t.right, d - 1, result);
     }
-//+
+}
 ```
 
 ## Why it works

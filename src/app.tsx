@@ -1,13 +1,11 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { clock } from './lib/dates.ts';
-import { buildQueue } from './lib/scheduler.ts';
-import { contentDayOn } from './lib/plan.ts';
 import { DAMAGED_KEY } from './lib/state.ts';
 import { elapsed } from './lib/timer.ts';
 import { ConfirmHost, Dialog, Icon, NotFound, type IconName } from './ui/bits.tsx';
-import { AREAS, blockOf, plan } from './ui/data.ts';
+import { AREAS, blockOf } from './ui/data.ts';
 import { go, useRoute } from './ui/router.ts';
-import { activeCheckpoint, checkpointEnds, currentBlock, deck, getState, isPretend, pickBlock, targetMinutes, toggleTimer, update, useApp, useNow, useSaveProblem, useToday, wasDamaged } from './ui/store.ts';
+import { activeCheckpoint, checkpointEnds, currentBlock, getState, isPretend, pickBlock, queueOn, targetMinutes, titleToday, toggleTimer, update, useApp, useNow, useSaveProblem, useToday, wasDamaged } from './ui/store.ts';
 import { dismissToast, useToast } from './ui/toast.ts';
 import { applyUpdate, dismissUpdate, useUpdate } from './ui/update.ts';
 import { DayPage, Today } from './views/today.tsx';
@@ -89,7 +87,7 @@ function Running() {
   const left = targetMinutes(block.id) * 60 - elapsed(s, block.id, now);
   return (
     <div className="running">
-      <a href="#/"><span className="num">{left >= 0 ? clock(left) : `+${clock(-left)}`}</span><span className="running-title">{block.title}</span></a>
+      <a href="#/"><span className="num">{left >= 0 ? clock(left) : `+${clock(-left)}`}</span><span className="running-title">{titleToday(block.id)}</span></a>
       <button className="icon-btn" onClick={() => toggleTimer(block.id)} aria-label="Pause timer"><Icon name="pause" /></button>
     </div>
   );
@@ -157,7 +155,7 @@ export function App() {
   useEffect(() => { if (!getState().firstUse) update((st) => ({ ...st, firstUse: today })); }, [today]);
   useEffect(() => { setMore(false); }, [here]);
 
-  const due = buildQueue(deck, s, today, contentDayOn(plan, s, today)).length;
+  const due = queueOn(s, today).length;
   const active = (p: string) => p === '' ? here === '' || here.startsWith('day/') : here === p || here.startsWith(p + '/') || (p === 'practice' && here.startsWith('checkpoint/')) || (p === 'plan' && here.startsWith('weekly/'));
   const item = ([p, label]: readonly [string, string, IconName?]) => (
     <a key={p} href={`#/${p}`} aria-current={active(p) ? 'page' : undefined}>{label}{p === 'review' && due > 0 && <span className="count num" aria-label={`, ${due} due`}>{due}</span>}</a>

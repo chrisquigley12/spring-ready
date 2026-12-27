@@ -80,6 +80,8 @@ This assumes `best` isn't empty yet. What do you do for the first item?
 ## Solution
 
 ```java
+package day15;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

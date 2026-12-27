@@ -96,6 +96,9 @@ In `addAllFrom`, save `other.size` in a variable before you add anything, and co
 ## Solution
 
 ```java
+package day10;
+
+/** Day 10: a list of ints that hides its nodes. size() must take the same time however long the list is. */
 public class SLList {
     private static class IntNode {
         int item;
@@ -107,23 +110,28 @@ public class SLList {
         }
     }
 
+    /** The first node, or null if the list is empty. */
     private IntNode first;
     private int size;
 
+    /** Creates an empty list. */
     public SLList() {
         first = null;
         size = 0;
     }
 
+    /** Adds x to the front of this list. */
     public void addFirst(int x) {
         first = new IntNode(x, first);
         size += 1;
     }
 
+    /** Returns how many values are in this list. */
     public int size() {
         return size;
     }
 
+    /** Returns the value at position i, counting from 0. i is always a real position. */
     public int get(int i) {
         IntNode p = first;
         while (i > 0) {
@@ -133,6 +141,7 @@ public class SLList {
         return p.item;
     }
 
+    /** Returns the position of the first x, or -1 if x isn't in this list. */
     public int indexOf(int x) {
         int i = 0;
         for (IntNode p = first; p != null; p = p.next) {
@@ -144,6 +153,10 @@ public class SLList {
         return -1;
     }
 
+    /**
+     * Adds every value of other to the end of this list, in order.
+     * other keeps its own values, unless other is this same list.
+     */
     public void addAllFrom(SLList other) {
         IntNode last = first;
         while (last != null && last.next != null) {

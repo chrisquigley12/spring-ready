@@ -62,6 +62,8 @@ Which base case has to come before this line?
 ## Solution
 
 ```java
+package day17;
+
 /** Day 17: two lists take turns. The empty list is null. */
 public class Interleave {
 

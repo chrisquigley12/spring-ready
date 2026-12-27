@@ -94,6 +94,8 @@ If the history is full, `boxOf(size)` and `oldest` are the same box. That lets b
 ## Solution
 
 ```java
+package day13;
+
 import java.util.ArrayList;
 import java.util.List;
 

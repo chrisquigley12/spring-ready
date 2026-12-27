@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { daysBetween, longDate, minutesText, plural, shortDate } from '../lib/dates.ts';
-import { contentDayOn, dayAsSeen, dayNumber, effectivePlan, minimumDoneOn, minimumOf, streak, type EffDay, type Planned } from '../lib/plan.ts';
+import { dayAsSeen, dayNumber, effectivePlan, minimumDoneOn, streak, type EffDay, type Planned, type Swap } from '../lib/plan.ts';
 import { needsBackup, verdict } from '../lib/progress.ts';
-import { buildQueue } from '../lib/scheduler.ts';
 import type { State } from '../lib/state.ts';
 import { elapsed } from '../lib/timer.ts';
 import { Icon, NotFound, Out, Page, termLabel, type IconName } from '../ui/bits.tsx';
 import { AREAS, blockOf, core, found, lessonOf, linkOf, plan, problemOf, referenceOf, TYPES } from '../ui/data.ts';
 import { BlockTimer, Checklist, ErrorForm, problemStatus, Status } from '../ui/log.tsx';
-import { deck, setBlockDone, update, useApp, useNow, useToday } from '../ui/store.ts';
+import { queueOn, setBlockDone, shortCheckpoint, titleToday, update, useApp, useNow, useToday } from '../ui/store.ts';
 import { toast } from '../ui/toast.ts';
 
 const total = plan.days.length;
@@ -44,7 +43,7 @@ function DayView({ n, s, today }: { n: number; s: State; today: string }) {
     <Page title="Before you started" above={`Day ${n} of ${total} · ${longDate(day.date)}`} lead="Your plan began on a later date, so there is nothing to do here.">
       <p><a href="#/">Go to today</a></p></Page>
   );
-  const small = !!s.minimumOn[c.day], minDone = !!minimumDoneOn(plan, s, c, day.date);
+  const small = !!s.minimumOn[c.day], minDone = !!minimumDoneOn(s, day);
   const allDone = day.blocks.every((b) => s.blocks[b.id]?.done);
   const finished = allDone || (small && minDone);
   const above = preview ? `Starts in ${plural(1 - now, 'day')} · Day 1 of ${total}, ${longDate(day.date)}` : `${longDate(day.date)} · Day ${n} of ${total}`;
@@ -52,7 +51,7 @@ function DayView({ n, s, today }: { n: number; s: State; today: string }) {
   return (
     <Page className="today" title={day.theme} above={<>{above}{!isToday && !preview && <> · <a href="#/">Go to today</a></>}</>} lead={day.why} side={<Facts s={s} today={today} />}>
       {(isToday || preview) && <Notes day={day} s={s} today={today} />}
-      <ReteachNote day={day} />
+      <ReteachNote day={day} s={s} today={today} />
       <div className="day-bar">
         <Track day={day} s={s} small={small} />
         <div className="segmented" role="group" aria-label="Length of the day">
@@ -75,8 +74,9 @@ function DayView({ n, s, today }: { n: number; s: State; today: string }) {
 /** What changed today and why, plus the late-start offer and the backup reminder. */
 function Notes({ day, s, today }: { day: EffDay; s: State; today: string }) {
   const eff = effectivePlan(plan, s, today), here = eff.moves.filter((m) => m.to === day.day);
-  const late = !s.startFrom && today <= plan.end && !Object.values(s.blocks).some((b) => b.done) && day.day > 1;
-  const gaveWay = [...new Map(here.flatMap((m) => m.replaced).filter((b) => !day.blocks.some((x) => x.id === b.id)).map((b) => [b.id, b])).values()];
+  const late = !s.startFrom && today <= plan.end && !Object.values(s.blocks).some((b) => b.done) && !Object.keys(s.minimum).length && day.day > 1;
+  // What this day was written for but no longer holds: given up, or moved further back.
+  const pushed = eff.moves.filter((m) => m.from === day.day).map((m) => m.block), gaveWay = [...day.replaced, ...pushed];
   const restart = () => {
     update((st) => ({ ...st, startFrom: today }));
     toast('Day 1 now starts today.', { label: 'Undo', run: () => update((st) => ({ ...st, startFrom: null })) });
@@ -92,21 +92,30 @@ function Notes({ day, s, today }: { day: EffDay; s: State; today: string }) {
           <button className="btn" onClick={restart}>Start from today</button></div>
       ) : here.length > 0 && (
         <div className="note"><p>{here.length === 1 ? `"${here[0].block.title}" moved here from Day ${here[0].from}.` : `${here.length} blocks moved here from earlier days.`}
-          {gaveWay.length > 0 && <> {gaveWay.map((b) => `"${b.title}"`).join(' and ')} made room.</>} <a href="#/plan">See what changed</a></p></div>
+          {gaveWay.length > 0 && <> {gaveWay.length <= 2 ? gaveWay.map((b) => `"${b.title}"`).join(' and ') : `${gaveWay.length} blocks`} made room.</>} <a href="#/plan">See what changed</a></p></div>
       )}
       {needsBackup(s, today) && <div className="note"><p>{s.lastExport ? `Your last backup was ${plural(daysBetween(s.lastExport, today), 'day')} ago.` : "You haven't made a backup yet."} Progress lives only in this browser. <a href="#/settings">Export a copy</a></p></div>}
     </>
   );
 }
-function ReteachNote({ day }: { day: EffDay }) {
+function ReteachNote({ day, s, today }: { day: EffDay; s: State; today: string }) {
   const r = day.reteach;
   if (!r) return null;
+  const swap = effectivePlan(plan, s, today).swaps.find((x) => x.title === r.title);
   const set = (declined: boolean) => update((s) => ({ ...s, checkpoints: { ...s.checkpoints, [r.id]: { ...s.checkpoints[r.id], declined } } }));
   return (
-    <div className="note"><p><strong>{r.title}: {r.points} of {r.of} points, {r.pass} needed.</strong> {r.declined
+    <div className="note"><p><strong>{r.title}{r.short && ', short version'}: {r.points} of {r.of} {r.of === 1 ? 'point' : 'points'}, {r.pass} needed.</strong> {r.declined
       ? 'You chose the normal plan for this day.' : 'This day goes over the weak parts again before adding new material.'}</p>
+      {!r.declined && swap && <Swapped swap={swap} />}
       <button className="btn" onClick={() => set(!r.declined)}>{r.declined ? 'Use the second-pass plan' : 'Use the normal plan instead'}</button></div>
   );
+}
+
+/** Second passes take work out of the day. It is named, with a way to it. */
+export function Swapped({ swap }: { swap: Swap }) {
+  const items = [...found(swap.lessons, lessonOf).map((l) => ({ href: `#/lesson/${l.id}`, title: l.title })), ...found(swap.problems, problemOf).map((p) => ({ href: `#/practice/${p.id}`, title: p.title }))];
+  if (!items.length) return null;
+  return <p>Swapped out for reteaching: {items.map((x, i) => <Fragment key={x.href}>{i > 0 && ', '}<a href={x.href}>{x.title}</a></Fragment>)}. Still here as extra: problems in Practice, lessons on the CS 61B page.</p>;
 }
 
 const jump = (id: string) => {
@@ -115,11 +124,14 @@ const jump = (id: string) => {
   el?.focus({ preventScroll: true });
 };
 
+/** A block as this day has it. After a weak checkpoint the same id holds different work. */
+const inDay = (day: EffDay, id: string) => day.blocks.find((b) => b.id === id) ?? blockOf(id);
+
 /** The three hours as one line, each block as wide as it is long. */
 function Track({ day, s, small }: { day: EffDay; s: State; small: boolean }) {
   const now = useNow(!!s.timer);
   const parts = small && day.content
-    ? minimumOf(plan, s, day.content, day.date).map((m) => ({ id: m.block, key: m.key, title: blockOf(m.block)?.title ?? '', minutes: m.minutes, done: !!(s.minimum[m.key] ?? s.blocks[m.block]?.done) }))
+    ? day.minimum.map((m) => ({ id: m.block, key: m.key, title: titleToday(m.block), minutes: m.minutes, done: !!(s.minimum[m.key] ?? s.blocks[m.block]?.done) }))
     : day.blocks.map((b) => ({ id: b.id, key: b.id, title: b.title, minutes: b.minutes, done: !!s.blocks[b.id]?.done }));
   const all = parts.reduce((t, p) => t + p.minutes, 0), done = parts.filter((p) => p.done).reduce((t, p) => t + p.minutes, 0);
   return (
@@ -190,16 +202,18 @@ const Res = ({ kind, href, title, meta, out }: { kind: string; href: string; tit
 
 function Resources({ b, s, today, day, problems = b.problems }: { b: Planned; s: State; today: string; day: EffDay; problems?: string[] }) {
   const cp = b.action === 'checkpoint' ? plan.days.find((d) => d.checkpoint && d.blocks.some((x) => x.id === b.id))?.checkpoint : undefined;
+  const short = cp && !s.checkpoints[cp.id] ? shortCheckpoint(cp.id) : cp && s.checkpoints[cp.id]?.short;
   const deckBlock = b.area === 'review' || b.action === 'review' || b.action === 'checkin' || b.action === 'weekly';
-  const due = deckBlock ? buildQueue(deck, s, today, contentDayOn(plan, s, today)).length : 0;
-  const lessons = found(b.lessons, lessonOf), probs = found(problems, problemOf), refs = found(b.references, referenceOf), links = found(b.links, linkOf);
+  const due = deckBlock ? queueOn(s, today).length : 0;
+  const lessons = found(b.lessons, lessonOf), probs = cp ? [] : found(problems, problemOf), refs = found(b.references, referenceOf), links = found(b.links, linkOf);
   const project = b.area === 'cs61b' && b.steps.some((x) => /practice project/i.test(x));
   if (!cp && !deckBlock && !project && !lessons.length && !probs.length && !refs.length && !links.length && b.area !== 'ethics' && b.area !== 'logistics') return null;
   return (
     <ul className="plain resources" aria-label={`Open for ${b.title}`}>
-      {cp && <Res kind="Checkpoint" href={`#/checkpoint/${cp.id}`} title={s.checkpoints[cp.id] ? 'Open the checkpoint' : 'Go to the checkpoint'} meta={`${cp.problems.length} problems, ${cp.minutes} min`} />}
+      {cp && <Res kind="Checkpoint" href={`#/checkpoint/${cp.id}`} title={s.checkpoints[cp.id] ? 'Open the checkpoint' : 'Go to the checkpoint'} meta={short ? `Short version: ${plural(short.problems.length, 'problem')}, ${short.minutes} min` : `${cp.problems.length} problems, ${cp.minutes} min`} />}
       {deckBlock && <>
         <Res kind="Cards" href="#/review" title="Review cards" meta={due ? `${due} due` : 'Nothing due'} />
+        {b.steps.some((x) => /data c8 cards/i.test(x)) && <Res kind="Cards" href="#/review?ahead=data8" title="Data C8 cards, once more" meta="After the due ones" />}
         {b.action === 'weekly' && <Res kind="Form" href={`#/weekly/${day.day}`} title="Weekly review" meta={s.weekly[day.day] ? 'Saved' : '15 min'} />}
         <li><span className="res-kind">Form</span><span className="res-main"><button className="link" onClick={() => jump('check-in')}>Check-in</button><span className="res-meta">{s.checkins[today] ? 'Saved' : '2 min'}</span></span></li>
         <Res kind="Log" href="#/errors" title="Error log" meta={plural(s.errors.length, 'entry', 'entries')} />
@@ -216,7 +230,7 @@ function Resources({ b, s, today, day, problems = b.problems }: { b: Planned; s:
 }
 
 function Minimum({ day, s, today }: { day: EffDay; s: State; today: string }) {
-  const items = minimumOf(plan, s, day.content!, day.date).map((m) => ({ ...m, b: blockOf(m.block) }));
+  const items = day.minimum.map((m) => { const b = inDay(day, m.block); return { ...m, b: b && { ...b, title: titleToday(m.block) } }; });
   const isDone = (m: (typeof items)[number]) => !!(s.minimum[m.key] ?? s.blocks[m.block]?.done);
   const first = items.find((m) => !isDone(m));
   const set = (key: string, on: boolean) => update((st) => { const { [key]: _, ...rest } = st.minimum; return { ...st, minimum: on ? { ...rest, [key]: today } : rest }; });
@@ -261,7 +275,7 @@ function CheckIn({ s, today, day }: { s: State; today: string; day: EffDay }) {
   const save = () => {
     update((st) => ({ ...st, checkins: { ...st.checkins, [today]: v } }));
     set({});
-    const due = buildQueue(deck, s, today, contentDayOn(plan, s, today)).length, open = day.blocks.find((b) => b.area === 'review' && b.action !== 'weekly' && !s.blocks[b.id]?.done);
+    const due = queueOn(s, today).length, open = day.blocks.find((b) => b.area === 'review' && b.action !== 'weekly' && !s.blocks[b.id]?.done);
     if (due) toast(`Check-in saved. ${plural(due, 'card')} still due.`);
     else { if (open) setBlockDone(open.id, true); toast(open ? 'Check-in saved and the review block is marked done.' : 'Check-in saved.'); }
   };
@@ -284,7 +298,7 @@ function CheckIn({ s, today, day }: { s: State; today: string; day: EffDay }) {
 
 function After({ s, today }: { s: State; today: string }) {
   const since = daysBetween(plan.classesStart, today), first = core.checklists.filter((c) => c.area === 'logistics');
-  const due = buildQueue(deck, s, today, contentDayOn(plan, s, today)).length, v = verdict(plan, s, today);
+  const due = queueOn(s, today).length, v = verdict(plan, s, today);
   const template = referenceOf('semester-week-template');
   const next: [IconName, ReactNode][] = [
     ['review', <a href="#/review">{due ? `Review ${plural(due, 'card')}` : 'No cards due today'}</a>],

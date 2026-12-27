@@ -100,6 +100,27 @@ After `root = insert(root, x)`, what else has to change?
 ## Solution
 
 ```java
+package day22;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Day 22: a set of ints stored in a binary search tree. */
+public class IntTreeSet {
+
+    private static class Node {
+        int item;
+        Node left;
+        Node right;
+
+        Node(int item) {
+            this.item = item;
+        }
+    }
+
+    private Node root = null;
+    private int size = 0;
+
     /** Returns true if x is in the set. Looks at one path only. */
     public boolean contains(int x) {
         Node t = root;
@@ -142,7 +163,7 @@ After `root = insert(root, x)`, what else has to change?
     public int height() {
         return height(root);
     }
-//+
+
     /** Puts x in the tree t and returns the root of the changed tree. */
     private Node insert(Node t, int x) {
         if (t == null) {
@@ -171,7 +192,7 @@ After `root = insert(root, x)`, what else has to change?
         }
         return 1 + Math.max(height(t.left), height(t.right));
     }
-//+
+}
 ```
 
 ## Why it works

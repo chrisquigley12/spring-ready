@@ -4,11 +4,11 @@ import type { ChecklistT, ProblemMetaT } from '../../scripts/schema.ts';
 import { lastSolve } from '../lib/answers.ts';
 import { clock } from '../lib/dates.ts';
 import { errorCard, queueFor } from '../lib/scheduler.ts';
-import type { ErrorEntry, ProblemLog } from '../lib/state.ts';
+import type { CheckpointRun, ErrorEntry, ProblemLog } from '../lib/state.ts';
 import { elapsed } from '../lib/timer.ts';
 import { Icon, LinkRow, type IconName } from './bits.tsx';
 import { checkpointOf, core, found, linkOf } from './data.ts';
-import { getToday, newId, targetMinutes, toggleTimer, update, useApp, useNow } from './store.ts';
+import { checkpointEnds, getToday, newId, targetMinutes, toggleTimer, update, useApp, useNow } from './store.ts';
 
 const PATTERNS = [...new Set(core.problems.map((p) => p.pattern))].sort();
 
@@ -81,9 +81,13 @@ export const STATUS: Record<ProblemStatus, { text: string; icon: IconName }> = {
   new: { text: 'Not started', icon: 'ring' }, started: { text: 'In progress', icon: 'half' }, alone: { text: 'Solved alone', icon: 'check' },
   hints: { text: 'Solved with hints', icon: 'check' }, read: { text: 'Read the solution', icon: 'dash' }, checkpoint: { text: 'In a checkpoint', icon: 'lock' },
 };
-export function problemStatus(p: ProblemMetaT, log: ProblemLog | undefined, runs: Record<string, unknown>): ProblemStatus {
-  const cp = checkpointOf(p.id);
-  if (cp && !runs[cp.id]) return 'checkpoint';
+/** Checkpoint problems stay sealed until it is taken. During a short one, so do the problems it leaves out. */
+export function sealed(id: string, runs: Record<string, CheckpointRun>): boolean {
+  const cp = checkpointOf(id), run = cp && runs[cp.id];
+  return !!cp && (!run || (!!run.short && !run.short.problems.includes(id) && Date.now() < checkpointEnds(run, cp.minutes)));
+}
+export function problemStatus(p: ProblemMetaT, log: ProblemLog | undefined, runs: Record<string, CheckpointRun>): ProblemStatus {
+  if (sealed(p.id, runs)) return 'checkpoint';
   const last = lastSolve(log);
   if (last && log!.recorded) return last.outcome;
   return log && (log.attempt || log.answers.some(Boolean) || log.hints || last) ? 'started' : 'new';

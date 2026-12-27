@@ -67,7 +67,7 @@ Progress is saved in your browser's `localStorage`, so it survives new versions 
 - **Java runs in IntelliJ, not on the page.** That is how CS 61B works. The practice project uses JUnit 6 and Truth, like the course library.
 - **Python runs on the page** with Pyodide and the real `datascience` library. Interactive maps and plotly charts are left out. The first run downloads about 45 MB, then works offline.
 - **No early solutions to course work.** Practice problems are original and avoid current homework, labs and projects, which may be reused for credit.
-- **Missed days don't double up.** Must-do blocks move into later days in place of lower-priority ones, and the site lists what was dropped.
+- **Missed days don't double up.** Must-do blocks move into later days in place of lower-priority ones. Java stays in order, so later topics slide back and the lowest-value work drops off the end. The site lists what moved and what was dropped.
 - **Hard interview problems are left out** to protect time for Java.
 
 ## Re-check when the Spring 2027 course sites are up

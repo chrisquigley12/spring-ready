@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { CardT, LessonMetaT, ProblemMetaT } from '../../scripts/schema.ts';
-import { attemptSize, checkAnswers, hasAttempt, matches, outcomeOf, stuckLeft, TEN_MINUTES } from '../../src/lib/answers.ts';
+import { checkAnswers, hasAttempt, matches, newCode, outcomeOf, stuckLeft, TEN_MINUTES } from '../../src/lib/answers.ts';
 import { addDays, clock, daysBetween, isIso, isoOf, isSunday, minutesText } from '../../src/lib/dates.ts';
 import { hoursByArea, needsBackup, neetcodeCount, patternCounts, solveCounts, verdict } from '../../src/lib/progress.ts';
-import { buildQueue, gradeCard, NEW_PER_DAY, nextBox, queueFor, retention } from '../../src/lib/scheduler.ts';
-import { blankProblem, blankState, DAMAGED_KEY, exportText, KEY, load, migrate, normalize, readImport, save, VERSION } from '../../src/lib/state.ts';
+import { aheadCards, buildQueue, gradeAhead, gradeCard, NEW_PER_DAY, nextBox, queueFor, retention } from '../../src/lib/scheduler.ts';
+import { BEFORE_IMPORT_KEY, blankProblem, blankState, DAMAGED_KEY, exportText, KEY, load, MAX_CHARS, migrate, normalize, readImport, replaceSaved, save, VERSION } from '../../src/lib/state.ts';
 import { elapsed, pause, setDone, start } from '../../src/lib/timer.ts';
 import { day, finish, fixturePlan, fresh, range, solve } from './fixture.ts';
 
@@ -46,8 +46,8 @@ describe('answers', () => {
   const meta = { id: 'p', type: 'write' } as ProblemMetaT;
   const starter = 'def f(xs):\n    pass\n';
   it('does not accept the starter, comments or blank lines as an attempt', () => {
-    expect(attemptSize(starter, starter)).toBe(0);
-    expect(attemptSize('def f(xs):\n  # I am not sure what to do here at all\n\n    pass', starter)).toBe(0);
+    expect(newCode(starter, starter, true).chars).toBe(0);
+    expect(newCode('def f(xs):\n  # I am not sure what to do here at all\n\n    pass', starter, true).chars).toBe(0);
     expect(hasAttempt(meta, { ...blankProblem(), attempt: starter + '    x = 1' }, starter)).toBe(false);
   });
   it('accepts a short real attempt', () =>
@@ -57,6 +57,24 @@ describe('answers', () => {
     expect(hasAttempt(t, { ...blankProblem(), answers: ['5'], checked: true }, '')).toBe(false);
     expect(hasAttempt(t, { ...blankProblem(), answers: ['5', '6'] }, '')).toBe(false);
     expect(hasAttempt(t, { ...blankProblem(), answers: ['5', '6'], checked: true }, '')).toBe(true);
+  });
+  const java = 'package day01;\n\npublic class FirstMethods {\n    public static int larger(int a, int b) {\n        throw new UnsupportedOperationException("TODO: larger");\n    }\n}\n';
+  const wrote = (attempt: string) => hasAttempt({ ...meta, runner: 'java' } as ProblemMetaT, { ...blankProblem(), attempt }, java);
+  it.each([
+    ['one added letter', java.replace('TODO', 'TODOx')], ['a comment', java.replace('throw', '// I have no idea where to begin here\n        throw')],
+    ['a long note in the message', java.replace('TODO: larger', 'TODO: largerabcdefghijklmnop')], ['new spacing', java.replaceAll('    ', '\t\t')],
+    ['moved lines', java.split('\n').reverse().join('\n')], ['a deleted line', java.replace(/.*throw.*\n/, '')], ['one long word', java.replace('throw', 'asdfasdfasdfasdf throw')],
+  ])('does not take %s for an attempt', (_, text) => expect(wrote(text)).toBe(false));
+  it.each([
+    ['a one-line answer', java.replace(/throw.*/, 'return a > b ? a : b;')], ['a wrong but real try', java.replace(/throw.*/, 'if (a > b) return a;')], ['only the new part, pasted', 'if (a > b) { return a; }'],
+  ])('takes %s for an attempt', (_, text) => expect(wrote(text)).toBe(true));
+  it('keeps Python integer division out of the comment rule', () =>
+    expect(newCode('n = a // b + 1', '', true).pieces).toBeGreaterThan(newCode('n = a // b + 1', '').pieces));
+  it('wants plausible answers in trace and fill', () => {
+    const t = { id: 't', type: 'fill', answers: [['=='], ['nums[0]'], ['i++']] } as ProblemMetaT;
+    const ok = (...answers: string[]) => hasAttempt(t, { ...blankProblem(), answers, checked: true }, '');
+    expect(ok('?', '?', '?')).toBe(false); expect(ok('...', '1', '2')).toBe(false); expect(ok('x', 'x', 'x')).toBe(false); expect(ok('!=', '??', 'i')).toBe(false);
+    expect(ok('!=', 'nums', 'i')).toBe(true); expect(ok('==', '0', '0')).toBe(true);
   });
   it('names the outcome and times the stuck timer', () => {
     expect(outcomeOf(blankProblem())).toBe('alone');
@@ -196,7 +214,7 @@ describe('progress', () => {
   });
   it('mentions a weak checkpoint', () => {
     const s = finish(fresh(), plan, range(1, 7));
-    s.checkpoints = { check1: { date: day(7), startedAt: 1, finishedAt: 2, declined: false } };
+    s.checkpoints = { check1: { date: day(7), startedAt: 1, finishedAt: 2, declined: false, short: null } };
     expect(verdict(plan, s, day(8))).toMatchObject({ level: 'slightly-behind', behind: 0 });
   });
   it('adds up hours, solves and NeetCode', () => {
@@ -217,5 +235,49 @@ describe('progress', () => {
   it('groups errors by pattern', () => {
     const e = (pattern: string) => ({ id: pattern, date: day(1), problem: '', problemId: null, mistake: '', rule: '', pattern });
     expect(patternCounts([e('Off by one'), e('off by one '), e('aliasing'), e('')])).toEqual([['off by one', 2], ['aliasing', 1], ['untagged', 1]]);
+  });
+});
+
+describe('replacing everything', () => {
+  /** Holds `room` characters in all, like a real browser. */
+  const small = (room: number, init: Record<string, string>) => {
+    const m = new Map(Object.entries(init));
+    return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => {
+      const rest = [...m].reduce((n, [key, x]) => n + (key === k ? 0 : x.length), 0);
+      if (rest + v.length > room) throw new DOMException('full', 'QuotaExceededError');
+      m.set(k, v);
+    } };
+  };
+  const mine = { ...blankState(), scratch: 'mine' }, old = JSON.stringify(mine);
+  it('reports success only when both the new state and the copy are stored', () => {
+    const store = small(1e6, { [KEY]: old });
+    expect(replaceSaved(store, { ...blankState(), scratch: 'new' }, mine, '2027-01-02')).toEqual({ ok: true });
+    expect(load(store).state.scratch).toBe('new');
+    expect(JSON.parse(store.getItem(BEFORE_IMPORT_KEY)!).state.scratch).toBe('mine');
+  });
+  it.each([['more than the browser allows', MAX_CHARS + 1, 1e9], ['more than there is room for', 5000, 4000], ['no room for the copy', 2000, old.length + 2100]])('changes nothing with %s', (_, size, room) => {
+    const store = small(room, { [KEY]: old }), r = replaceSaved(store, { ...blankState(), scratch: 'x'.repeat(size) }, mine, '2027-01-02');
+    expect(r).toMatchObject({ ok: false, error: expect.stringMatching(/nothing was changed/i) });
+    expect(store.getItem(KEY)).toBe(old); expect(store.getItem(BEFORE_IMPORT_KEY)).toBeNull();
+  });
+});
+
+describe('reviewing ahead', () => {
+  const log = { box: 3, due: '2027-01-08', added: '2026-12-26', last: '2027-01-01', reps: 3, lapses: 0 };
+  const cards = [{ id: 'a', area: 'data8', lesson: 'l', front: 'f', back: 'b' }, { id: 'b', area: 'cs61b', lesson: 'l', front: 'f', back: 'b' }, { id: 'new', area: 'data8', lesson: 'l', front: 'f', back: 'b' }] as CardT[];
+  const deck = { cards, lessons: [], problems: [] }, s = { ...blankState(), cards: { a: log, b: { ...log, due: '2027-01-02' } } };
+  it('offers started cards that are not due, by course', () => {
+    expect(aheadCards(deck, s, '2027-01-02').map((c) => c.id)).toEqual(['a']);
+    expect(aheadCards(deck, s, '2027-01-01').map((c) => c.id)).toEqual(['b', 'a']);
+    expect(aheadCards(deck, s, '2027-01-01', 'data8').map((c) => c.id)).toEqual(['a']);
+  });
+  it('leaves the date alone when remembered, and brings a forgotten card back tomorrow', () => {
+    for (const g of ['hard', 'good', 'easy'] as const) expect(gradeAhead(log, g, '2027-01-02')).toEqual(log);
+    expect(gradeAhead(log, 'again', '2027-01-02')).toMatchObject({ box: 1, due: '2027-01-03', lapses: 1 });
+  });
+  it('holds back new cards for a lesson that moved to a later day', () => {
+    const d = { ...deck, lessons: [{ id: 'l', day: 1 }] as LessonMetaT[] };
+    expect(buildQueue(d, blankState(), '2027-01-02', 5)).toHaveLength(3);
+    expect(buildQueue(d, blankState(), '2027-01-02', 5, new Set(['l']))).toHaveLength(0);
   });
 });
