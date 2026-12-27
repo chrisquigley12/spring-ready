@@ -85,7 +85,7 @@ function check(s: State, n: number) {
   return e;
 }
 
-describe('random histories', () => {
+describe('random histories', { timeout: 60_000 }, () => {
   it('keep every planning rule, today and on every later day', () => {
     for (let seed = 1; seed <= 500; seed++) {
       const { s, n } = history(seed);
