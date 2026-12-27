@@ -1,0 +1,1563 @@
+[
+  {
+    "id": "d8-all-offerings",
+    "url": "https://data8.org/",
+    "title": "Data 8: The Foundations of Data Science (all offerings)",
+    "area": "data8",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "course home",
+      "offerings"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Watch this page for the Spring 2027 site; /sp27/ was a 404 on the check date."
+  },
+  {
+    "id": "d8-home-fa26",
+    "url": "https://data8.org/fa26/",
+    "title": "Data 8 Fall 2026 course home and schedule",
+    "area": "data8",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "course home",
+      "schedule",
+      "weekly topics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-calendar-fa26",
+    "url": "https://data8.org/fa26/calendar/",
+    "title": "Weekly Calendar & Office Hours",
+    "area": "data8",
+    "kind": "schedule",
+    "term": "Fall 2026",
+    "topics": [
+      "office hours",
+      "weekly calendar"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-syllabus-fa26",
+    "url": "https://data8.org/fa26/syllabus/",
+    "title": "Syllabus",
+    "area": "data8",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "prerequisites",
+      "grading",
+      "policies"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-resources-fa26",
+    "url": "https://data8.org/fa26/resources/",
+    "title": "Resources (materials, notes, past exams)",
+    "area": "data8",
+    "kind": "docs",
+    "term": "Fall 2026",
+    "topics": [
+      "resources",
+      "past exams",
+      "tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-faq-fa26",
+    "url": "https://data8.org/fa26/faq/",
+    "title": "FAQs and Debugging",
+    "area": "data8",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "debugging",
+      "faq"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-python-reference-fa26",
+    "url": "https://data8.org/fa26/reference/",
+    "title": "Detailed Python Reference Sheet",
+    "area": "data8",
+    "kind": "docs",
+    "term": "Fall 2026",
+    "topics": [
+      "python",
+      "tables",
+      "arrays"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-sp27-lec-001",
+    "url": "https://classes.berkeley.edu/content/2027-spring-data-c8-001-lec-001",
+    "title": "2027 Spring DATA C8 001 LEC 001 (in person)",
+    "area": "data8",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "enrollment",
+      "exams",
+      "class time"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Official class listing; gives lecture time, lab rules and final exam time."
+  },
+  {
+    "id": "d8-sp27-lec-002",
+    "url": "https://classes.berkeley.edu/content/2027-spring-data-c8-002-lec-002",
+    "title": "2027 Spring DATA C8 002 LEC 002 (online)",
+    "area": "data8",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "enrollment",
+      "class time"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "d8-catalog",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1245674",
+    "title": "DATA C8 - Foundations of Data Science (Undergraduate Catalog)",
+    "area": "data8",
+    "kind": "course",
+    "term": "2026-2027",
+    "topics": [
+      "course description"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-datahub",
+    "url": "https://data8.datahub.berkeley.edu/",
+    "title": "Data 8 DataHub (JupyterHub sign-in)",
+    "area": "data8",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "jupyter",
+      "notebooks"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "CalNet sign-in needed; only the sign-in page was checked."
+  },
+  {
+    "id": "d8-ds-docs",
+    "url": "https://datascience.readthedocs.io/en/master/",
+    "title": "datascience library documentation (0.18.1)",
+    "area": "data8",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "datascience library"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-ds-tables",
+    "url": "https://datascience.readthedocs.io/en/master/tables.html",
+    "title": "Tables (datascience.tables)",
+    "area": "data8",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "tables",
+      "Table methods",
+      "select",
+      "where",
+      "group",
+      "join"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-ds-predicates",
+    "url": "https://datascience.readthedocs.io/en/master/predicates.html",
+    "title": "Predicates (datascience.predicates)",
+    "area": "data8",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "predicates",
+      "are",
+      "where"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-ds-reference",
+    "url": "https://datascience.readthedocs.io/en/master/reference-nb/datascience-reference.html",
+    "title": "Data 8 datascience Reference",
+    "area": "data8",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "tables",
+      "worked examples"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-table-tutor",
+    "url": "https://data8.org/table-function-visualizer/",
+    "title": "datascience Table Tutor",
+    "area": "data8",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "tables",
+      "visualizer"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Linked from the Fall 2026 resources page."
+  },
+  {
+    "id": "d8-table-visualizer",
+    "url": "https://data8.org/interactive_table_functions/",
+    "title": "Data 8 Table Function Visualizer",
+    "area": "data8",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "tables",
+      "group",
+      "join",
+      "pivot"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Linked from the Fall 2026 resources page."
+  },
+  {
+    "id": "d8-textbook",
+    "url": "https://inferentialthinking.com/",
+    "title": "Computational and Inferential Thinking (textbook home)",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "textbook"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The course site's Textbook menu item redirects here."
+  },
+  {
+    "id": "d8-cit-1-what-is-data-science",
+    "url": "https://inferentialthinking.com/chapters/01/what-is-data-science/index.html",
+    "title": "CIT 1 What is Data Science?",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "intro"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-1-1-intro",
+    "url": "https://inferentialthinking.com/chapters/01/1/intro/index.html",
+    "title": "CIT 1.1 Introduction",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "intro"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-1-2-why-data-science",
+    "url": "https://inferentialthinking.com/chapters/01/2/why-data-science/index.html",
+    "title": "CIT 1.2 Why Data Science?",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "intro"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-1-3-plotting-the-classics",
+    "url": "https://inferentialthinking.com/chapters/01/3/plotting-the-classics/index.html",
+    "title": "CIT 1.3 Plotting the Classics",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "intro"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-2-causality-and-experiments",
+    "url": "https://inferentialthinking.com/chapters/02/causality-and-experiments/index.html",
+    "title": "CIT 2 Causality and Experiments",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "causality"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-2-1-john-snow",
+    "url": "https://inferentialthinking.com/chapters/02/1/observation-and-visualization-john-snow-and-the-br/index.html",
+    "title": "CIT 2.1 Observation and Visualization: John Snow and the Broad Street Pump",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "causality"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-2-2-snow-s-grand-experiment",
+    "url": "https://inferentialthinking.com/chapters/02/2/snow-s-grand-experiment/index.html",
+    "title": "CIT 2.2 Snow’s “Grand Experiment”",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "causality"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-2-3-establishing-causality",
+    "url": "https://inferentialthinking.com/chapters/02/3/establishing-causality/index.html",
+    "title": "CIT 2.3 Establishing Causality",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "causality"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-2-4-randomization",
+    "url": "https://inferentialthinking.com/chapters/02/4/randomization/index.html",
+    "title": "CIT 2.4 Randomization",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "causality"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-3-programming-in-python",
+    "url": "https://inferentialthinking.com/chapters/03/programming-in-python/index.html",
+    "title": "CIT 3 Programming in Python",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "python"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-3-1-expressions",
+    "url": "https://inferentialthinking.com/chapters/03/1/expressions/index.html",
+    "title": "CIT 3.1 Expressions",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "python",
+      "expressions"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-3-2-names",
+    "url": "https://inferentialthinking.com/chapters/03/2/names/index.html",
+    "title": "CIT 3.2 Names",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "python",
+      "names"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-3-2-1-growth",
+    "url": "https://inferentialthinking.com/chapters/03/2/1/growth/index.html",
+    "title": "CIT 3.2.1 Example: Growth Rates",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "python",
+      "names",
+      "growth rates"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-3-3-calls",
+    "url": "https://inferentialthinking.com/chapters/03/3/calls/index.html",
+    "title": "CIT 3.3 Call Expressions",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "python",
+      "call expressions"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-3-4-introduction-to-tables",
+    "url": "https://inferentialthinking.com/chapters/03/4/introduction-to-tables/index.html",
+    "title": "CIT 3.4 Introduction to Tables",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "python",
+      "tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-4-data-types",
+    "url": "https://inferentialthinking.com/chapters/04/data-types/index.html",
+    "title": "CIT 4 Data Types",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "data types"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-4-1-numbers",
+    "url": "https://inferentialthinking.com/chapters/04/1/numbers/index.html",
+    "title": "CIT 4.1 Numbers",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "data types",
+      "numbers"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-4-2-strings",
+    "url": "https://inferentialthinking.com/chapters/04/2/strings/index.html",
+    "title": "CIT 4.2 Strings",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "data types",
+      "strings"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-4-2-1-string-methods",
+    "url": "https://inferentialthinking.com/chapters/04/2/1/string-methods/index.html",
+    "title": "CIT 4.2.1 String Methods",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "data types"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-4-3-comparison",
+    "url": "https://inferentialthinking.com/chapters/04/3/comparison/index.html",
+    "title": "CIT 4.3 Comparisons",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "data types",
+      "comparisons",
+      "booleans"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-5-sequences",
+    "url": "https://inferentialthinking.com/chapters/05/sequences/index.html",
+    "title": "CIT 5 Sequences",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "arrays"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-5-1-arrays",
+    "url": "https://inferentialthinking.com/chapters/05/1/arrays/index.html",
+    "title": "CIT 5.1 Arrays",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "arrays"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-5-2-ranges",
+    "url": "https://inferentialthinking.com/chapters/05/2/ranges/index.html",
+    "title": "CIT 5.2 Ranges",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "arrays",
+      "ranges",
+      "np.arange"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-5-3-more-on-arrays",
+    "url": "https://inferentialthinking.com/chapters/05/3/more-on-arrays/index.html",
+    "title": "CIT 5.3 More on Arrays",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "arrays"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-6-tables",
+    "url": "https://inferentialthinking.com/chapters/06/tables/index.html",
+    "title": "CIT 6 Tables",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-6-1-sorting-rows",
+    "url": "https://inferentialthinking.com/chapters/06/1/sorting-rows/index.html",
+    "title": "CIT 6.1 Sorting Rows",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "tables",
+      "sorting"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-6-2-selecting-rows",
+    "url": "https://inferentialthinking.com/chapters/06/2/selecting-rows/index.html",
+    "title": "CIT 6.2 Selecting Rows",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "tables",
+      "where",
+      "predicates"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-6-3-example-population-trends",
+    "url": "https://inferentialthinking.com/chapters/06/3/example-population-trends/index.html",
+    "title": "CIT 6.3 Example: Population Trends",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-6-4-example-sex-ratios",
+    "url": "https://inferentialthinking.com/chapters/06/4/example-sex-ratios/index.html",
+    "title": "CIT 6.4 Example: Sex Ratios",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-7-visualization",
+    "url": "https://inferentialthinking.com/chapters/07/visualization/index.html",
+    "title": "CIT 7 Visualization",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "visualization"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-7-1-visualizing-categorical-distributions",
+    "url": "https://inferentialthinking.com/chapters/07/1/visualizing-categorical-distributions/index.html",
+    "title": "CIT 7.1 Visualizing Categorical Distributions",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "visualization",
+      "bar charts",
+      "categorical"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-7-2-visualizing-numerical-distributions",
+    "url": "https://inferentialthinking.com/chapters/07/2/visualizing-numerical-distributions/index.html",
+    "title": "CIT 7.2 Visualizing Numerical Distributions",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "visualization",
+      "histograms",
+      "numerical"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-7-3-overlaid-graphs",
+    "url": "https://inferentialthinking.com/chapters/07/3/overlaid-graphs/index.html",
+    "title": "CIT 7.3 Overlaid Graphs",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "visualization",
+      "overlaid graphs"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-8-functions-and-tables",
+    "url": "https://inferentialthinking.com/chapters/08/functions-and-tables/index.html",
+    "title": "CIT 8 Functions and Tables",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "functions",
+      "tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-8-1-applying-a-function-to-a-column",
+    "url": "https://inferentialthinking.com/chapters/08/1/applying-a-function-to-a-column/index.html",
+    "title": "CIT 8.1 Applying a Function to a Column",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "functions",
+      "tables",
+      "apply"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-8-2-classifying-by-one-variable",
+    "url": "https://inferentialthinking.com/chapters/08/2/classifying-by-one-variable/index.html",
+    "title": "CIT 8.2 Classifying by One Variable",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "functions",
+      "tables",
+      "group"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-8-3-cross-classifying-by-more-than-one-variable",
+    "url": "https://inferentialthinking.com/chapters/08/3/cross-classifying-by-more-than-one-variable/index.html",
+    "title": "CIT 8.3 Cross-Classifying by More than One Variable",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "functions",
+      "tables",
+      "group",
+      "pivot",
+      "cross-classification"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-8-4-joining-tables-by-columns",
+    "url": "https://inferentialthinking.com/chapters/08/4/joining-tables-by-columns/index.html",
+    "title": "CIT 8.4 Joining Tables by Columns",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "functions",
+      "tables",
+      "join"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-9-randomness",
+    "url": "https://inferentialthinking.com/chapters/09/randomness/index.html",
+    "title": "CIT 9 Randomness",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "randomness"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-9-1-conditional-statements",
+    "url": "https://inferentialthinking.com/chapters/09/1/conditional-statements/index.html",
+    "title": "CIT 9.1 Conditional Statements",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "randomness",
+      "conditionals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-9-2-iteration",
+    "url": "https://inferentialthinking.com/chapters/09/2/iteration/index.html",
+    "title": "CIT 9.2 Iteration",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "randomness",
+      "iteration",
+      "for loops"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-9-3-simulation",
+    "url": "https://inferentialthinking.com/chapters/09/3/simulation/index.html",
+    "title": "CIT 9.3 Simulation",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "randomness",
+      "simulation"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-9-4-monty-hall-problem",
+    "url": "https://inferentialthinking.com/chapters/09/4/monty-hall-problem/index.html",
+    "title": "CIT 9.4 The Monty Hall Problem",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "randomness"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-9-5-finding-probabilities",
+    "url": "https://inferentialthinking.com/chapters/09/5/finding-probabilities/index.html",
+    "title": "CIT 9.5 Finding Probabilities",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "randomness",
+      "probability"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-10-sampling-and-empirical-distributions",
+    "url": "https://inferentialthinking.com/chapters/10/sampling-and-empirical-distributions/index.html",
+    "title": "CIT 10 Sampling and Empirical Distributions",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "sampling",
+      "empirical distributions"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-10-1-empirical-distributions",
+    "url": "https://inferentialthinking.com/chapters/10/1/empirical-distributions/index.html",
+    "title": "CIT 10.1 Empirical Distributions",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "sampling",
+      "empirical distributions"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-10-2-sampling-from-a-population",
+    "url": "https://inferentialthinking.com/chapters/10/2/sampling-from-a-population/index.html",
+    "title": "CIT 10.2 Sampling from a Population",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "sampling",
+      "empirical distributions",
+      "random sampling"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-10-3-empirical-distribution-of-a-statistic",
+    "url": "https://inferentialthinking.com/chapters/10/3/empirical-distribution-of-a-statistic/index.html",
+    "title": "CIT 10.3 Empirical Distribution of a Statistic",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "sampling",
+      "empirical distributions",
+      "statistic"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-10-4-random-sampling-in-python",
+    "url": "https://inferentialthinking.com/chapters/10/4/random-sampling-in-python/index.html",
+    "title": "CIT 10.4 Random Sampling in Python",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "sampling",
+      "empirical distributions",
+      "random sampling"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-11-testing-hypotheses",
+    "url": "https://inferentialthinking.com/chapters/11/testing-hypotheses/index.html",
+    "title": "CIT 11 Testing Hypotheses",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "hypothesis testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-11-1-assessing-a-model",
+    "url": "https://inferentialthinking.com/chapters/11/1/assessing-a-model/index.html",
+    "title": "CIT 11.1 Assessing a Model",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "hypothesis testing",
+      "models",
+      "simulation"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-11-2-multiple-categories",
+    "url": "https://inferentialthinking.com/chapters/11/2/multiple-categories/index.html",
+    "title": "CIT 11.2 Multiple Categories",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "hypothesis testing",
+      "multiple categories",
+      "total variation distance"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-11-3-decisions-and-uncertainty",
+    "url": "https://inferentialthinking.com/chapters/11/3/decisions-and-uncertainty/index.html",
+    "title": "CIT 11.3 Decisions and Uncertainty",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "hypothesis testing",
+      "p-values",
+      "decisions"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-11-4-error-probabilities",
+    "url": "https://inferentialthinking.com/chapters/11/4/error-probabilities/index.html",
+    "title": "CIT 11.4 Error Probabilities",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "hypothesis testing",
+      "error probabilities"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-12-comparing-two-samples",
+    "url": "https://inferentialthinking.com/chapters/12/comparing-two-samples/index.html",
+    "title": "CIT 12 Comparing Two Samples",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "A/B testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-12-1-ab-testing",
+    "url": "https://inferentialthinking.com/chapters/12/1/ab-testing/index.html",
+    "title": "CIT 12.1 A/B Testing",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "A/B testing",
+      "permutation test"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-12-2-causality",
+    "url": "https://inferentialthinking.com/chapters/12/2/causality/index.html",
+    "title": "CIT 12.2 Causality",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "A/B testing",
+      "causality"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-cit-12-3-deflategate",
+    "url": "https://inferentialthinking.com/chapters/12/3/deflategate/index.html",
+    "title": "CIT 12.3 Deflategate",
+    "area": "data8",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "A/B testing",
+      "permutation test"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "d8-lec-intro",
+    "url": "https://data8.org/fa26/lectures/intro/",
+    "title": "Lecture - Introduction",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "intro"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-cause-effect",
+    "url": "https://data8.org/fa26/lectures/cause-effect/",
+    "title": "Lecture - Cause and Effect",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "causality"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-python",
+    "url": "https://data8.org/fa26/lectures/python/",
+    "title": "Lecture - Python",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "expressions",
+      "names"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-data-types",
+    "url": "https://data8.org/fa26/lectures/data-types/",
+    "title": "Lecture - Data Types",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "data types",
+      "arrays"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-tables",
+    "url": "https://data8.org/fa26/lectures/tables/",
+    "title": "Lecture - Tables",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "tables",
+      "sorting",
+      "where"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-census",
+    "url": "https://data8.org/fa26/lectures/census/",
+    "title": "Lecture - Case Study: Census",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-visualization",
+    "url": "https://data8.org/fa26/lectures/visualization/",
+    "title": "Lecture - Data Visualizations",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "visualization"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-histograms",
+    "url": "https://data8.org/fa26/lectures/histograms/",
+    "title": "Lecture - Histograms",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "histograms"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-functions",
+    "url": "https://data8.org/fa26/lectures/functions/",
+    "title": "Lecture - Functions",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "functions",
+      "apply"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-groups",
+    "url": "https://data8.org/fa26/lectures/groups/",
+    "title": "Lecture - Groups",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "group"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-pivots-joins",
+    "url": "https://data8.org/fa26/lectures/pivots-joins/",
+    "title": "Lecture - Pivots and Joins",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "pivot",
+      "join"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-iteration",
+    "url": "https://data8.org/fa26/lectures/iteration/",
+    "title": "Lecture - Conditionals and Iteration",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "conditionals",
+      "iteration"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-chance",
+    "url": "https://data8.org/fa26/lectures/chance/",
+    "title": "Lecture - Chance",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "probability",
+      "simulation"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-sampling",
+    "url": "https://data8.org/fa26/lectures/sampling/",
+    "title": "Lecture - Sampling",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "sampling",
+      "empirical distributions"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-models",
+    "url": "https://data8.org/fa26/lectures/models/",
+    "title": "Lecture - Models",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "models"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-comparing-distributions",
+    "url": "https://data8.org/fa26/lectures/comparing-distributions/",
+    "title": "Lecture - Comparing Distributions",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "multiple categories"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-decisions",
+    "url": "https://data8.org/fa26/lectures/decisions/",
+    "title": "Lecture - Decisions and Uncertainty",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "p-values"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-lec-a-b-testing",
+    "url": "https://data8.org/fa26/lectures/a-b-testing/",
+    "title": "Lecture - A/B Testing",
+    "area": "data8",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "A/B testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-disc-01",
+    "url": "https://data8.org/fa26/discussions/disc01/",
+    "title": "Discussion 1: By the Numbers",
+    "area": "data8",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "by the numbers"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-disc-02",
+    "url": "https://data8.org/fa26/discussions/disc02/",
+    "title": "Discussion 2: Intro to Tables & Causation",
+    "area": "data8",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "intro to tables",
+      "causation"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-disc-03",
+    "url": "https://data8.org/fa26/discussions/disc03/",
+    "title": "Discussion 3: Visualizations, Data Types, Extending Tables",
+    "area": "data8",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "visualizations",
+      "data types",
+      "extending tables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-disc-04",
+    "url": "https://data8.org/fa26/discussions/disc04/",
+    "title": "Discussion 4: Histograms, Functions and Midterm 1 Review",
+    "area": "data8",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "histograms",
+      "functions",
+      "midterm 1 review"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-disc-05",
+    "url": "https://data8.org/fa26/discussions/disc05/",
+    "title": "Discussion 5: Table Methods, Conditionals & Iteration",
+    "area": "data8",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "table methods",
+      "conditionals",
+      "iteration"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-disc-06",
+    "url": "https://data8.org/fa26/discussions/disc06/",
+    "title": "Discussion 6: Chance & Models",
+    "area": "data8",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "chance",
+      "models"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-disc-07",
+    "url": "https://data8.org/fa26/discussions/disc07/",
+    "title": "Discussion 7: Hypothesis and A/B Testing",
+    "area": "data8",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "hypothesis",
+      "a/b testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2026. Re-check on the Spring 2027 site."
+  },
+  {
+    "id": "d8-exam-fa25-midterm",
+    "url": "https://data8.org/sp26/exams/Fa25_Midterm.pdf",
+    "title": "Data C8 Fall 2025 Midterm (PDF)",
+    "area": "data8",
+    "kind": "exam",
+    "term": "Fall 2025",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2025. Coverage and syntax may differ in Spring 2027."
+  },
+  {
+    "id": "d8-exam-fa25-midterm-sol",
+    "url": "https://data8.org/sp26/exams/Fa25_Midterm_Sol.pdf",
+    "title": "Data C8 Fall 2025 Midterm Solutions (PDF)",
+    "area": "data8",
+    "kind": "solutions",
+    "term": "Fall 2025",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2025. Coverage and syntax may differ in Spring 2027."
+  },
+  {
+    "id": "d8-exam-fa25-final",
+    "url": "https://data8.org/sp26/exams/Fa25_Final.pdf",
+    "title": "Data C8 Fall 2025 Final (PDF)",
+    "area": "data8",
+    "kind": "exam",
+    "term": "Fall 2025",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2025. Coverage and syntax may differ in Spring 2027."
+  },
+  {
+    "id": "d8-exam-fa25-final-sol",
+    "url": "https://data8.org/sp26/exams/Fa25_Final_Sol.pdf",
+    "title": "Data C8 Fall 2025 Final Solutions (PDF)",
+    "area": "data8",
+    "kind": "solutions",
+    "term": "Fall 2025",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Fall 2025. Coverage and syntax may differ in Spring 2027."
+  },
+  {
+    "id": "d8-exam-sp26-midterm",
+    "url": "https://data8.org/sp26/exams/Sp26_Midterm.pdf",
+    "title": "Data C8 Spring 2026 Midterm (PDF)",
+    "area": "data8",
+    "kind": "exam",
+    "term": "Spring 2026",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Spring 2026. Coverage and syntax may differ in Spring 2027."
+  },
+  {
+    "id": "d8-exam-sp26-midterm-sol",
+    "url": "https://data8.org/sp26/exams/Sp26_Midterm_Sol.pdf",
+    "title": "Data C8 Spring 2026 Midterm Solutions (PDF)",
+    "area": "data8",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Spring 2026. Coverage and syntax may differ in Spring 2027."
+  },
+  {
+    "id": "d8-exam-sp26-final",
+    "url": "https://data8.org/su26/assets/exams/Sp26_Final.pdf",
+    "title": "Data C8 Spring 2026 Final (PDF)",
+    "area": "data8",
+    "kind": "exam",
+    "term": "Spring 2026",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Spring 2026. Coverage and syntax may differ in Spring 2027."
+  },
+  {
+    "id": "d8-exam-sp26-final-sol",
+    "url": "https://data8.org/su26/assets/exams/Sp26_Final_Sol.pdf",
+    "title": "Data C8 Spring 2026 Final Solutions (PDF)",
+    "area": "data8",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "past exam"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From Spring 2026. Coverage and syntax may differ in Spring 2027."
+  }
+]

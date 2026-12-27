@@ -1,0 +1,394 @@
+[
+  {
+    "id": "nc-roadmap",
+    "url": "https://neetcode.io/roadmap",
+    "title": "NeetCode Roadmap",
+    "area": "interview",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "roadmap",
+      "patterns"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-neetcode-150",
+    "url": "https://neetcode.io/practice/practice/neetcode150",
+    "title": "NeetCode 150 - Coding Interview Questions",
+    "area": "interview",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "problem list"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "The address contains /practice/ twice; that is how the site serves it."
+  },
+  {
+    "id": "nc-valid-palindrome",
+    "url": "https://leetcode.com/problems/valid-palindrome/",
+    "title": "125. Valid Palindrome",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Two Pointers",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-two-sum-ii-input-array-is-sorted",
+    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+    "title": "167. Two Sum II - Input Array Is Sorted",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Two Pointers",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-3sum",
+    "url": "https://leetcode.com/problems/3sum/",
+    "title": "15. 3Sum",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Two Pointers",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-container-with-most-water",
+    "url": "https://leetcode.com/problems/container-with-most-water/",
+    "title": "11. Container With Most Water",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Two Pointers",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-best-time-to-buy-and-sell-stock",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "title": "121. Best Time to Buy and Sell Stock",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Sliding Window",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-longest-substring-without-repeating-characters",
+    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "title": "3. Longest Substring Without Repeating Characters",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Sliding Window",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-longest-repeating-character-replacement",
+    "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    "title": "424. Longest Repeating Character Replacement",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Sliding Window",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-valid-parentheses",
+    "url": "https://leetcode.com/problems/valid-parentheses/",
+    "title": "20. Valid Parentheses",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Stack",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-min-stack",
+    "url": "https://leetcode.com/problems/min-stack/",
+    "title": "155. Min Stack",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Stack",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-evaluate-reverse-polish-notation",
+    "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+    "title": "150. Evaluate Reverse Polish Notation",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Stack",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-daily-temperatures",
+    "url": "https://leetcode.com/problems/daily-temperatures/",
+    "title": "739. Daily Temperatures",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Stack",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-binary-search",
+    "url": "https://leetcode.com/problems/binary-search/",
+    "title": "704. Binary Search",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Binary Search",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-search-a-2d-matrix",
+    "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+    "title": "74. Search a 2D Matrix",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Binary Search",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-koko-eating-bananas",
+    "url": "https://leetcode.com/problems/koko-eating-bananas/",
+    "title": "875. Koko Eating Bananas",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Binary Search",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-reverse-linked-list",
+    "url": "https://leetcode.com/problems/reverse-linked-list/",
+    "title": "206. Reverse Linked List",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Linked List",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-merge-two-sorted-lists",
+    "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "title": "21. Merge Two Sorted Lists",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Linked List",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-linked-list-cycle",
+    "url": "https://leetcode.com/problems/linked-list-cycle/",
+    "title": "141. Linked List Cycle",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Linked List",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-remove-nth-node-from-end-of-list",
+    "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "title": "19. Remove Nth Node From End of List",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Linked List",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-reorder-list",
+    "url": "https://leetcode.com/problems/reorder-list/",
+    "title": "143. Reorder List",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Linked List",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-invert-binary-tree",
+    "url": "https://leetcode.com/problems/invert-binary-tree/",
+    "title": "226. Invert Binary Tree",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Trees",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-maximum-depth-of-binary-tree",
+    "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+    "title": "104. Maximum Depth of Binary Tree",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Trees",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-diameter-of-binary-tree",
+    "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+    "title": "543. Diameter of Binary Tree",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Trees",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-same-tree",
+    "url": "https://leetcode.com/problems/same-tree/",
+    "title": "100. Same Tree",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Trees",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-subtree-of-another-tree",
+    "url": "https://leetcode.com/problems/subtree-of-another-tree/",
+    "title": "572. Subtree of Another Tree",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Trees",
+      "Easy"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-lowest-common-ancestor-of-a-binary-search-tree",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+    "title": "235. Lowest Common Ancestor of a Binary Search Tree",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Trees",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  },
+  {
+    "id": "nc-validate-binary-search-tree",
+    "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+    "title": "98. Validate Binary Search Tree",
+    "area": "interview",
+    "kind": "homework",
+    "term": null,
+    "topics": [
+      "Trees",
+      "Medium"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser"
+  }
+]

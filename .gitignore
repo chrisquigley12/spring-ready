@@ -1,0 +1,14 @@
+node_modules
+dist
+.cache
+target
+.idea
+*.iml
+.DS_Store
+src/generated
+public/content
+public/java-starter.zip
+test-results
+playwright-report
+reports
+research

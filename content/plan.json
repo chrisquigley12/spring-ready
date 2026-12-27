@@ -1,0 +1,3822 @@
+{
+  "start": "2026-12-26",
+  "end": "2027-01-18",
+  "classesStart": "2027-01-19",
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "theme": "Setup and a first Java program",
+      "why": "The course expects working tools in the first week. Setting them up now means day one of class is about Java, not installs.",
+      "blocks": [
+        {
+          "id": "d01-setup",
+          "area": "cs61b",
+          "title": "Install Git, IntelliJ and JDK 25",
+          "minutes": 60,
+          "goal": "A working setup and the practice project saved in Git.",
+          "priority": 1,
+          "steps": [
+            "Read the setup lesson. Start the IntelliJ download now so it runs while you read (15 min)",
+            "From homework 1, do only the parts on installing Git and configuring Git. Skip the section form, Beacon, the course repo and the submission (10 min)",
+            "Install IntelliJ. Add the Java Visualizer plugin. Turn off AI completion in IntelliJ's settings (10 min)",
+            "In Project Structure, set the project SDK to JDK 25. If it isn't listed, use Download JDK (10 min)",
+            "Download the practice project from this site's CS 61B page. Unzip it in its own folder, outside any future course repo, and open it in IntelliJ (10 min)",
+            "In that folder run git init, git add . and git commit (5 min)"
+          ],
+          "lessons": [
+            "java-setup"
+          ],
+          "problems": [],
+          "links": [
+            "61b-hw01-setup-fa26",
+            "61b-intellij-download",
+            "61b-guide-intellij-wtfs"
+          ],
+          "references": [
+            "study-method"
+          ]
+        },
+        {
+          "id": "d01-diagnostic",
+          "area": "cs61b",
+          "title": "Short diagnostic",
+          "minutes": 20,
+          "goal": "A starting point to compare with later. The result changes nothing in the plan.",
+          "priority": 2,
+          "steps": [
+            "Write the short Python function on a blank page. No search, no help (10 min)",
+            "Read the Java-looking code and answer the questions. Guess where you have to (8 min)",
+            "Log anything that surprised you (2 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "diag-python-blank-page",
+            "diag-java-read"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d01-java",
+          "area": "cs61b",
+          "title": "Your first Java program",
+          "minutes": 55,
+          "goal": "Compile and run Java, then write three small methods from scratch.",
+          "priority": 1,
+          "steps": [
+            "Read the lesson. Type and run each example yourself (15 min)",
+            "Write the three first methods in IntelliJ. Try for 10 minutes before any hint (25 min)",
+            "Run the tests and fix one failure at a time (10 min)",
+            "Commit your work with a one-line message (5 min)"
+          ],
+          "lessons": [
+            "java-first-program"
+          ],
+          "problems": [
+            "first-methods"
+          ],
+          "links": [
+            "61b-textbook-ch01-1",
+            "61b-textbook-ch01-2"
+          ],
+          "references": [
+            "java-for-python-readers"
+          ]
+        },
+        {
+          "id": "d01-interview",
+          "area": "interview",
+          "title": "Two pointers: Valid Palindrome",
+          "minutes": 35,
+          "goal": "Solve one problem with two indexes that move toward each other.",
+          "priority": 2,
+          "steps": [
+            "Read the two-pointer lesson (10 min)",
+            "Valid Palindrome: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)"
+          ],
+          "lessons": [
+            "iv-two-pointers"
+          ],
+          "problems": [
+            "nc-valid-palindrome"
+          ],
+          "links": [
+            "nc-neetcode-150"
+          ],
+          "references": []
+        },
+        {
+          "id": "d01-review",
+          "area": "review",
+          "title": "First cards and check-in",
+          "minutes": 10,
+          "goal": "Learn how the cards and the check-in work.",
+          "priority": 1,
+          "steps": [
+            "Review today's cards. Say each answer before you flip it (4 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d01-setup",
+          "minutes": 30,
+          "do": "Install Git, IntelliJ and JDK 25. Stop there. The practice project can wait until tomorrow.",
+          "problems": []
+        },
+        {
+          "block": "d01-java",
+          "minutes": 10,
+          "do": "Read the first half of the lesson and work through its first example.",
+          "problems": []
+        },
+        {
+          "block": "d01-review",
+          "minutes": 5,
+          "do": "Fill in the check-in.",
+          "problems": []
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 2,
+      "date": "2026-12-27",
+      "theme": "Types, loops, methods and strings",
+      "why": "Every Java line names a type. Reading and writing them without thinking frees your attention for the real problem.",
+      "blocks": [
+        {
+          "id": "d02-java",
+          "area": "cs61b",
+          "title": "Types and control flow",
+          "minutes": 60,
+          "goal": "Write loops and methods with the right types, from a blank page.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the lesson and its worked example. Run the examples (12 min)",
+            "Trace the integer division code on paper (6 min)",
+            "Fill in the loop headers (8 min)",
+            "Write the digit tools from a blank page. Try for 10 minutes before any hint (25 min)",
+            "Compare a Java for loop with Python's range: both are ___ because ___ (4 min)"
+          ],
+          "lessons": [
+            "java-types-and-control-flow"
+          ],
+          "problems": [
+            "trace-int-division",
+            "fill-loop-headers",
+            "digit-tools"
+          ],
+          "links": [
+            "61b-textbook-ch01-2",
+            "61b-devjava-control-flow"
+          ],
+          "references": [
+            "java-for-python-readers"
+          ]
+        },
+        {
+          "id": "d02-java2",
+          "area": "cs61b",
+          "title": "Strings, and saving work with Git",
+          "minutes": 52,
+          "goal": "Work through a string one character at a time and commit the result.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the strings lesson (12 min)",
+            "Write the string tools from a blank page (20 min)",
+            "Read the Git lesson (12 min)",
+            "Commit today's work and read it back with git log (3 min)"
+          ],
+          "lessons": [
+            "java-strings",
+            "git-basics"
+          ],
+          "problems": [
+            "string-tools"
+          ],
+          "links": [
+            "61b-guide-git",
+            "61b-api-string"
+          ],
+          "references": [
+            "git-and-junit"
+          ]
+        },
+        {
+          "id": "d02-interview",
+          "area": "interview",
+          "title": "Two pointers: Two Sum II",
+          "minutes": 28,
+          "goal": "Use sorted order to decide which pointer moves.",
+          "priority": 2,
+          "steps": [
+            "Two Sum II: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Compare with Valid Palindrome: both are ___ because ___ (3 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-two-sum-ii-input-array-is-sorted"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d02-data8",
+          "area": "data8",
+          "title": "Arrays",
+          "minutes": 25,
+          "goal": "Do arithmetic on whole arrays instead of writing loops.",
+          "priority": 2,
+          "steps": [
+            "Read the arrays lesson and run its examples (11 min)",
+            "Trace the array code (6 min)",
+            "Write the array math problem (8 min)"
+          ],
+          "lessons": [
+            "d8-arrays"
+          ],
+          "problems": [
+            "d8-array-trace",
+            "d8-array-math"
+          ],
+          "links": [
+            "d8-cit-5-1-arrays"
+          ],
+          "references": []
+        },
+        {
+          "id": "d02-review",
+          "area": "review",
+          "title": "Cards and weekly review",
+          "minutes": 15,
+          "goal": "Clear the due cards, then look at the week as a whole.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due (7 min)",
+            "Open the weekly review. This first one is short: read the verdict and your error log (5 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "weekly"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d02-java",
+          "minutes": 25,
+          "do": "Write the digit tools. Skim the lesson only if you are stuck.",
+          "problems": [
+            "digit-tools"
+          ]
+        },
+        {
+          "block": "d02-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d02-java",
+          "minutes": 10,
+          "do": "Trace the integer division code, then read its explanation.",
+          "problems": [
+            "trace-int-division"
+          ]
+        }
+      ],
+      "weeklyReview": true,
+      "reading": {
+        "title": "Charles Petzold, Code (2nd edition), chapter 9: Our Ten Digits",
+        "minutes": 20,
+        "why": "Goes with today's digit problems and how numbers are written."
+      }
+    },
+    {
+      "day": 3,
+      "date": "2026-12-28",
+      "theme": "Arrays, lists and maps",
+      "why": "These three containers appear in almost every early assignment and exam question.",
+      "blocks": [
+        {
+          "id": "d03-java",
+          "area": "cs61b",
+          "title": "Arrays",
+          "minutes": 56,
+          "goal": "Create, loop over and change arrays from a blank page.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the arrays lesson and its worked example (12 min)",
+            "Trace the array updates on paper (6 min)",
+            "Fill in the array maximum (8 min)",
+            "Write the array tools from a blank page (25 min)"
+          ],
+          "lessons": [
+            "java-arrays"
+          ],
+          "problems": [
+            "trace-array-update",
+            "fill-array-max",
+            "array-tools"
+          ],
+          "links": [
+            "61b-textbook-ch03",
+            "61b-devjava-arrays"
+          ],
+          "references": []
+        },
+        {
+          "id": "d03-java2",
+          "area": "cs61b",
+          "title": "Lists and maps",
+          "minutes": 38,
+          "goal": "Count things with a map, the way you would with a Python dict.",
+          "priority": 1,
+          "steps": [
+            "Recall: name the differences between an array and a Python list (3 min)",
+            "Read the lists and maps lesson (12 min)",
+            "Write the word counts problem from a blank page (20 min)",
+            "Compare map.put with a Python dict assignment: both are ___ because ___ (3 min)"
+          ],
+          "lessons": [
+            "java-lists-and-maps"
+          ],
+          "problems": [
+            "word-counts"
+          ],
+          "links": [
+            "61b-api-list",
+            "61b-api-map"
+          ],
+          "references": [
+            "java-for-python-readers"
+          ]
+        },
+        {
+          "id": "d03-interview",
+          "area": "interview",
+          "title": "3Sum and your first application block",
+          "minutes": 40,
+          "goal": "Reduce a three-number search to a two-pointer search.",
+          "priority": 2,
+          "steps": [
+            "3Sum: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Read the applications lesson (10 min)",
+            "Applications: do the lesson's first small task, then stop (5 min)"
+          ],
+          "lessons": [
+            "iv-applications"
+          ],
+          "problems": [
+            "nc-3sum"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d03-data8",
+          "area": "data8",
+          "title": "Tables: select and sort",
+          "minutes": 25,
+          "goal": "Pick columns and order rows.",
+          "priority": 2,
+          "steps": [
+            "Read the tables lesson and run its examples (11 min)",
+            "Fill in the sort calls (6 min)",
+            "Write the table basics problem (8 min)"
+          ],
+          "lessons": [
+            "d8-tables-select-sort"
+          ],
+          "problems": [
+            "d8-fill-sort",
+            "d8-table-basics"
+          ],
+          "links": [
+            "d8-cit-3-4-introduction-to-tables",
+            "d8-cit-6-1-sorting-rows"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d03-review",
+          "area": "review",
+          "title": "Cards, check-in and ethics checklist",
+          "minutes": 21,
+          "goal": "Clear the due cards and start the course choice early, because an enrollment phase ends January 10.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)",
+            "Open the checklist called Pick your ethics course on the Ethics page. Do the first group. Finish the list by January 9 (11 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d03-java",
+          "minutes": 25,
+          "do": "Write the array tools. Skim the lesson only if you are stuck.",
+          "problems": [
+            "array-tools"
+          ]
+        },
+        {
+          "block": "d03-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d03-java",
+          "minutes": 10,
+          "do": "Fill in the array maximum, then read its explanation.",
+          "problems": [
+            "fill-array-max"
+          ]
+        }
+      ],
+      "weeklyReview": false,
+      "reading": {
+        "title": "Charles Petzold, Code (2nd edition), chapter 10: Alternative 10s",
+        "minutes": 20,
+        "why": "Follows yesterday's chapter with other ways to write numbers."
+      }
+    },
+    {
+      "day": 4,
+      "date": "2026-12-29",
+      "theme": "Classes and objects",
+      "why": "Every data structure in the course is a class you write yourself.",
+      "blocks": [
+        {
+          "id": "d04-java",
+          "area": "cs61b",
+          "title": "Constructors, fields and this",
+          "minutes": 55,
+          "goal": "Write a small class from a blank page.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the classes lesson and its worked example (12 min)",
+            "Fill in the constructor (8 min)",
+            "Write the playlist class from a blank page (25 min)",
+            "Compare it with a Python class: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [
+            "java-classes"
+          ],
+          "problems": [
+            "fill-constructor",
+            "playlist-class"
+          ],
+          "links": [
+            "61b-textbook-ch02",
+            "61b-devjava-classes"
+          ],
+          "references": [
+            "java-for-python-readers"
+          ]
+        },
+        {
+          "id": "d04-java2",
+          "area": "cs61b",
+          "title": "Static or instance",
+          "minutes": 55,
+          "goal": "Tell what belongs to the class from what belongs to one object.",
+          "priority": 1,
+          "steps": [
+            "Recall: say what this means, and what Python calls it (3 min)",
+            "Read the static and instance lesson (12 min)",
+            "Trace the static counter on paper (8 min)",
+            "Write the fraction class from a blank page (20 min)",
+            "Skim textbook chapter 2. Note one thing the lessons did not say (10 min)",
+            "Commit your work (2 min)"
+          ],
+          "lessons": [
+            "static-vs-instance"
+          ],
+          "problems": [
+            "trace-static-counter",
+            "fraction-class"
+          ],
+          "links": [
+            "61b-textbook-ch02"
+          ],
+          "references": []
+        },
+        {
+          "id": "d04-interview",
+          "area": "interview",
+          "title": "Two pointers: Container With Most Water",
+          "minutes": 35,
+          "goal": "Explain why moving the shorter side is safe.",
+          "priority": 2,
+          "steps": [
+            "Container With Most Water: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Write down in two sentences why the shorter side moves (5 min)",
+            "Compare with Two Sum II: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-container-with-most-water"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d04-data8",
+          "area": "data8",
+          "title": "Filtering rows with where",
+          "minutes": 25,
+          "goal": "Keep the rows that match a condition.",
+          "priority": 2,
+          "steps": [
+            "Read the where lesson and run its examples (11 min)",
+            "Fill in the predicates (6 min)",
+            "Write the filters problem (8 min)"
+          ],
+          "lessons": [
+            "d8-where"
+          ],
+          "problems": [
+            "d8-fill-predicates",
+            "d8-where-filters"
+          ],
+          "links": [
+            "d8-cit-6-2-selecting-rows",
+            "d8-ds-predicates"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d04-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 10,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d04-java",
+          "minutes": 25,
+          "do": "Write the playlist class. Skim the lesson only if you are stuck.",
+          "problems": [
+            "playlist-class"
+          ]
+        },
+        {
+          "block": "d04-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d04-java2",
+          "minutes": 10,
+          "do": "Trace the static counter, then read its explanation.",
+          "problems": [
+            "trace-static-counter"
+          ]
+        }
+      ],
+      "weeklyReview": false,
+      "reading": {
+        "title": "Charles Petzold, Code (2nd edition), chapter 11: Bit by Bit by Bit",
+        "minutes": 20,
+        "why": "Leads into how Java's fixed-size number types work."
+      }
+    },
+    {
+      "day": 5,
+      "date": "2026-12-30",
+      "theme": "References, aliasing and null",
+      "why": "Linked lists only make sense once you can draw which variable points to which object.",
+      "blocks": [
+        {
+          "id": "d05-java",
+          "area": "cs61b",
+          "title": "Copying a reference or copying an object",
+          "minutes": 58,
+          "goal": "Predict what changes when two names point to one object.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the references lesson. Draw the boxes and arrows yourself (12 min)",
+            "Trace the aliasing code on paper (8 min)",
+            "Trace the swap code. Say why the caller sees no swap (8 min)",
+            "Write the aliasing tools from a blank page (25 min)"
+          ],
+          "lessons": [
+            "references-golden-rule"
+          ],
+          "problems": [
+            "trace-aliasing",
+            "trace-swap",
+            "aliasing-tools"
+          ],
+          "links": [
+            "61b-textbook-ch03",
+            "61b-java-visualizer-web"
+          ],
+          "references": []
+        },
+        {
+          "id": "d05-java2",
+          "area": "cs61b",
+          "title": "Equality, null and a course worksheet",
+          "minutes": 45,
+          "goal": "Choose between == and equals, and handle null first.",
+          "priority": 2,
+          "steps": [
+            "Recall: compare Python's is with == (3 min)",
+            "Read the equality and null lesson (12 min)",
+            "Fill in the null-safe checks (6 min)",
+            "Discussion 1 worksheet: do one references question on paper (18 min)",
+            "Check it against the posted solutions. Log one mistake (6 min)"
+          ],
+          "lessons": [
+            "equality-and-null"
+          ],
+          "problems": [
+            "fill-null-safe"
+          ],
+          "links": [
+            "61b-disc01-fa26",
+            "61b-disc01-sols-fa26"
+          ],
+          "references": []
+        },
+        {
+          "id": "d05-interview",
+          "area": "interview",
+          "title": "Sliding window: Best Time to Buy and Sell Stock",
+          "minutes": 37,
+          "goal": "Keep one running value while the window moves right.",
+          "priority": 2,
+          "steps": [
+            "Read the sliding window lesson (10 min)",
+            "Best Time to Buy and Sell Stock: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Write the pattern in one sentence in your own words (2 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [
+            "iv-sliding-window"
+          ],
+          "problems": [
+            "nc-best-time-to-buy-and-sell-stock"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d05-data8",
+          "area": "data8",
+          "title": "Bar, line and scatter charts",
+          "minutes": 25,
+          "goal": "Match the chart to the question.",
+          "priority": 2,
+          "steps": [
+            "Read the charts lesson (11 min)",
+            "Pick the chart for each case (6 min)",
+            "Build the table a chart needs (8 min)"
+          ],
+          "lessons": [
+            "d8-charts"
+          ],
+          "problems": [
+            "d8-pick-the-chart",
+            "d8-chart-table"
+          ],
+          "links": [
+            "d8-cit-7-visualization"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d05-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 15,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (12 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d05-java",
+          "minutes": 25,
+          "do": "Write the aliasing tools. Skim the lesson only if you are stuck.",
+          "problems": [
+            "aliasing-tools"
+          ]
+        },
+        {
+          "block": "d05-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d05-java",
+          "minutes": 10,
+          "do": "Trace the aliasing code, then read its explanation.",
+          "problems": [
+            "trace-aliasing"
+          ]
+        }
+      ],
+      "weeklyReview": false,
+      "reading": {
+        "title": "Charles Petzold, Code (2nd edition), chapter 12: Bytes and Hexadecimal",
+        "minutes": 20,
+        "why": "Memory addresses are usually written in hexadecimal."
+      }
+    },
+    {
+      "day": 6,
+      "date": "2026-12-31",
+      "theme": "Recursion and the IntList",
+      "why": "The course builds its first linked list as a recursive structure, much like Link in CS 61A.",
+      "blocks": [
+        {
+          "id": "d06-java",
+          "area": "cs61b",
+          "title": "Recursion in Java",
+          "minutes": 50,
+          "goal": "Write a base case and a recursive case with Java types.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the recursion lesson and its worked example (12 min)",
+            "Trace the call stack on paper (8 min)",
+            "Write the recursion tools from a blank page (20 min)",
+            "Rewrite one of them with a loop. Compare: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [
+            "recursion-in-java"
+          ],
+          "problems": [
+            "trace-recursion-stack",
+            "recursion-tools"
+          ],
+          "links": [
+            "61b-textbook-ch03"
+          ],
+          "references": []
+        },
+        {
+          "id": "d06-java2",
+          "area": "cs61b",
+          "title": "IntList from Link",
+          "minutes": 52,
+          "goal": "Build a linked list of ints and walk through it.",
+          "priority": 1,
+          "steps": [
+            "Recall: draw a Link with three values from memory (5 min)",
+            "Read the IntList lesson (12 min)",
+            "Fill in the size method (8 min)",
+            "Write the IntList basics from a blank page (25 min)",
+            "Commit your work (2 min)"
+          ],
+          "lessons": [
+            "intlist-from-link"
+          ],
+          "problems": [
+            "fill-intlist-size",
+            "intlist-basics"
+          ],
+          "links": [
+            "61b-textbook-ch04"
+          ],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d06-interview",
+          "area": "interview",
+          "title": "Sliding window: Longest Substring Without Repeating Characters",
+          "minutes": 35,
+          "goal": "Grow the window, then shrink it when it breaks a rule.",
+          "priority": 2,
+          "steps": [
+            "Longest Substring Without Repeating Characters: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Write down when the left side moves (5 min)",
+            "Compare with Buy and Sell Stock: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-longest-substring-without-repeating-characters"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d06-data8",
+          "area": "data8",
+          "title": "Histograms",
+          "minutes": 27,
+          "goal": "Read area as percent.",
+          "priority": 2,
+          "steps": [
+            "Read the histograms lesson (12 min)",
+            "Work out the bar heights (6 min)",
+            "Write the percent problem (9 min)"
+          ],
+          "lessons": [
+            "d8-histograms"
+          ],
+          "problems": [
+            "d8-histogram-heights",
+            "d8-histogram-percent"
+          ],
+          "links": [
+            "d8-cit-7-2-visualizing-numerical-distributions"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d06-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 16,
+          "goal": "Keep earlier days fresh before tomorrow's checkpoint.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (12 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d06-java2",
+          "minutes": 25,
+          "do": "Write the IntList basics. Skim the lesson only if you are stuck.",
+          "problems": [
+            "intlist-basics"
+          ]
+        },
+        {
+          "block": "d06-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d06-java",
+          "minutes": 10,
+          "do": "Trace the recursion call stack, then read its explanation.",
+          "problems": [
+            "trace-recursion-stack"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 7,
+      "date": "2027-01-01",
+      "theme": "Checkpoint 1: Java basics",
+      "why": "The first midterm asks for short code with no help. This is a first small rehearsal.",
+      "blocks": [
+        {
+          "id": "d07-checkpoint",
+          "area": "cs61b",
+          "title": "Checkpoint 1 (75 minutes)",
+          "minutes": 75,
+          "goal": "Find out what you can do with no notes and no hints.",
+          "priority": 1,
+          "steps": [
+            "Close your notes and lessons. Start the checkpoint. Do the trace and fill-in problems first (23 min)",
+            "Write the recursion problem on paper first, the way the Fall 2026 midterm worked. Then type it and run the tests (17 min)",
+            "Write the other two problems in IntelliJ. Skip a stuck one and come back to it (35 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "checkpoint"
+        },
+        {
+          "id": "d07-java",
+          "area": "cs61b",
+          "title": "Go over the checkpoint",
+          "minutes": 35,
+          "goal": "Turn each miss into one rule you can use.",
+          "priority": 1,
+          "steps": [
+            "For each miss, read the solution and why it works (12 min)",
+            "Log the mistake and the rule that prevents it (8 min)",
+            "Rewrite the worst miss from memory, with the solution closed (15 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [
+            "java-for-python-readers"
+          ]
+        },
+        {
+          "id": "d07-interview",
+          "area": "interview",
+          "title": "Re-solve one from memory",
+          "minutes": 40,
+          "goal": "Prove that a solved problem stayed with you.",
+          "priority": 2,
+          "steps": [
+            "Read the re-solve lesson (10 min)",
+            "Pick the problem you found hardest this week. Solve it again on a blank page (20 min)",
+            "Compare with your first version. Log what you forgot (5 min)",
+            "Name its pattern and one other problem that uses it (5 min)"
+          ],
+          "lessons": [
+            "iv-re-solve"
+          ],
+          "problems": [],
+          "links": [],
+          "references": [
+            "interview-patterns"
+          ]
+        },
+        {
+          "id": "d07-logistics",
+          "area": "ethics",
+          "title": "Pick your ethics course",
+          "minutes": 10,
+          "goal": "Keep the course choice moving. Finish it by January 9.",
+          "priority": 2,
+          "steps": [
+            "Read the ethics requirement sheet (5 min)",
+            "Do the next group in the ethics course checklist (4 min)",
+            "Write down one question for advising (1 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [
+            "eth-cdss-essential-skills-list",
+            "eth-cdss-degree-requirements"
+          ],
+          "references": [
+            "ethics-requirement"
+          ]
+        },
+        {
+          "id": "d07-review",
+          "area": "review",
+          "title": "Cards, Data C8 review and check-in",
+          "minutes": 20,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)",
+            "Go through the Data C8 cards once more, including the ones that aren't due (10 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d07-checkpoint",
+          "minutes": 25,
+          "do": "Do two checkpoint problems with notes closed: the array one, then the references trace.",
+          "problems": [
+            "check1-write-array",
+            "check1-trace-references"
+          ]
+        },
+        {
+          "block": "d07-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d07-java",
+          "minutes": 10,
+          "do": "Read the solution to anything you missed and log the rule.",
+          "problems": []
+        }
+      ],
+      "weeklyReview": false,
+      "checkpoint": {
+        "id": "checkpoint-1",
+        "title": "Checkpoint 1: Java basics and references",
+        "minutes": 75,
+        "problems": [
+          "check1-trace-references",
+          "check1-trace-static",
+          "check1-fill-map",
+          "check1-write-array",
+          "check1-write-class",
+          "check1-write-recursion"
+        ],
+        "passPoints": 4
+      }
+    },
+    {
+      "day": 8,
+      "date": "2027-01-02",
+      "theme": "Testing and debugging",
+      "why": "The course teaches you to write tests, and its projects are checked by tests. Reading a failure is a skill of its own.",
+      "blocks": [
+        {
+          "id": "d08-java",
+          "area": "cs61b",
+          "title": "JUnit, test first",
+          "minutes": 60,
+          "goal": "Write the test before the method.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the JUnit lesson and its worked example (12 min)",
+            "Trace the test output. Say which line failed and why (6 min)",
+            "Fill in the JUnit test (8 min)",
+            "Write tests for the median method, then write the method (25 min)",
+            "Commit your work (4 min)"
+          ],
+          "lessons": [
+            "junit-test-first"
+          ],
+          "problems": [
+            "trace-test-output",
+            "fill-junit-test",
+            "test-first-median"
+          ],
+          "links": [
+            "61b-textbook-ch05",
+            "61b-truth"
+          ],
+          "references": [
+            "git-and-junit"
+          ]
+        },
+        {
+          "id": "d08-java2",
+          "area": "cs61b",
+          "title": "Find a bug with the debugger",
+          "minutes": 50,
+          "goal": "Stop a program mid-run and look at its variables.",
+          "priority": 1,
+          "steps": [
+            "Recall: list the ways you find a bug in Python (3 min)",
+            "Read the debugger lesson. Set a breakpoint in the median method and step through it (20 min)",
+            "Find and fix the bug, using the failing tests (20 min)",
+            "Log the bug, its cause and how you spotted it (7 min)"
+          ],
+          "lessons": [
+            "debugger-basics"
+          ],
+          "problems": [
+            "find-the-bug"
+          ],
+          "links": [
+            "61b-intellij-debug-tutorial"
+          ],
+          "references": [
+            "git-and-junit"
+          ]
+        },
+        {
+          "id": "d08-interview",
+          "area": "interview",
+          "title": "Sliding window: Longest Repeating Character Replacement",
+          "minutes": 35,
+          "goal": "Decide from counts whether a window is still valid.",
+          "priority": 2,
+          "steps": [
+            "Longest Repeating Character Replacement: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-longest-repeating-character-replacement"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d08-data8",
+          "area": "data8",
+          "title": "Functions and apply",
+          "minutes": 25,
+          "goal": "Run your own function on every row.",
+          "priority": 2,
+          "steps": [
+            "Read the apply lesson (11 min)",
+            "Trace the apply code (6 min)",
+            "Write the apply problem (8 min)"
+          ],
+          "lessons": [
+            "d8-functions-apply"
+          ],
+          "problems": [
+            "d8-trace-apply",
+            "d8-apply-column"
+          ],
+          "links": [
+            "d8-cit-8-1-applying-a-function-to-a-column"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d08-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 10,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d08-java",
+          "minutes": 25,
+          "do": "Write tests for the median method, then the method.",
+          "problems": [
+            "test-first-median"
+          ]
+        },
+        {
+          "block": "d08-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d08-java",
+          "minutes": 10,
+          "do": "Trace the test output, then read its explanation.",
+          "problems": [
+            "trace-test-output"
+          ]
+        }
+      ],
+      "weeklyReview": false,
+      "reteach": {
+        "theme": "References and recursion again, plus JUnit",
+        "blocks": [
+          {
+            "id": "d08-java",
+            "area": "cs61b",
+            "title": "References and recursion, a second pass",
+            "minutes": 60,
+            "goal": "Rebuild the two ideas the later lists depend on.",
+            "priority": 1,
+            "steps": [
+              "Recall: draw what happens when one list variable is assigned to another (5 min)",
+              "Read the second-pass lesson. Draw every step (12 min)",
+              "Write the array problem from a blank page (20 min)",
+              "Write the recursion problem from a blank page (20 min)",
+              "Log the rule that helped most (3 min)"
+            ],
+            "lessons": [
+              "reteach-references-and-recursion"
+            ],
+            "problems": [
+              "reteach-array-write",
+              "reteach-recursion-write"
+            ],
+            "links": [
+              "61b-textbook-ch03"
+            ],
+            "references": [
+              "java-for-python-readers"
+            ]
+          },
+          {
+            "id": "d08-java2",
+            "area": "cs61b",
+            "title": "JUnit core",
+            "minutes": 50,
+            "goal": "Write and read a test. Every later day uses this.",
+            "priority": 1,
+            "steps": [
+              "Recall: answer the lesson's questions from memory (5 min)",
+              "Read the JUnit lesson and its worked example (12 min)",
+              "Fill in the JUnit test (8 min)",
+              "Write tests for the median method, then write the method (25 min)"
+            ],
+            "lessons": [
+              "junit-test-first"
+            ],
+            "problems": [
+              "fill-junit-test",
+              "test-first-median"
+            ],
+            "links": [
+              "61b-textbook-ch05"
+            ],
+            "references": [
+              "git-and-junit"
+            ]
+          }
+        ]
+      },
+      "reading": {
+        "title": "Charles Petzold, Code (2nd edition), chapter 13: From ASCII to Unicode",
+        "minutes": 20,
+        "why": "Explains what a Java char really holds."
+      }
+    },
+    {
+      "day": 9,
+      "date": "2027-01-03",
+      "theme": "Changing a list or making a new one",
+      "why": "Course exams ask for both versions of the same method. Mixing them up is an easy way to lose points.",
+      "blocks": [
+        {
+          "id": "d09-java",
+          "area": "cs61b",
+          "title": "Non-mutating IntList methods",
+          "minutes": 50,
+          "goal": "Return a new list and leave the old one alone.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the mutation lesson and its worked example (12 min)",
+            "Trace the mutation code. Draw each arrow (8 min)",
+            "Write the copying methods from a blank page (25 min)"
+          ],
+          "lessons": [
+            "intlist-mutation"
+          ],
+          "problems": [
+            "trace-intlist-mutation",
+            "intlist-copying"
+          ],
+          "links": [
+            "61b-textbook-ch04"
+          ],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d09-java2",
+          "area": "cs61b",
+          "title": "Mutating IntList methods",
+          "minutes": 45,
+          "goal": "Change the list in place without losing any of it.",
+          "priority": 1,
+          "steps": [
+            "Recall: say how the caller can tell whether a method mutated the list (3 min)",
+            "Fill in the append method (10 min)",
+            "Write the in-place methods from a blank page (25 min)",
+            "Compare the two versions: both are ___ because ___ (5 min)",
+            "Commit your work (2 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "fill-intlist-append",
+            "intlist-in-place"
+          ],
+          "links": [
+            "61b-java-visualizer-web"
+          ],
+          "references": []
+        },
+        {
+          "id": "d09-interview",
+          "area": "interview",
+          "title": "Stacks: Valid Parentheses",
+          "minutes": 35,
+          "goal": "Use a stack to remember what is still open.",
+          "priority": 2,
+          "steps": [
+            "Read the stack lesson (10 min)",
+            "Valid Parentheses: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Write the stack's contents after each character of one example (5 min)",
+            "Say in one sentence when a stack is the right tool (5 min)"
+          ],
+          "lessons": [
+            "iv-stack"
+          ],
+          "problems": [
+            "nc-valid-parentheses"
+          ],
+          "links": [],
+          "references": [
+            "interview-patterns"
+          ]
+        },
+        {
+          "id": "d09-data8",
+          "area": "data8",
+          "title": "Counting with group",
+          "minutes": 25,
+          "goal": "Count or average rows by category.",
+          "priority": 2,
+          "steps": [
+            "Read the group lesson (11 min)",
+            "Write the group counts problem (7 min)",
+            "Write the group average problem (7 min)"
+          ],
+          "lessons": [
+            "d8-group"
+          ],
+          "problems": [
+            "d8-group-counts",
+            "d8-group-average"
+          ],
+          "links": [
+            "d8-cit-8-2-classifying-by-one-variable",
+            "d8-table-visualizer"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d09-review",
+          "area": "review",
+          "title": "Cards and weekly review",
+          "minutes": 25,
+          "goal": "Clear the due cards, then look at the week as a whole.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (8 min)",
+            "Open the weekly review. Read the verdict and the list of blocks that moved (5 min)",
+            "Read this week's error log. Redo one small part of the most common mistake (7 min)",
+            "Ethics checklist: do one more group. The finish-by date is January 9 (3 min)",
+            "Fill in the check-in (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "weekly"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d09-java2",
+          "minutes": 25,
+          "do": "Write the in-place methods. Read the lesson's worked example only if you are stuck.",
+          "problems": [
+            "intlist-in-place"
+          ]
+        },
+        {
+          "block": "d09-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d09-java",
+          "minutes": 10,
+          "do": "Trace the mutation code, then read its explanation.",
+          "problems": [
+            "trace-intlist-mutation"
+          ]
+        }
+      ],
+      "weeklyReview": true
+    },
+    {
+      "day": 10,
+      "date": "2027-01-04",
+      "theme": "SLList: a list with a wrapper",
+      "why": "A wrapper class hides the messy parts. The sentinel removes the special case for an empty list.",
+      "blocks": [
+        {
+          "id": "d10-java",
+          "area": "cs61b",
+          "title": "Wrap the nodes in a class",
+          "minutes": 50,
+          "goal": "Hide the node class and keep the size correct.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the SLList lesson and its worked example (12 min)",
+            "Trace the pointers on paper (8 min)",
+            "Write the SLList core from a blank page (25 min)"
+          ],
+          "lessons": [
+            "sllist-encapsulation"
+          ],
+          "problems": [
+            "trace-sllist-pointers",
+            "sllist-core"
+          ],
+          "links": [
+            "61b-textbook-ch06"
+          ],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d10-java2",
+          "area": "cs61b",
+          "title": "Sentinel nodes",
+          "minutes": 50,
+          "goal": "Remove the special case for an empty list.",
+          "priority": 1,
+          "steps": [
+            "Recall: say what goes wrong when you add to an empty list (5 min)",
+            "Read the sentinel lesson (12 min)",
+            "Fill in the add-last method (8 min)",
+            "Write the remove methods from a blank page (20 min)",
+            "State the list's rules that must always be true, then commit (5 min)"
+          ],
+          "lessons": [
+            "sentinel-nodes"
+          ],
+          "problems": [
+            "fill-sentinel-add-last",
+            "sllist-remove"
+          ],
+          "links": [
+            "61b-textbook-ch06"
+          ],
+          "references": []
+        },
+        {
+          "id": "d10-interview",
+          "area": "interview",
+          "title": "Stacks: Evaluate Reverse Polish Notation",
+          "minutes": 40,
+          "goal": "Store numbers until an operator needs them.",
+          "priority": 2,
+          "steps": [
+            "Evaluate Reverse Polish Notation: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Compare with Valid Parentheses: both are ___ because ___ (5 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-evaluate-reverse-polish-notation"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d10-data8",
+          "area": "data8",
+          "title": "Two-way grouping and pivot",
+          "minutes": 30,
+          "goal": "Summarize by two categories at once.",
+          "priority": 2,
+          "steps": [
+            "Read the pivot lesson (11 min)",
+            "Write the two-column group problem (9 min)",
+            "Write the pivot problem (10 min)"
+          ],
+          "lessons": [
+            "d8-group-pivot"
+          ],
+          "problems": [
+            "d8-group-two",
+            "d8-pivot-table"
+          ],
+          "links": [
+            "d8-cit-8-3-cross-classifying-by-more-than-one-variable",
+            "d8-table-visualizer"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d10-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 10,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d10-java",
+          "minutes": 25,
+          "do": "Write the SLList core. Skim the lesson only if you are stuck.",
+          "problems": [
+            "sllist-core"
+          ]
+        },
+        {
+          "block": "d10-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d10-java2",
+          "minutes": 10,
+          "do": "Fill in the add-last method, then read its explanation.",
+          "problems": [
+            "fill-sentinel-add-last"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 11,
+      "date": "2027-01-05",
+      "theme": "DLList and generics",
+      "why": "Links in both directions make both ends fast. Generics let one list hold any type.",
+      "blocks": [
+        {
+          "id": "d11-java",
+          "area": "cs61b",
+          "title": "Generics, and a circular sentinel",
+          "minutes": 50,
+          "goal": "Write a generic class, then follow links in both directions.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the generics lesson (12 min)",
+            "Write the generic pair from a blank page (12 min)",
+            "Read the DLList lesson and its worked example (12 min)",
+            "Trace the links on paper (9 min)"
+          ],
+          "lessons": [
+            "java-generics",
+            "dllist-circular-sentinel"
+          ],
+          "problems": [
+            "generic-pair",
+            "trace-dllist-links"
+          ],
+          "links": [
+            "61b-textbook-ch07",
+            "61b-devjava-generics"
+          ],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d11-java2",
+          "area": "cs61b",
+          "title": "A list with a cursor",
+          "minutes": 52,
+          "goal": "Insert and remove anywhere in a circular doubly linked list.",
+          "priority": 1,
+          "steps": [
+            "Recall: draw an empty circular list from memory (5 min)",
+            "Fill in the insert method. Count the links that change (10 min)",
+            "Write the cursor list from a blank page. Draw before you code (30 min)",
+            "Compare with SLList: both are ___ because ___ (3 min)",
+            "Commit your work (4 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "fill-dllist-insert",
+            "cursor-list"
+          ],
+          "links": [
+            "61b-java-visualizer-web"
+          ],
+          "references": []
+        },
+        {
+          "id": "d11-interview",
+          "area": "interview",
+          "title": "Stacks: Daily Temperatures",
+          "minutes": 35,
+          "goal": "Keep only the days still waiting for an answer.",
+          "priority": 2,
+          "steps": [
+            "Daily Temperatures: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Write the stack's contents after each day of one example (5 min)",
+            "Compare with Valid Parentheses: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-daily-temperatures"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d11-data8",
+          "area": "data8",
+          "title": "Joining tables",
+          "minutes": 30,
+          "goal": "Match rows from two tables on a shared column.",
+          "priority": 2,
+          "steps": [
+            "Read the join lesson (11 min)",
+            "Trace the join (7 min)",
+            "Write the join problem (9 min)",
+            "Say what happens to a row with no match (3 min)"
+          ],
+          "lessons": [
+            "d8-join"
+          ],
+          "problems": [
+            "d8-trace-join",
+            "d8-join-tables"
+          ],
+          "links": [
+            "d8-cit-8-4-joining-tables-by-columns",
+            "d8-table-visualizer"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d11-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 13,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (9 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d11-java2",
+          "minutes": 30,
+          "do": "Write the cursor list. Draw the links first.",
+          "problems": [
+            "cursor-list"
+          ]
+        },
+        {
+          "block": "d11-review",
+          "minutes": 7,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d11-java",
+          "minutes": 8,
+          "do": "Trace the DLList links, then read its explanation.",
+          "problems": [
+            "trace-dllist-links"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 12,
+      "date": "2027-01-06",
+      "theme": "AList and resizing",
+      "why": "An array-backed list is the other main way to build a list. Knowing why it doubles in size explains its speed.",
+      "blocks": [
+        {
+          "id": "d12-java",
+          "area": "cs61b",
+          "title": "How an array-backed list grows",
+          "minutes": 45,
+          "goal": "Follow the array and the size as a list fills up.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the resizing lesson and its worked example (20 min)",
+            "Trace the array and size after each call (8 min)",
+            "Fill in the resize method (12 min)"
+          ],
+          "lessons": [
+            "alist-resizing"
+          ],
+          "problems": [
+            "trace-alist-state",
+            "fill-alist-resize"
+          ],
+          "links": [
+            "61b-textbook-ch08"
+          ],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d12-java2",
+          "area": "cs61b",
+          "title": "Build an AList",
+          "minutes": 60,
+          "goal": "Store a list in an array, then insert and remove without losing an item.",
+          "priority": 1,
+          "steps": [
+            "Write the AList core from a blank page (25 min)",
+            "Write insert and remove from a blank page (25 min)",
+            "Compare AList with SLList: both are ___ because ___ (5 min)",
+            "Say why doubling beats adding one slot, then commit (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "alist-core",
+            "alist-insert-remove"
+          ],
+          "links": [
+            "61b-textbook-ch08"
+          ],
+          "references": []
+        },
+        {
+          "id": "d12-interview",
+          "area": "interview",
+          "title": "Binary search",
+          "minutes": 40,
+          "goal": "Keep one rule about what the search range contains.",
+          "priority": 2,
+          "steps": [
+            "Read the binary search lesson (10 min)",
+            "Binary Search: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Write down what is always true about the range (5 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [
+            "iv-binary-search"
+          ],
+          "problems": [
+            "nc-binary-search"
+          ],
+          "links": [],
+          "references": [
+            "interview-patterns"
+          ]
+        },
+        {
+          "id": "d12-data8",
+          "area": "data8",
+          "title": "Mixed table practice",
+          "minutes": 25,
+          "goal": "Choose the table method yourself.",
+          "priority": 2,
+          "steps": [
+            "Write the first mixed problem. Name the methods before you code (11 min)",
+            "Write the second mixed problem (11 min)",
+            "Log any method you had to look up (3 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "d8-table-mix-one",
+            "d8-table-mix-two"
+          ],
+          "links": [
+            "d8-table-tutor"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d12-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 10,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d12-java2",
+          "minutes": 25,
+          "do": "Write the AList core. Skim the lesson only if you are stuck.",
+          "problems": [
+            "alist-core"
+          ]
+        },
+        {
+          "block": "d12-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d12-java",
+          "minutes": 10,
+          "do": "Trace the array and size, then read its explanation.",
+          "problems": [
+            "trace-alist-state"
+          ]
+        }
+      ],
+      "weeklyReview": false,
+      "reading": {
+        "title": "Charles Petzold, Code (2nd edition), chapter 19: An Assemblage of Memory",
+        "minutes": 20,
+        "why": "Shows how memory is addressed, which is why reaching an array item by index is fast."
+      }
+    },
+    {
+      "day": 13,
+      "date": "2027-01-07",
+      "theme": "Circular arrays and exceptions",
+      "why": "Wrapping around the end of an array is a standard course topic, and index mistakes are easy to make.",
+      "blocks": [
+        {
+          "id": "d13-java",
+          "area": "cs61b",
+          "title": "Exceptions, and wrapping an index",
+          "minutes": 57,
+          "goal": "Fail clearly on bad input, then follow an index past the end.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the exceptions lesson (12 min)",
+            "Write the checked arguments problem from a blank page (15 min)",
+            "Read the circular array lesson (12 min)",
+            "Trace the wrapped indexes on paper (8 min)",
+            "Compare with a negative index in Python: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [
+            "java-exceptions",
+            "circular-arrays"
+          ],
+          "problems": [
+            "checked-arguments",
+            "trace-ring-indices"
+          ],
+          "links": [
+            "61b-textbook-ch08"
+          ],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d13-java2",
+          "area": "cs61b",
+          "title": "A fixed-size history",
+          "minutes": 46,
+          "goal": "Build a buffer that drops its oldest item.",
+          "priority": 1,
+          "steps": [
+            "Recall: write the formula for the next index from memory (3 min)",
+            "Fill in the wraparound code (8 min)",
+            "Write the recent history class from a blank page (30 min)",
+            "Log one index mistake and commit (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "fill-wraparound",
+            "recent-history"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d13-interview",
+          "area": "interview",
+          "title": "Binary search: Koko Eating Bananas",
+          "minutes": 35,
+          "goal": "Search over possible answers instead of over a list.",
+          "priority": 2,
+          "steps": [
+            "Koko Eating Bananas: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Write what the low and high values mean (5 min)",
+            "Compare with Binary Search: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-koko-eating-bananas"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d13-data8",
+          "area": "data8",
+          "title": "Conditionals and iteration",
+          "minutes": 28,
+          "goal": "Repeat an experiment and collect the results in an array.",
+          "priority": 2,
+          "steps": [
+            "Read the iteration lesson (11 min)",
+            "Fill in the loop (7 min)",
+            "Write the simulation loop (10 min)"
+          ],
+          "lessons": [
+            "d8-conditionals-iteration"
+          ],
+          "problems": [
+            "d8-fill-iteration",
+            "d8-simulate-loop"
+          ],
+          "links": [
+            "d8-cit-9-2-iteration"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d13-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 14,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (10 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d13-java2",
+          "minutes": 30,
+          "do": "Write the recent history class. Draw the array first.",
+          "problems": [
+            "recent-history"
+          ]
+        },
+        {
+          "block": "d13-review",
+          "minutes": 7,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d13-java",
+          "minutes": 8,
+          "do": "Trace the wrapped indexes, then read its explanation.",
+          "problems": [
+            "trace-ring-indices"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 14,
+      "date": "2027-01-08",
+      "theme": "Interfaces",
+      "why": "An interface says what a type can do and leaves how to the class. The course's list types are built this way.",
+      "blocks": [
+        {
+          "id": "d14-java",
+          "area": "cs61b",
+          "title": "Write and implement an interface",
+          "minutes": 60,
+          "goal": "Define a type by its behavior, then build it.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the interfaces lesson and its worked example (12 min)",
+            "Fill in the interface code (8 min)",
+            "Write the bag interface and its class from a blank page (25 min)",
+            "Discussion 4 worksheet: do the default methods question. Skip iterators and equals for now (10 min)"
+          ],
+          "lessons": [
+            "interfaces"
+          ],
+          "problems": [
+            "fill-interface",
+            "bag-interface"
+          ],
+          "links": [
+            "61b-textbook-ch09",
+            "61b-disc04-fa26",
+            "61b-disc04-sols-fa26"
+          ],
+          "references": []
+        },
+        {
+          "id": "d14-java2",
+          "area": "cs61b",
+          "title": "Overriding, briefly",
+          "minutes": 28,
+          "goal": "See which version of an overridden method runs.",
+          "priority": 3,
+          "steps": [
+            "Read the static and dynamic type lesson. Fall 2026 cut puzzles on this, so aim to understand it, not to drill it (12 min)",
+            "Trace the method selection code (12 min)",
+            "Compare with calling a method in a Python subclass: both are ___ because ___ (4 min)"
+          ],
+          "lessons": [
+            "static-vs-dynamic-type"
+          ],
+          "problems": [
+            "trace-method-selection"
+          ],
+          "links": [
+            "61b-lec12-slides-fa26"
+          ],
+          "references": []
+        },
+        {
+          "id": "d14-interview",
+          "area": "interview",
+          "title": "Linked lists: Reverse and Merge",
+          "minutes": 50,
+          "goal": "Move links in the right order without losing the rest of the list.",
+          "priority": 2,
+          "steps": [
+            "Read the linked list lesson (10 min)",
+            "Reverse Linked List: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Merge Two Sorted Lists: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [
+            "iv-linked-lists"
+          ],
+          "problems": [
+            "nc-reverse-linked-list",
+            "nc-merge-two-sorted-lists"
+          ],
+          "links": [],
+          "references": [
+            "interview-patterns"
+          ]
+        },
+        {
+          "id": "d14-data8",
+          "area": "data8",
+          "title": "Chance",
+          "minutes": 27,
+          "goal": "Find a probability by rule, then check it by simulation.",
+          "priority": 2,
+          "steps": [
+            "Read the chance lesson (11 min)",
+            "Work through the chance rules questions (6 min)",
+            "Write the simulation (10 min)"
+          ],
+          "lessons": [
+            "d8-chance"
+          ],
+          "problems": [
+            "d8-chance-rules",
+            "d8-simulate-chance"
+          ],
+          "links": [
+            "d8-cit-9-5-finding-probabilities"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d14-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 15,
+          "goal": "Keep earlier days fresh. Finish the ethics checklist tomorrow.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (11 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d14-java",
+          "minutes": 25,
+          "do": "Write the bag interface and its class. Skim the lesson only if you are stuck.",
+          "problems": [
+            "bag-interface"
+          ]
+        },
+        {
+          "block": "d14-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d14-java",
+          "minutes": 10,
+          "do": "Fill in the interface code, then read its explanation.",
+          "problems": [
+            "fill-interface"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 15,
+      "date": "2027-01-09",
+      "theme": "Comparable and Comparator",
+      "why": "Sorting and finding a maximum both need a rule for order. The course spends a full lecture on it.",
+      "blocks": [
+        {
+          "id": "d15-java",
+          "area": "cs61b",
+          "title": "Two ways to define order",
+          "minutes": 50,
+          "goal": "Write one maximum method that works for any type.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the comparing lesson and its worked example (12 min)",
+            "Fill in the comparator (8 min)",
+            "Write the generic maximum from a blank page (20 min)",
+            "Say what a negative, zero and positive result mean (5 min)"
+          ],
+          "lessons": [
+            "comparable-and-comparator"
+          ],
+          "problems": [
+            "fill-comparator",
+            "generic-max"
+          ],
+          "links": [
+            "61b-textbook-ch10-2",
+            "61b-textbook-ch10-3",
+            "61b-api-comparator"
+          ],
+          "references": []
+        },
+        {
+          "id": "d15-java2",
+          "area": "cs61b",
+          "title": "Sortable tasks, then a short look at extends",
+          "minutes": 50,
+          "goal": "Give a class its own order. Read enough about extends to recognize it.",
+          "priority": 1,
+          "steps": [
+            "Write the sortable task from a blank page (20 min)",
+            "Read the extends lesson. The course reaches this later, so read once and move on (12 min)",
+            "Trace the casting code (10 min)",
+            "Compare Comparable with Python's __lt__: both are ___ because ___ (5 min)",
+            "Commit your work (3 min)"
+          ],
+          "lessons": [
+            "extends-and-super"
+          ],
+          "problems": [
+            "sortable-task",
+            "trace-casting"
+          ],
+          "links": [
+            "61b-textbook-old-extends"
+          ],
+          "references": []
+        },
+        {
+          "id": "d15-interview",
+          "area": "interview",
+          "title": "Linked lists: Cycle and Remove Nth Node",
+          "minutes": 40,
+          "goal": "Use two pointers that move at different speeds or a fixed distance apart.",
+          "priority": 2,
+          "steps": [
+            "Linked List Cycle: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Remove Nth Node From End of List: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-linked-list-cycle",
+            "nc-remove-nth-node-from-end-of-list"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d15-data8",
+          "area": "data8",
+          "title": "Sampling",
+          "minutes": 25,
+          "goal": "Draw random samples and know which kind you drew.",
+          "priority": 2,
+          "steps": [
+            "Read the sampling lesson (11 min)",
+            "Answer the with and without replacement questions (6 min)",
+            "Write the sampling problem (8 min)"
+          ],
+          "lessons": [
+            "d8-sampling"
+          ],
+          "problems": [
+            "d8-sample-with-without",
+            "d8-sample-table"
+          ],
+          "links": [
+            "d8-cit-10-4-random-sampling-in-python"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d15-review",
+          "area": "review",
+          "title": "Cards, check-in and ethics choice",
+          "minutes": 15,
+          "goal": "Clear the due cards and settle the ethics course.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)",
+            "Ethics checklist: finish it today. An enrollment phase ends tomorrow (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d15-java",
+          "minutes": 25,
+          "do": "Write the generic maximum. Skim the lesson only if you are stuck.",
+          "problems": [
+            "generic-max"
+          ]
+        },
+        {
+          "block": "d15-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d15-review",
+          "minutes": 10,
+          "do": "Finish the ethics checklist. An enrollment phase ends tomorrow.",
+          "problems": []
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 16,
+      "date": "2027-01-10",
+      "theme": "Checkpoint 2: lists and interfaces",
+      "why": "Building lists is the center of the first weeks. This shows whether you can do it with notes closed.",
+      "blocks": [
+        {
+          "id": "d16-checkpoint",
+          "area": "cs61b",
+          "title": "Checkpoint 2 (80 minutes)",
+          "minutes": 80,
+          "goal": "Find out what you can do with no notes and no hints.",
+          "priority": 1,
+          "steps": [
+            "Close your notes and lessons. Start the checkpoint. Do the trace and fill-in problems first (26 min)",
+            "Write the IntList problem on paper first, the way the Fall 2026 midterm worked. Then type it and run the tests (18 min)",
+            "Write the other two problems in IntelliJ. Skip a stuck one and come back to it (36 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "checkpoint"
+        },
+        {
+          "id": "d16-java",
+          "area": "cs61b",
+          "title": "Go over the checkpoint",
+          "minutes": 30,
+          "goal": "Turn each miss into one rule you can use.",
+          "priority": 1,
+          "steps": [
+            "For each miss, read the solution and why it works (10 min)",
+            "Log the mistake and the rule that prevents it (5 min)",
+            "Rewrite the worst miss from memory, with the solution closed (15 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d16-interview",
+          "area": "interview",
+          "title": "Re-solve one from memory",
+          "minutes": 30,
+          "goal": "Check a pattern from an earlier week.",
+          "priority": 2,
+          "steps": [
+            "Pick a problem from days 8 to 13 that needed a hint. Solve it again on a blank page (20 min)",
+            "Compare with your first version. Log what you forgot (5 min)",
+            "Name its pattern and one other problem that uses it (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [
+            "interview-patterns"
+          ]
+        },
+        {
+          "id": "d16-review",
+          "area": "review",
+          "title": "Cards, Data C8 review and check-in",
+          "minutes": 25,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)",
+            "Go through the Data C8 cards once more, including the ones that aren't due (15 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        },
+        {
+          "id": "d16-weekly",
+          "area": "review",
+          "title": "Weekly review",
+          "minutes": 15,
+          "goal": "See where you stand and let the plan adjust.",
+          "priority": 1,
+          "steps": [
+            "Open the weekly review. Read the verdict and the list of blocks that moved (5 min)",
+            "Read this week's error log. Pick the one mistake that came up most (5 min)",
+            "Redo one small part of that problem from memory (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "weekly"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d16-checkpoint",
+          "minutes": 25,
+          "do": "Do one checkpoint problem with notes closed: the IntList one, on paper first.",
+          "problems": [
+            "check2-write-intlist"
+          ]
+        },
+        {
+          "block": "d16-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d16-java",
+          "minutes": 10,
+          "do": "Read the solution to anything you missed and log the rule.",
+          "problems": []
+        }
+      ],
+      "weeklyReview": true,
+      "checkpoint": {
+        "id": "checkpoint-2",
+        "title": "Checkpoint 2: lists, interfaces and ordering",
+        "minutes": 80,
+        "problems": [
+          "check2-trace-dispatch",
+          "check2-trace-lists",
+          "check2-fill-sentinel",
+          "check2-write-intlist",
+          "check2-write-alist",
+          "check2-write-comparator"
+        ],
+        "passPoints": 4
+      }
+    },
+    {
+      "day": 17,
+      "date": "2027-01-11",
+      "theme": "Mixed lists at exam level",
+      "why": "Exam questions don't say which tool to use. Today you choose.",
+      "blocks": [
+        {
+          "id": "d17-java",
+          "area": "cs61b",
+          "title": "List patterns",
+          "minutes": 55,
+          "goal": "Spot the common shapes of list problems.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the list patterns lesson (15 min)",
+            "Pick a structure and its cost for each case (8 min)",
+            "Write the interleave problem from a blank page (25 min)",
+            "Commit your work (2 min)"
+          ],
+          "lessons": [
+            "list-patterns"
+          ],
+          "problems": [
+            "array-vs-linked",
+            "list-interleave"
+          ],
+          "links": [
+            "61b-usfca-visualizations"
+          ],
+          "references": [
+            "list-structures-compared"
+          ]
+        },
+        {
+          "id": "d17-java2",
+          "area": "cs61b",
+          "title": "Remove duplicates, then a past midterm",
+          "minutes": 50,
+          "goal": "Work on real exam questions, on paper, with a clock.",
+          "priority": 2,
+          "steps": [
+            "Write the dedupe problem from a blank page (20 min)",
+            "Fall 2025 Midterm 1, on paper: do the question that builds a map from a list. If time is left, start the destructive and non-destructive lists one (18 min)",
+            "Check it against the solutions. The exam uses older Java style. Skip the equals and iterator questions until later (9 min)",
+            "Log one mistake (3 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "list-dedupe"
+          ],
+          "links": [
+            "61b-exam-mt1-fa25",
+            "61b-exam-mt1-fa25-sols",
+            "61b-exam-archive"
+          ],
+          "references": []
+        },
+        {
+          "id": "d17-interview",
+          "area": "interview",
+          "title": "Linked lists: Reorder List",
+          "minutes": 38,
+          "goal": "Combine three list moves you already know.",
+          "priority": 2,
+          "steps": [
+            "Reorder List: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Name the three smaller problems inside this one (3 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-reorder-list"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d17-data8",
+          "area": "data8",
+          "title": "Empirical distributions",
+          "minutes": 27,
+          "goal": "See what repeated sampling looks like.",
+          "priority": 3,
+          "steps": [
+            "Read the empirical distributions lesson (11 min)",
+            "Answer the law of averages questions (6 min)",
+            "Write the empirical average problem (10 min)"
+          ],
+          "lessons": [
+            "d8-empirical-distributions"
+          ],
+          "problems": [
+            "d8-law-of-averages",
+            "d8-empirical-average"
+          ],
+          "links": [
+            "d8-cit-10-1-empirical-distributions"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d17-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 10,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d17-java",
+          "minutes": 25,
+          "do": "Write the interleave problem. Draw the links first.",
+          "problems": [
+            "list-interleave"
+          ]
+        },
+        {
+          "block": "d17-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d17-java",
+          "minutes": 10,
+          "do": "Pick a structure for each case, then read its explanation.",
+          "problems": [
+            "array-vs-linked"
+          ]
+        }
+      ],
+      "weeklyReview": false,
+      "reteach": {
+        "theme": "List surgery again, slowly",
+        "blocks": [
+          {
+            "id": "d17-java",
+            "area": "cs61b",
+            "title": "List surgery, a second pass",
+            "minutes": 55,
+            "goal": "Change links in a safe order every time.",
+            "priority": 1,
+            "steps": [
+              "Recall: draw a sentinel list with two items, then add one (5 min)",
+              "Read the list surgery lesson. Draw every step (15 min)",
+              "Write the list insert problem from a blank page (22 min)",
+              "Pick a structure and its cost for each case (8 min)",
+              "Log the rule that helped most (5 min)"
+            ],
+            "lessons": [
+              "reteach-list-surgery"
+            ],
+            "problems": [
+              "reteach-list-insert",
+              "array-vs-linked"
+            ],
+            "links": [
+              "61b-textbook-ch06"
+            ],
+            "references": [
+              "list-structures-compared"
+            ]
+          },
+          {
+            "id": "d17-java2",
+            "area": "cs61b",
+            "title": "Shifting in an array, then mixing lists",
+            "minutes": 50,
+            "goal": "Move items without overwriting one.",
+            "priority": 2,
+            "steps": [
+              "Recall: say which end you start from when you shift items right (3 min)",
+              "Write the array shift problem from a blank page (20 min)",
+              "Write the interleave problem from a blank page (25 min)",
+              "Commit, then log one mistake (2 min)"
+            ],
+            "lessons": [],
+            "problems": [
+              "reteach-array-shift",
+              "list-interleave"
+            ],
+            "links": [
+              "61b-textbook-ch08"
+            ],
+            "references": []
+          }
+        ]
+      }
+    },
+    {
+      "day": 18,
+      "date": "2027-01-12",
+      "theme": "Iterators",
+      "why": "A for-each loop works on your own class only if you give it an iterator.",
+      "blocks": [
+        {
+          "id": "d18-java",
+          "area": "cs61b",
+          "title": "Iterator and Iterable",
+          "minutes": 58,
+          "goal": "Write an object that hands out one item at a time.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the iterators lesson. Compare it with Python's __iter__ and __next__ (15 min)",
+            "Trace the iterator's state (8 min)",
+            "Fill in hasNext (8 min)",
+            "Write the countdown iterator from a blank page (20 min)",
+            "Say what next should do when nothing is left (2 min)"
+          ],
+          "lessons": [
+            "iterators-and-iterable"
+          ],
+          "problems": [
+            "trace-iterator-state",
+            "fill-has-next",
+            "countdown-iterator"
+          ],
+          "links": [
+            "61b-textbook-ch11-3",
+            "61b-api-iterator"
+          ],
+          "references": []
+        },
+        {
+          "id": "d18-java2",
+          "area": "cs61b",
+          "title": "Make your SLList iterable",
+          "minutes": 32,
+          "goal": "Use a for-each loop on a list you built.",
+          "priority": 1,
+          "steps": [
+            "Recall: list the two methods an iterator needs, from memory (2 min)",
+            "Write the SLList iterator from a blank page (25 min)",
+            "Compare it with a Python generator: both are ___ because ___ (3 min)",
+            "Commit your work (2 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "sllist-iterator"
+          ],
+          "links": [
+            "61b-textbook-ch11-3"
+          ],
+          "references": []
+        },
+        {
+          "id": "d18-interview",
+          "area": "interview",
+          "title": "Trees: Invert and Maximum Depth",
+          "minutes": 45,
+          "goal": "Trust the recursive call on each subtree.",
+          "priority": 2,
+          "steps": [
+            "Read the trees lesson (10 min)",
+            "Invert Binary Tree: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Maximum Depth of Binary Tree: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Compare the two: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [
+            "iv-trees"
+          ],
+          "problems": [
+            "nc-invert-binary-tree",
+            "nc-maximum-depth-of-binary-tree"
+          ],
+          "links": [],
+          "references": [
+            "interview-patterns"
+          ]
+        },
+        {
+          "id": "d18-data8",
+          "area": "data8",
+          "title": "Models and test statistics",
+          "minutes": 30,
+          "goal": "Pick one number that measures how far data is from a model.",
+          "priority": 3,
+          "steps": [
+            "Read the models lesson (11 min)",
+            "Pick a statistic for each case (6 min)",
+            "Write the test statistic problem (10 min)",
+            "Say what a large value would mean (3 min)"
+          ],
+          "lessons": [
+            "d8-models-statistics"
+          ],
+          "problems": [
+            "d8-pick-statistic",
+            "d8-test-statistic"
+          ],
+          "links": [
+            "d8-cit-11-1-assessing-a-model"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d18-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 15,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (11 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d18-java2",
+          "minutes": 25,
+          "do": "Write the SLList iterator. Skim the lesson only if you are stuck.",
+          "problems": [
+            "sllist-iterator"
+          ]
+        },
+        {
+          "block": "d18-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d18-java",
+          "minutes": 10,
+          "do": "Trace the iterator's state, then read its explanation.",
+          "problems": [
+            "trace-iterator-state"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 19,
+      "date": "2027-01-13",
+      "theme": "Equals, toString and harder iterators",
+      "why": "Iterators and equals both appeared on the Fall 2025 midterm, which staff called the best practice match.",
+      "blocks": [
+        {
+          "id": "d19-java",
+          "area": "cs61b",
+          "title": "equals and toString",
+          "minutes": 50,
+          "goal": "Decide when two of your objects count as the same.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the object methods lesson (12 min)",
+            "Trace the equals calls (8 min)",
+            "Fill in the equals method (8 min)",
+            "Write equals for the date class from a blank page (15 min)",
+            "Commit your work (2 min)"
+          ],
+          "lessons": [
+            "object-methods"
+          ],
+          "problems": [
+            "trace-equals",
+            "fill-equals-method",
+            "date-equals"
+          ],
+          "links": [
+            "61b-textbook-ch11-4",
+            "61b-api-object"
+          ],
+          "references": []
+        },
+        {
+          "id": "d19-java2",
+          "area": "cs61b",
+          "title": "Iterators that look ahead",
+          "minutes": 50,
+          "goal": "Find the next match before anyone asks for it.",
+          "priority": 1,
+          "steps": [
+            "Recall: write the outline of an iterator class from memory (5 min)",
+            "Read the look-ahead lesson (12 min)",
+            "Write the filtering iterator from a blank page (30 min)",
+            "Log one mistake (3 min)"
+          ],
+          "lessons": [
+            "iterators-that-look-ahead"
+          ],
+          "problems": [
+            "filtering-iterator"
+          ],
+          "links": [
+            "61b-textbook-ch11-6"
+          ],
+          "references": []
+        },
+        {
+          "id": "d19-interview",
+          "area": "interview",
+          "title": "Trees: Diameter of Binary Tree",
+          "minutes": 40,
+          "goal": "Return one value while you track another.",
+          "priority": 2,
+          "steps": [
+            "Diameter of Binary Tree: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works (5 min)",
+            "Compare with Maximum Depth: both are ___ because ___ (5 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-diameter-of-binary-tree"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d19-data8",
+          "area": "data8",
+          "title": "A full hypothesis test",
+          "minutes": 27,
+          "goal": "Go from a question to a conclusion in order.",
+          "priority": 3,
+          "steps": [
+            "Read the hypothesis test lesson (11 min)",
+            "Write the full test (12 min)",
+            "Write the conclusion in one plain sentence (4 min)"
+          ],
+          "lessons": [
+            "d8-hypothesis-test"
+          ],
+          "problems": [
+            "d8-full-test"
+          ],
+          "links": [
+            "d8-cit-11-3-decisions-and-uncertainty"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d19-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 13,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (9 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d19-java",
+          "minutes": 25,
+          "do": "Fill in the equals method, then write equals for the date class.",
+          "problems": [
+            "fill-equals-method",
+            "date-equals"
+          ]
+        },
+        {
+          "block": "d19-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d19-java",
+          "minutes": 10,
+          "do": "Trace the equals calls, then read its explanation.",
+          "problems": [
+            "trace-equals"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 20,
+      "date": "2027-01-14",
+      "theme": "Counting work: asymptotics",
+      "why": "Big-Theta lets you compare two solutions without running them.",
+      "blocks": [
+        {
+          "id": "d20-java",
+          "area": "cs61b",
+          "title": "Count operations",
+          "minutes": 48,
+          "goal": "Turn a loop into a growth rate.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the counting lesson and its worked example (15 min)",
+            "Count the operations on paper (8 min)",
+            "Find the growth rate of each loop (10 min)",
+            "Fill in the growth table (8 min)",
+            "Log one loop you got wrong (2 min)"
+          ],
+          "lessons": [
+            "asymptotics-counting"
+          ],
+          "problems": [
+            "trace-count-operations",
+            "trace-loop-growth",
+            "fill-growth-table"
+          ],
+          "links": [
+            "61b-textbook-ch12",
+            "61b-textbook-ch12-7"
+          ],
+          "references": [
+            "big-o-sheet"
+          ]
+        },
+        {
+          "id": "d20-java2",
+          "area": "cs61b",
+          "title": "Make slow code faster",
+          "minutes": 47,
+          "goal": "Replace a nested loop with one pass.",
+          "priority": 1,
+          "steps": [
+            "Write the faster duplicates method from a blank page (20 min)",
+            "Write the faster pair sum method from a blank page (20 min)",
+            "Give the growth rate of each version, before and after (4 min)",
+            "Compare the two fixes: both are ___ because ___ (3 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "faster-duplicates",
+            "faster-pair-sum"
+          ],
+          "links": [
+            "61b-textbook-ch12"
+          ],
+          "references": [
+            "big-o-sheet"
+          ]
+        },
+        {
+          "id": "d20-interview",
+          "area": "interview",
+          "title": "Trees: Same Tree and Subtree of Another Tree",
+          "minutes": 40,
+          "goal": "Use one solved problem as a helper for the next.",
+          "priority": 2,
+          "steps": [
+            "Same Tree: work on it alone, no hints (10 min)",
+            "Run the tests, fix what fails, then read why it works (5 min)",
+            "Subtree of Another Tree: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say how it uses Same Tree (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-same-tree",
+            "nc-subtree-of-another-tree"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d20-data8",
+          "area": "data8",
+          "title": "P-values and A/B tests",
+          "minutes": 30,
+          "goal": "Shuffle labels to see what chance alone would do.",
+          "priority": 3,
+          "steps": [
+            "Read the p-values lesson (11 min)",
+            "Write the p-value problem (9 min)",
+            "Write the label shuffle problem (10 min)"
+          ],
+          "lessons": [
+            "d8-p-values-ab"
+          ],
+          "problems": [
+            "d8-p-value",
+            "d8-shuffle-labels"
+          ],
+          "links": [
+            "d8-cit-12-1-ab-testing"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d20-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 15,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (11 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d20-java2",
+          "minutes": 25,
+          "do": "Write the faster duplicates method and give its growth rate.",
+          "problems": [
+            "faster-duplicates"
+          ]
+        },
+        {
+          "block": "d20-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d20-java",
+          "minutes": 10,
+          "do": "Count the operations on paper, then read its explanation.",
+          "problems": [
+            "trace-count-operations"
+          ]
+        }
+      ],
+      "weeklyReview": false,
+      "reading": {
+        "title": "Charles Petzold, Code (2nd edition), chapter 24: Loops, Jumps, and Calls",
+        "minutes": 20,
+        "why": "Shows what a loop and a method call are to the machine."
+      }
+    },
+    {
+      "day": 21,
+      "date": "2027-01-15",
+      "theme": "Recursion costs and disjoint sets",
+      "why": "Recursive code needs its own way of counting. Disjoint sets show how a small design choice changes the cost.",
+      "blocks": [
+        {
+          "id": "d21-java",
+          "area": "cs61b",
+          "title": "The cost of recursion, and average cost",
+          "minutes": 42,
+          "goal": "Count the work in a call tree and explain why doubling an array is cheap.",
+          "priority": 1,
+          "steps": [
+            "Recall: answer the lesson's questions from memory (5 min)",
+            "Read the recursion and amortized cost lesson (15 min)",
+            "Work out the recursive costs on paper (10 min)",
+            "Discussion 6 worksheet: do one Asymptotics II question on paper (8 min)",
+            "Check it against the solutions. Log one mistake (4 min)"
+          ],
+          "lessons": [
+            "asymptotics-recursion-and-amortized"
+          ],
+          "problems": [
+            "trace-recursive-cost"
+          ],
+          "links": [
+            "61b-textbook-ch13",
+            "61b-disc06-fa26",
+            "61b-disc06-sols-fa26"
+          ],
+          "references": [
+            "big-o-sheet"
+          ]
+        },
+        {
+          "id": "d21-java2",
+          "area": "cs61b",
+          "title": "Disjoint sets",
+          "minutes": 58,
+          "goal": "Track which items are connected.",
+          "priority": 3,
+          "steps": [
+            "Recall: list the ways you know to store groups in Python (3 min)",
+            "Read the disjoint sets lesson (15 min)",
+            "Fill in the quick-find code (8 min)",
+            "Write the friend groups problem from a blank page (30 min)",
+            "Commit your work (2 min)"
+          ],
+          "lessons": [
+            "disjoint-sets"
+          ],
+          "problems": [
+            "fill-quick-find",
+            "friend-groups"
+          ],
+          "links": [
+            "61b-textbook-ch15"
+          ],
+          "references": [
+            "big-o-sheet"
+          ]
+        },
+        {
+          "id": "d21-interview",
+          "area": "interview",
+          "title": "Trees: Lowest Common Ancestor of a BST",
+          "minutes": 40,
+          "goal": "Use the tree's order to choose one side.",
+          "priority": 2,
+          "steps": [
+            "Lowest Common Ancestor of a BST: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Compare with Binary Search: both are ___ because ___ (5 min)",
+            "Applications: do one small task from the applications lesson, then stop (10 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-lowest-common-ancestor-of-a-binary-search-tree"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d21-data8",
+          "area": "data8",
+          "title": "Mixed simulation practice",
+          "minutes": 26,
+          "goal": "Plan and run a simulation without being told the steps.",
+          "priority": 3,
+          "steps": [
+            "Write the steps of the simulation in words (4 min)",
+            "Write the simulation problem (20 min)",
+            "Say what the histogram should look like (2 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "d8-simulation-mix"
+          ],
+          "links": [
+            "d8-cit-9-3-simulation"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d21-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 14,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (10 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (3 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d21-interview",
+          "minutes": 25,
+          "do": "Solve Lowest Common Ancestor of a BST from a blank page.",
+          "problems": [
+            "nc-lowest-common-ancestor-of-a-binary-search-tree"
+          ]
+        },
+        {
+          "block": "d21-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d21-java",
+          "minutes": 10,
+          "do": "Work out the recursive costs, then read its explanation.",
+          "problems": [
+            "trace-recursive-cost"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 22,
+      "date": "2027-01-16",
+      "theme": "Trees and binary search trees",
+      "why": "The course reaches these right after asymptotics. The recursion is the same as in your Python tree problems.",
+      "blocks": [
+        {
+          "id": "d22-java",
+          "area": "cs61b",
+          "title": "Tree recursion, then the BST rule",
+          "minutes": 46,
+          "goal": "Follow a search and an insert through a BST.",
+          "priority": 1,
+          "steps": [
+            "Read the tree recursion lesson. Answer its recall questions first (14 min)",
+            "Fill in the height method (8 min)",
+            "Read the BST lesson and its worked example (14 min)",
+            "Trace the inserts. Draw the tree after each one (8 min)",
+            "Say the BST rule in one sentence (2 min)"
+          ],
+          "lessons": [
+            "tree-recursion-review",
+            "bst-basics"
+          ],
+          "problems": [
+            "fill-tree-height",
+            "trace-bst-insert"
+          ],
+          "links": [
+            "61b-textbook-ch16"
+          ],
+          "references": []
+        },
+        {
+          "id": "d22-java2",
+          "area": "cs61b",
+          "title": "Build a BST of ints",
+          "minutes": 58,
+          "goal": "Write search, insert and a range count.",
+          "priority": 1,
+          "steps": [
+            "Recall: write the BST node class from memory (3 min)",
+            "Write the BST set from a blank page (25 min)",
+            "Write the range count from a blank page (25 min)",
+            "Compare its search with Binary Search: both are ___ because ___ (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "bst-int-set",
+            "bst-range-count"
+          ],
+          "links": [
+            "61b-textbook-ch16-8"
+          ],
+          "references": []
+        },
+        {
+          "id": "d22-interview",
+          "area": "interview",
+          "title": "Trees: Validate Binary Search Tree",
+          "minutes": 30,
+          "goal": "Pass limits down the tree.",
+          "priority": 2,
+          "steps": [
+            "Validate Binary Search Tree: work on it alone, no hints (10 min)",
+            "Finish it. If you are stuck, open one hint at a time. Run the tests (10 min)",
+            "Read why it works. Say the pattern in one sentence (5 min)",
+            "Say why checking only the two children is not enough (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "nc-validate-binary-search-tree"
+          ],
+          "links": [],
+          "references": []
+        },
+        {
+          "id": "d22-data8",
+          "area": "data8",
+          "title": "Timed table practice",
+          "minutes": 26,
+          "goal": "Write table code at a steady pace.",
+          "priority": 3,
+          "steps": [
+            "Do the timed tables problem. Start the timer first (22 min)",
+            "Check your answers (2 min)",
+            "Log the method that slowed you down (2 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "d8-timed-tables"
+          ],
+          "links": [
+            "d8-table-tutor"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d22-review",
+          "area": "review",
+          "title": "Cards and check-in",
+          "minutes": 20,
+          "goal": "Keep earlier days fresh before the last checkpoint.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (14 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d22-java2",
+          "minutes": 25,
+          "do": "Write the BST set. Skim the lesson only if you are stuck.",
+          "problems": [
+            "bst-int-set"
+          ]
+        },
+        {
+          "block": "d22-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d22-java",
+          "minutes": 10,
+          "do": "Trace the inserts, then read its explanation.",
+          "problems": [
+            "trace-bst-insert"
+          ]
+        }
+      ],
+      "weeklyReview": false
+    },
+    {
+      "day": 23,
+      "date": "2027-01-17",
+      "theme": "Checkpoint 3: past-exam style",
+      "why": "One last look at what holds up with notes closed, two days before class.",
+      "blocks": [
+        {
+          "id": "d23-checkpoint",
+          "area": "cs61b",
+          "title": "Checkpoint 3 (90 minutes)",
+          "minutes": 90,
+          "goal": "Find out what you can do with no notes and no hints.",
+          "priority": 1,
+          "steps": [
+            "Close your notes and lessons. Start the checkpoint. Do the trace and fill-in problems first (30 min)",
+            "Write the iterator problem on paper first, the way the Fall 2026 midterm worked. Then type it and run the tests (20 min)",
+            "Write the other two problems in IntelliJ. Skip a stuck one and come back to it (40 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "checkpoint"
+        },
+        {
+          "id": "d23-java",
+          "area": "cs61b",
+          "title": "Go over it, then one past exam question",
+          "minutes": 30,
+          "goal": "Fix the misses, then try the real thing.",
+          "priority": 1,
+          "steps": [
+            "For each miss, read the solution and log the rule (10 min)",
+            "Fall 2025 Midterm 1, on paper: do the equals question or the iterator question. It uses older Java style (15 min)",
+            "Check it against the solutions (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [
+            "61b-exam-mt1-fa25",
+            "61b-exam-mt1-fa25-sols"
+          ],
+          "references": []
+        },
+        {
+          "id": "d23-interview",
+          "area": "interview",
+          "title": "Re-solve one from memory",
+          "minutes": 25,
+          "goal": "Check one linked list or tree problem.",
+          "priority": 2,
+          "steps": [
+            "Pick a linked list or tree problem that needed a hint. Solve it again on a blank page (20 min)",
+            "Compare with your first version (3 min)",
+            "Log what you forgot (2 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [
+            "interview-patterns"
+          ]
+        },
+        {
+          "id": "d23-review",
+          "area": "review",
+          "title": "Cards, Data C8 review and check-in",
+          "minutes": 20,
+          "goal": "Keep earlier days fresh and record how today went.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (7 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in (2 min)",
+            "Go through the Data C8 cards once more, including the ones that aren't due (10 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        },
+        {
+          "id": "d23-weekly",
+          "area": "review",
+          "title": "Weekly review",
+          "minutes": 15,
+          "goal": "See where you stand and let the plan adjust.",
+          "priority": 1,
+          "steps": [
+            "Open the weekly review. Read the verdict and the list of blocks that moved (5 min)",
+            "Read this week's error log. Pick the one mistake that came up most (5 min)",
+            "Redo one small part of that problem from memory (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "weekly"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d23-checkpoint",
+          "minutes": 25,
+          "do": "Do one checkpoint problem with notes closed: the iterator one, on paper first.",
+          "problems": [
+            "check3-write-iterator"
+          ]
+        },
+        {
+          "block": "d23-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d23-java",
+          "minutes": 10,
+          "do": "Read the solution, log the rule and fix your version.",
+          "problems": []
+        }
+      ],
+      "weeklyReview": true,
+      "checkpoint": {
+        "id": "checkpoint-3",
+        "title": "Checkpoint 3: iterators, asymptotics and trees",
+        "minutes": 90,
+        "problems": [
+          "check3-trace-iterator",
+          "check3-trace-growth",
+          "check3-fill-dllist",
+          "check3-write-iterator",
+          "check3-write-tree",
+          "check3-write-generic-list"
+        ],
+        "passPoints": 4
+      }
+    },
+    {
+      "day": 24,
+      "date": "2027-01-18",
+      "theme": "Close the gaps and set up the semester",
+      "why": "Class starts tomorrow. A light day leaves you ready with a plan for the first week.",
+      "blocks": [
+        {
+          "id": "d24-java",
+          "area": "cs61b",
+          "title": "Fix your top gaps",
+          "minutes": 50,
+          "goal": "Redo what the error log says matters most.",
+          "priority": 1,
+          "steps": [
+            "Open the error log. Pick the two rules you broke most often (5 min)",
+            "Write the final problem from a blank page (25 min)",
+            "Redo one logged problem from memory (15 min)",
+            "Commit your work (5 min)"
+          ],
+          "lessons": [],
+          "problems": [
+            "final-blank-page"
+          ],
+          "links": [
+            "61b-exam-archive"
+          ],
+          "references": []
+        },
+        {
+          "id": "d24-java2",
+          "area": "cs61b",
+          "title": "Handwritten cheat sheet",
+          "minutes": 50,
+          "goal": "Put the course's patterns on one page, in your own words.",
+          "priority": 1,
+          "steps": [
+            "Read the patterns lesson (12 min)",
+            "Write one page by hand: lists, iterators, equals, comparators, growth rates (28 min)",
+            "Cover it and say each part from memory (10 min)"
+          ],
+          "lessons": [
+            "cheat-sheet-by-pattern"
+          ],
+          "problems": [],
+          "links": [
+            "61b-exam-mt1-sp25-refcard"
+          ],
+          "references": [
+            "list-structures-compared",
+            "big-o-sheet"
+          ]
+        },
+        {
+          "id": "d24-data8",
+          "area": "data8",
+          "title": "Data C8 cheat sheet",
+          "minutes": 20,
+          "goal": "List each table method with one example.",
+          "priority": 3,
+          "steps": [
+            "Write the table methods you remember, with one example each (12 min)",
+            "Check them against the reference sheet (4 min)",
+            "Add what is missing (4 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [
+            "d8-python-reference-fa26"
+          ],
+          "references": [
+            "datascience-sheet"
+          ]
+        },
+        {
+          "id": "d24-logistics",
+          "area": "logistics",
+          "title": "Your first week",
+          "minutes": 45,
+          "goal": "Know where to be tomorrow and what is due first.",
+          "priority": 1,
+          "steps": [
+            "Do the group called Before January 19 in the first-week checklist (20 min)",
+            "Copy the semester week template. Put in your real class times (15 min)",
+            "Put the confirmed deadlines in your calendar (10 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [
+            "log-calcentral",
+            "log-enrollment-calendar-view"
+          ],
+          "references": [
+            "semester-week-template",
+            "spring-dates"
+          ]
+        },
+        {
+          "id": "d24-review",
+          "area": "review",
+          "title": "Last cards and check-in",
+          "minutes": 15,
+          "goal": "Clear the deck and record where you finished.",
+          "priority": 1,
+          "steps": [
+            "Review the cards that are due. Say each answer before you flip it (9 min)",
+            "Put today's most useful mistake in the error log (1 min)",
+            "Fill in the check-in, then export a backup in Settings (5 min)"
+          ],
+          "lessons": [],
+          "problems": [],
+          "links": [],
+          "references": [],
+          "action": "review"
+        }
+      ],
+      "minimum": [
+        {
+          "block": "d24-logistics",
+          "minutes": 20,
+          "do": "Do the group called Before January 19 in the first-week checklist.",
+          "problems": []
+        },
+        {
+          "block": "d24-review",
+          "minutes": 10,
+          "do": "Review the cards that are due, then check in.",
+          "problems": []
+        },
+        {
+          "block": "d24-java2",
+          "minutes": 15,
+          "do": "Write a half-page cheat sheet by hand from memory.",
+          "problems": []
+        }
+      ],
+      "weeklyReview": false,
+      "reteach": {
+        "theme": "Iterators and trees again, then set up the semester",
+        "blocks": [
+          {
+            "id": "d24-java",
+            "area": "cs61b",
+            "title": "Iterators and trees, a second pass",
+            "minutes": 50,
+            "goal": "Rebuild both ideas from their smallest version.",
+            "priority": 1,
+            "steps": [
+              "Recall: write an iterator outline from memory (5 min)",
+              "Read the second-pass lesson. Draw every step (12 min)",
+              "Write the iterator problem from a blank page (20 min)",
+              "Log the rule that helped most, then trace one of your tests by hand (13 min)"
+            ],
+            "lessons": [
+              "reteach-iterators-and-trees"
+            ],
+            "problems": [
+              "reteach-iterator-write"
+            ],
+            "links": [
+              "61b-textbook-ch11-3"
+            ],
+            "references": []
+          },
+          {
+            "id": "d24-java2",
+            "area": "cs61b",
+            "title": "One tree problem, then the cheat sheet",
+            "minutes": 50,
+            "goal": "Write a tree method alone, then put the patterns on one page.",
+            "priority": 1,
+            "steps": [
+              "Write the tree problem from a blank page (20 min)",
+              "Read the patterns lesson (12 min)",
+              "Write one page by hand: lists, iterators, equals, comparators, growth rates (18 min)"
+            ],
+            "lessons": [
+              "cheat-sheet-by-pattern"
+            ],
+            "problems": [
+              "reteach-tree-write"
+            ],
+            "links": [
+              "61b-textbook-ch16"
+            ],
+            "references": [
+              "list-structures-compared",
+              "big-o-sheet"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

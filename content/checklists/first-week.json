@@ -1,0 +1,359 @@
+[
+ {
+  "id": "first-week",
+  "title": "First-week checklist",
+  "area": "logistics",
+  "intro": "Instruction begins Tuesday, January 19, 2027. No Spring 2027 site for CS 61B or Data C8 was up on December 26, 2026, so items based on Fall 2026 say so.",
+  "groups": [
+   {
+    "title": "Before January 19",
+    "items": [
+     {
+      "id": "fw-enrolled",
+      "text": "Confirm your classes, units and grading options in CalCentral",
+      "links": [
+       "log-calcentral"
+      ]
+     },
+     {
+      "id": "fw-61b-site",
+      "text": "Look for the Spring 2027 CS 61B site and bookmark it",
+      "links": [
+       "61b-home-fa26"
+      ],
+      "detail": "It was not up on December 26. Until it is, use the Fall 2026 site as a guide only."
+     },
+     {
+      "id": "fw-d8-site",
+      "text": "Look for the Spring 2027 Data C8 site and bookmark it",
+      "links": [
+       "d8-all-offerings"
+      ],
+      "detail": "The page of all offerings should link to it."
+     },
+     {
+      "id": "fw-signins",
+      "text": "Test your sign-ins for bCourses, Ed and DataHub",
+      "links": [
+       "log-bcourses",
+       "log-ed",
+       "log-datahub"
+      ],
+      "detail": "bCourses and DataHub use your CalNet ID."
+     },
+     {
+      "id": "fw-ai-off",
+      "text": "Turn off AI completion in IntelliJ",
+      "links": [
+       "61b-policies-fa26"
+      ],
+      "detail": "Fall 2026 policy: AI tools may not read or touch course code. Re-check the Spring 2027 policy."
+     },
+     {
+      "id": "fw-folder",
+      "text": "Keep your practice project outside the folder for course work",
+      "links": [],
+      "detail": "This keeps practice code and course code apart. Do not put one Git repo inside another."
+     },
+     {
+      "id": "fw-rooms",
+      "text": "Write down the time and place of each class on January 19 to 22",
+      "links": [
+       "log-cs-schedule-sp27",
+       "d8-sp27-lec-001"
+      ]
+     },
+     {
+      "id": "fw-calendar",
+      "text": "Put the registrar deadlines below in your calendar",
+      "links": [
+       "log-enrollment-calendar-view"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "First week of class",
+    "items": [
+     {
+      "id": "fw-syllabi",
+      "text": "Read each syllabus from start to end",
+      "links": [],
+      "detail": "Look for late rules, exam dates, attendance, collaboration and AI rules."
+     },
+     {
+      "id": "fw-dates",
+      "text": "Put every deadline and exam in one calendar",
+      "links": [],
+      "detail": "Check exams for conflicts with each other now, not the week before."
+     },
+     {
+      "id": "fw-61b-setup",
+      "text": "Do the first CS 61B homework as soon as it is posted",
+      "links": [
+       "61b-hw01-setup-fa26"
+      ],
+      "detail": "In Fall 2026 it was setup, due the first Friday, and it included a section sign-up form."
+     },
+     {
+      "id": "fw-ed",
+      "text": "Join Ed for each course and read the pinned posts",
+      "links": [
+       "log-ed"
+      ]
+     },
+     {
+      "id": "fw-sections",
+      "text": "Sign up for sections and labs in each course",
+      "links": [
+       "d8-sp27-lec-001"
+      ],
+      "detail": "Data C8 sets lab times after instruction begins. Everyone enrolls in a placeholder lab first. CS 61B used a form in Fall 2026."
+     },
+     {
+      "id": "fw-week",
+      "text": "Fill in your semester week with real times",
+      "links": [],
+      "detail": "Use the semester week template on this site."
+     }
+    ]
+   },
+   {
+    "title": "First two weeks",
+    "items": [
+     {
+      "id": "fw-oh",
+      "text": "Go to one office hour in each course",
+      "links": [
+       "61b-guide-office-hours"
+      ],
+      "detail": "Go with one small question, so you know how it works before you need it."
+     },
+     {
+      "id": "fw-tutoring",
+      "text": "Find the tutoring hours for this term",
+      "links": [
+       "log-slc",
+       "log-hkn-tutoring"
+      ],
+      "detail": "Spring 2027 hours were not posted when we checked."
+     },
+     {
+      "id": "fw-dsp",
+      "text": "If you use accommodations, send your letters early",
+      "links": [
+       "log-dsp"
+      ]
+     },
+     {
+      "id": "fw-load",
+      "text": "Check your workload before the free drop date",
+      "links": [
+       "log-enrollment-calendar-view"
+      ],
+      "detail": "January 29 is the last day to drop without a fee."
+     }
+    ]
+   },
+   {
+    "title": "Registrar deadlines",
+    "items": [
+     {
+      "id": "fw-jan10",
+      "text": "January 10: Phase 2 enrollment and Phase 1 new-student enrollment end",
+      "links": [
+       "log-enrollment-calendar-view"
+      ],
+      "detail": "The adjustment period begins January 11."
+     },
+     {
+      "id": "fw-jan15",
+      "text": "January 15: fee payment due, in full or the first installment",
+      "links": [
+       "log-enrollment-calendar-view",
+       "log-registration-and-payment"
+      ]
+     },
+     {
+      "id": "fw-jan29",
+      "text": "January 29: last day to drop without a fee",
+      "links": [
+       "log-enrollment-calendar-view"
+      ],
+      "detail": "It is also the last day to drop courses with an early drop deadline."
+     },
+     {
+      "id": "fw-feb5",
+      "text": "February 5: last day to add without a fee",
+      "links": [
+       "log-enrollment-calendar-view"
+      ],
+      "detail": "The last automatic waitlist run is at 6:40 pm that day."
+     },
+     {
+      "id": "fw-feb10",
+      "text": "February 10: last day for undergraduates to add, drop or change units",
+      "links": [
+       "log-enrollment-calendar-view",
+       "log-how-to-enroll"
+      ]
+     },
+     {
+      "id": "fw-apr2",
+      "text": "April 2: last day to change a grading option",
+      "links": [
+       "log-enrollment-calendar-view"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Re-check for CS 61B when the Spring 2027 site is up",
+    "items": [
+     {
+      "id": "fw-61b-staff",
+      "text": "Who is teaching, the first lecture date and the lecture order",
+      "links": [
+       "61b-home-fa26"
+      ],
+      "detail": "See where testing and IntLists fall."
+     },
+     {
+      "id": "fw-61b-mt1",
+      "text": "Midterm 1: date, length, scope, and paper or computer",
+      "links": [
+       "61b-policies-exams-fa26"
+      ],
+      "detail": "Fall 2026 was 70 minutes on paper, covering Lectures 1 to 10. Spring 2026 was on computers."
+     },
+     {
+      "id": "fw-61b-sheet",
+      "text": "Whether a cheat sheet or reference sheet is allowed",
+      "links": [
+       "61b-lec10-slides-fa26"
+      ],
+      "detail": "For the first midterm in Fall 2026, students got a reference sheet and could not bring their own."
+     },
+     {
+      "id": "fw-61b-tools",
+      "text": "JDK version, IntelliJ version and required plugins",
+      "links": [
+       "61b-hw01-setup-fa26",
+       "61b-provenance-guide-fa26"
+      ],
+      "detail": "Fall 2026 used JDK 25 and asked for the CS 61B, Java Visualizer and Provenance plugins."
+     },
+     {
+      "id": "fw-61b-repos",
+      "text": "The new library, starter code and lecture code repos",
+      "links": [
+       "61b-library-fa26",
+       "61b-lecture-code-fa26"
+      ]
+     },
+     {
+      "id": "fw-61b-hw1",
+      "text": "Homework 1 steps, including the section form and its deadline",
+      "links": [
+       "61b-hw01-setup-fa26"
+      ]
+     },
+     {
+      "id": "fw-61b-policy",
+      "text": "AI policy, rules on reusing your own code, and code interviews",
+      "links": [
+       "61b-policies-fa26",
+       "61b-policies-misconduct-fa26",
+       "61b-policies-code-interviews-fa26"
+      ]
+     },
+     {
+      "id": "fw-61b-scope",
+      "text": "Whether extends is still taught late, and dynamic method selection is still out",
+      "links": [
+       "61b-lec12-slides-fa26"
+      ]
+     },
+     {
+      "id": "fw-61b-book",
+      "text": "Textbook edition and chapter numbers",
+      "links": [
+       "61b-textbook-root"
+      ]
+     },
+     {
+      "id": "fw-61b-labs",
+      "text": "Whether labs take attendance, are optional, or are gone",
+      "links": []
+     },
+     {
+      "id": "fw-61b-worksheets",
+      "text": "Whether exam-level worksheets are back",
+      "links": [
+       "61b-examprep02-sp26"
+      ]
+     },
+     {
+      "id": "fw-61b-archive",
+      "text": "Whether the Fall 2026 midterms are in the exam archive",
+      "links": [
+       "61b-exam-archive"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Re-check for Data C8 and enrollment",
+    "items": [
+     {
+      "id": "fw-d8-order",
+      "text": "Weekly order, homework and lab due dates",
+      "links": [
+       "d8-all-offerings",
+       "d8-home-fa26"
+      ]
+     },
+     {
+      "id": "fw-d8-midterm",
+      "text": "The midterm date",
+      "links": [
+       "d8-sp27-lec-001"
+      ],
+      "detail": "The Spring 2027 class listing says one midterm outside class time and gives no date. Fall 2026 had two midterms."
+     },
+     {
+      "id": "fw-d8-policies",
+      "text": "Grading, late policy, and the Ed and DataHub links",
+      "links": [
+       "d8-syllabus-fa26"
+      ]
+     },
+     {
+      "id": "fw-d8-lab",
+      "text": "The lab sign-up, which opens after instruction begins",
+      "links": [
+       "d8-sp27-lec-001"
+      ]
+     },
+     {
+      "id": "fw-hsddt",
+      "text": "The approved HSDDT list and the reservation notes for your ethics course",
+      "links": [
+       "eth-cdss-essential-skills-list",
+       "log-class-schedule-sp27"
+      ],
+      "detail": "Look again when the adjustment period begins on January 11."
+     },
+     {
+      "id": "fw-registrar",
+      "text": "The registrar's entries for February 10 and April 2",
+      "links": [
+       "log-enrollment-calendar-view"
+      ],
+      "detail": "The registrar can edit its calendar at any time."
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,154 @@
+[
+ {
+  "id": "ethics-course",
+  "title": "Pick your ethics course",
+  "area": "ethics",
+  "intro": "Settle the requirement first, then choose. Finish by January 9, 2027: an enrollment phase ends on January 10. Course details were checked on December 26, 2026 and can change.",
+  "groups": [
+   {
+    "title": "Settle the requirement",
+    "items": [
+     {
+      "id": "eth-know-rule",
+      "text": "Read what is actually required",
+      "links": [
+       "eth-eecs-compare-majors",
+       "eth-cdss-degree-requirements"
+      ],
+      "detail": "The CS BA major has no ethics course requirement. The college (CDSS) requires one approved course in Human and Social Dynamics of Data and Technology (HSDDT) for students admitted Fall 2024 or later."
+     },
+     {
+      "id": "eth-check-term",
+      "text": "Check which rules apply to your admit term",
+      "links": [
+       "eth-cdss-faqs-undergrads"
+      ],
+      "detail": "Students admitted before Fall 2024 may follow either the L&S or the CDSS essential skills."
+     },
+     {
+      "id": "eth-check-apr",
+      "text": "Check whether you have already met it",
+      "links": [
+       "log-apr",
+       "log-calcentral",
+       "eth-cdss-transfer-credit"
+      ],
+      "detail": "Your Academic Progress Report in CalCentral shows this. An approved transfer course can count. Full IGETC or Cal-GETC does not, and exam scores do not."
+     }
+    ]
+   },
+   {
+    "title": "Shortlist two courses",
+    "items": [
+     {
+      "id": "eth-on-list",
+      "text": "Confirm each course is on the approved HSDDT list",
+      "links": [
+       "eth-cdss-essential-skills-list",
+       "eth-cs-upper-div"
+      ],
+      "detail": "Use the first tab. CS 195 is not on the list and does not count toward the CS major."
+     },
+     {
+      "id": "eth-compare",
+      "text": "Compare the candidates that have a Spring 2027 section",
+      "links": [
+       "eth-data-c104-sp27",
+       "eth-cdss-60-sp27",
+       "eth-cdss-94-sp27",
+       "eth-isf-100j-sp27",
+       "eth-isf-100d-sp27",
+       "eth-ls-22-sp27",
+       "eth-espm-c167-sp27"
+      ],
+      "detail": "The ethics requirement sheet on this site lists units, times and what each one counts for."
+     },
+     {
+      "id": "eth-second-use",
+      "text": "See whether it can also fill another requirement",
+      "links": [
+       "eth-cs-tech-electives"
+      ],
+      "detail": "Some candidates also carry L&S breadth. DATA C104 is on the CS technical elective list too. No page we read says whether one course can count for both, so ask."
+     }
+    ]
+   },
+   {
+    "title": "Check that it fits",
+    "items": [
+     {
+      "id": "eth-units",
+      "text": "Add up your units with the course included",
+      "links": [
+       "log-cdss-unit-limits"
+      ],
+      "detail": "CDSS sets a minimum of 12 units a semester. The main candidates are 4 units each."
+     },
+     {
+      "id": "eth-grading",
+      "text": "Plan to take it for a letter grade",
+      "links": [
+       "eth-cdss-essential-skills-list"
+      ],
+      "detail": "HSDDT needs a letter grade of C- or higher. Pass/Not Pass does not work."
+     },
+     {
+      "id": "eth-conflicts",
+      "text": "Check for time conflicts with CS 61B and Data C8",
+      "links": [
+       "d8-sp27-lec-001",
+       "log-cs-schedule-sp27"
+      ],
+      "detail": "Data C8 is listed for Mon, Wed and Fri, 10:00 to 10:59 am, and does not allow conflicts. Include discussion sections, and leave room for labs that are scheduled later."
+     },
+     {
+      "id": "eth-seats",
+      "text": "Look at open seats and reserved seats on the live schedule",
+      "links": [
+       "log-class-schedule-sp27"
+      ],
+      "detail": "A seat can look open and still be reserved for another group. Read the reservation notes on the class page. This site does not list seat counts because they change daily."
+     }
+    ]
+   },
+   {
+    "title": "Decide",
+    "items": [
+     {
+      "id": "eth-ask",
+      "text": "Ask advising what is still unclear",
+      "links": [
+       "log-cdss-advising",
+       "log-eecs-cs-advising"
+      ],
+      "detail": "Good questions: Does this exact section count for HSDDT? Can DATA C104 also count as a CS technical elective? Does anything I have already taken count?"
+     },
+     {
+      "id": "eth-enroll",
+      "text": "Enroll in your first choice and write down a backup",
+      "links": [
+       "log-calcentral",
+       "log-enrollment-calendar-view"
+      ],
+      "detail": "Finish by January 9. The enrollment phase ends January 10 and the adjustment period begins January 11."
+     },
+     {
+      "id": "eth-waitlist",
+      "text": "If you are on a waitlist, note when it stops",
+      "links": [
+       "log-enrollment-calendar-view",
+       "log-how-to-enroll"
+      ],
+      "detail": "The last automatic waitlist run is February 5 at 6:40 pm. Keep a backup that you are enrolled in."
+     },
+     {
+      "id": "eth-reading",
+      "text": "Optional: start the course reading",
+      "links": [],
+      "detail": "This site has no ethics reading because no course is chosen yet. Once you choose, a 15-minute reading slot can replace some Data C8 time."
+     }
+    ]
+   }
+  ]
+ }
+]

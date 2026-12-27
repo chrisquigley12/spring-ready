@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spring Ready</title>
+<meta name="description" content="A 24-day study plan for CS 61B and Data C8: what to do for the next three hours.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script>
+(function () {
+  var t; try { t = localStorage.getItem('spring-ready:theme'); } catch (e) {}
+  var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  if (dark) document.querySelector('meta[name=theme-color]').content = '#111315';
+})();
+</script>
+</head>
+<body>
+<div id="root"></div>
+<noscript>Spring Ready needs JavaScript.</noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

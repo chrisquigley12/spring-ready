@@ -1,0 +1,380 @@
+[
+  {
+    "id": "d8c-array-times-two",
+    "area": "data8",
+    "lesson": "d8-arrays",
+    "front": "What does `make_array(1, 2) * 2` give?",
+    "back": "An array holding 2 and 4. Arithmetic happens to every element."
+  },
+  {
+    "id": "d8c-arange-end",
+    "area": "data8",
+    "lesson": "d8-arrays",
+    "front": "Which numbers are in `np.arange(1, 10, 3)`?",
+    "back": "1, 4, 7. The end, 10, is never included."
+  },
+  {
+    "id": "d8c-diff-length",
+    "area": "data8",
+    "lesson": "d8-arrays",
+    "front": "An array has 8 elements. How many does `np.diff` of it have?",
+    "back": "7. There is one difference per gap."
+  },
+  {
+    "id": "d8c-append-new",
+    "area": "data8",
+    "lesson": "d8-arrays",
+    "front": "After `np.append(a, 5)` on its own line, what has changed in `a`?",
+    "back": "Nothing. `np.append` returns a new array."
+  },
+  {
+    "id": "d8c-count-nonzero",
+    "area": "data8",
+    "lesson": "d8-arrays",
+    "front": "How do you count the values in array `a` that are above 10?",
+    "back": "`np.count_nonzero(a > 10)`"
+  },
+  {
+    "id": "d8c-unequal-lengths",
+    "area": "data8",
+    "lesson": "d8-arrays",
+    "front": "What happens when you add an array of 2 elements to an array of 3?",
+    "back": "An error: the lengths must match."
+  },
+  {
+    "id": "d8c-column-returns",
+    "area": "data8",
+    "lesson": "d8-tables-select-sort",
+    "front": "What type does `t.column('Price')` return?",
+    "back": "An array."
+  },
+  {
+    "id": "d8c-select-returns",
+    "area": "data8",
+    "lesson": "d8-tables-select-sort",
+    "front": "What type does `t.select('Price')` return?",
+    "back": "A table with one column."
+  },
+  {
+    "id": "d8c-sort-default",
+    "area": "data8",
+    "lesson": "d8-tables-select-sort",
+    "front": "What order does `t.sort('Price')` use?",
+    "back": "Smallest first. Add `descending=True` for largest first."
+  },
+  {
+    "id": "d8c-sort-changes",
+    "area": "data8",
+    "lesson": "d8-tables-select-sort",
+    "front": "Does `t.sort('Price')` change `t`?",
+    "back": "No. It returns a new table."
+  },
+  {
+    "id": "d8c-top-three",
+    "area": "data8",
+    "lesson": "d8-tables-select-sort",
+    "front": "How do you get the 3 rows with the largest `Price`?",
+    "back": "`t.sort('Price', descending=True).take(np.arange(3))`"
+  },
+  {
+    "id": "d8c-num-rows",
+    "area": "data8",
+    "lesson": "d8-tables-select-sort",
+    "front": "How do you get the number of rows in table `t`?",
+    "back": "`t.num_rows`, with no parentheses."
+  },
+  {
+    "id": "d8c-between-ends",
+    "area": "data8",
+    "lesson": "d8-where",
+    "front": "Which ends does `are.between(10, 20)` include?",
+    "back": "10 but not 20."
+  },
+  {
+    "id": "d8c-where-plain",
+    "area": "data8",
+    "lesson": "d8-where",
+    "front": "What does `t.where('City', 'Oakland')` keep?",
+    "back": "Rows where `City` is exactly `Oakland`. A plain value means equal to."
+  },
+  {
+    "id": "d8c-where-and",
+    "area": "data8",
+    "lesson": "d8-where",
+    "front": "How do you keep rows that pass two conditions at once?",
+    "back": "Chain two `where` calls."
+  },
+  {
+    "id": "d8c-where-none",
+    "area": "data8",
+    "lesson": "d8-where",
+    "front": "What does `where` return when no row matches?",
+    "back": "A table with the same columns and 0 rows."
+  },
+  {
+    "id": "d8c-containing",
+    "area": "data8",
+    "lesson": "d8-where",
+    "front": "Which predicate finds strings with `Lee` anywhere inside?",
+    "back": "`are.containing('Lee')`"
+  },
+  {
+    "id": "d8c-zip-code",
+    "area": "data8",
+    "lesson": "d8-charts",
+    "front": "Is a zip code a categorical or a numerical variable?",
+    "back": "Categorical. Subtracting two zip codes means nothing."
+  },
+  {
+    "id": "d8c-chart-category",
+    "area": "data8",
+    "lesson": "d8-charts",
+    "front": "Which chart shows one number for each category?",
+    "back": "A bar chart: `barh`."
+  },
+  {
+    "id": "d8c-chart-two-numerical",
+    "area": "data8",
+    "lesson": "d8-charts",
+    "front": "Which chart shows how two numerical variables relate?",
+    "back": "A scatter plot: `scatter`."
+  },
+  {
+    "id": "d8c-chart-time",
+    "area": "data8",
+    "lesson": "d8-charts",
+    "front": "Which chart shows a number changing over time?",
+    "back": "A line plot: `plot`."
+  },
+  {
+    "id": "d8c-hist-area",
+    "area": "data8",
+    "lesson": "d8-histograms",
+    "front": "In a Data C8 histogram, what does the area of a bar represent?",
+    "back": "The percent of the data in that bin."
+  },
+  {
+    "id": "d8c-hist-height",
+    "area": "data8",
+    "lesson": "d8-histograms",
+    "front": "How do you compute the height of a histogram bar?",
+    "back": "Percent in the bin divided by the width of the bin."
+  },
+  {
+    "id": "d8c-hist-ends",
+    "area": "data8",
+    "lesson": "d8-histograms",
+    "front": "Which edges does a histogram bin include?",
+    "back": "The left but not the right, except the last bin, which includes both."
+  },
+  {
+    "id": "d8c-hist-compute",
+    "area": "data8",
+    "lesson": "d8-histograms",
+    "front": "A bar is 5 units wide and 4 percent per unit tall. What percent of the data is in it?",
+    "back": "20%."
+  },
+  {
+    "id": "d8c-apply-returns",
+    "area": "data8",
+    "lesson": "d8-functions-apply",
+    "front": "What does `t.apply(f, label)` return?",
+    "back": "An array with one result per row."
+  },
+  {
+    "id": "d8c-apply-argument",
+    "area": "data8",
+    "lesson": "d8-functions-apply",
+    "front": "What is wrong with `t.apply(f('Name'))`?",
+    "back": "It calls `f` right away. Pass the function itself: `t.apply(f, 'Name')`."
+  },
+  {
+    "id": "d8c-apply-none",
+    "area": "data8",
+    "lesson": "d8-functions-apply",
+    "front": "Why might `apply` give an array of `None`s?",
+    "back": "The function prints its result and doesn't return it."
+  },
+  {
+    "id": "d8c-group-label",
+    "area": "data8",
+    "lesson": "d8-group",
+    "front": "What is the new column called after `t.group('Drink')`?",
+    "back": "`count`"
+  },
+  {
+    "id": "d8c-group-func-label",
+    "area": "data8",
+    "lesson": "d8-group",
+    "front": "After grouping with `np.average`, what is the `Price` column called?",
+    "back": "`Price average`"
+  },
+  {
+    "id": "d8c-group-order",
+    "area": "data8",
+    "lesson": "d8-group",
+    "front": "In what order are the rows of `t.group(label)`?",
+    "back": "Sorted by the group label, not by count."
+  },
+  {
+    "id": "d8c-group-select",
+    "area": "data8",
+    "lesson": "d8-group",
+    "front": "Why select columns before grouping with a function?",
+    "back": "The function is applied to every other column, including ones where it makes no sense."
+  },
+  {
+    "id": "d8c-group-two",
+    "area": "data8",
+    "lesson": "d8-group-pivot",
+    "front": "How do you group by two columns, `A` and `B`?",
+    "back": "`t.group(['A', 'B'])`, with the labels in a list."
+  },
+  {
+    "id": "d8c-pivot-first",
+    "area": "data8",
+    "lesson": "d8-group-pivot",
+    "front": "In `t.pivot('A', 'B')`, whose values run across the top?",
+    "back": "`A`. The first label makes the columns."
+  },
+  {
+    "id": "d8c-pivot-missing",
+    "area": "data8",
+    "lesson": "d8-group-pivot",
+    "front": "What does a pivot table show for a combination that never occurs?",
+    "back": "0."
+  },
+  {
+    "id": "d8c-join-unmatched",
+    "area": "data8",
+    "lesson": "d8-join",
+    "front": "What happens in a `join` to a row with no match?",
+    "back": "It is dropped."
+  },
+  {
+    "id": "d8c-join-rows",
+    "area": "data8",
+    "lesson": "d8-join",
+    "front": "A key appears 2 times in one table and 3 times in the other. How many joined rows does it make?",
+    "back": "6, one for each pair."
+  },
+  {
+    "id": "d8c-simulate-steps",
+    "area": "data8",
+    "lesson": "d8-conditionals-iteration",
+    "front": "What are the three steps for collecting simulated results?",
+    "back": "Start with an empty array, loop, and append one result each time."
+  },
+  {
+    "id": "d8c-choice-default",
+    "area": "data8",
+    "lesson": "d8-conditionals-iteration",
+    "front": "Does `np.random.choice(a, 5)` draw with or without replacement?",
+    "back": "With replacement."
+  },
+  {
+    "id": "d8c-elif-order",
+    "area": "data8",
+    "lesson": "d8-conditionals-iteration",
+    "front": "If two conditions in an `if`/`elif` chain are true, which branch runs?",
+    "back": "Only the first true one."
+  },
+  {
+    "id": "d8c-at-least-one",
+    "area": "data8",
+    "lesson": "d8-chance",
+    "front": "How do you find the chance of at least one success?",
+    "back": "1 minus the chance of none."
+  },
+  {
+    "id": "d8c-chance-and",
+    "area": "data8",
+    "lesson": "d8-chance",
+    "front": "How do you find the chance that A and then B happen?",
+    "back": "Multiply the chance of A by the chance of B given that A happened."
+  },
+  {
+    "id": "d8c-chance-or",
+    "area": "data8",
+    "lesson": "d8-chance",
+    "front": "When can you add the chances of two events to get the chance of either?",
+    "back": "When they can't both happen."
+  },
+  {
+    "id": "d8c-sample-default",
+    "area": "data8",
+    "lesson": "d8-sampling",
+    "front": "How many rows does `t.sample()` have, and can rows repeat?",
+    "back": "As many as `t`, and yes: it draws with replacement."
+  },
+  {
+    "id": "d8c-shuffle-rows",
+    "area": "data8",
+    "lesson": "d8-sampling",
+    "front": "How do you put all rows of `t` in random order?",
+    "back": "`t.sample(with_replacement=False)`"
+  },
+  {
+    "id": "d8c-convenience",
+    "area": "data8",
+    "lesson": "d8-sampling",
+    "front": "What do you call a sample of whoever is easiest to reach?",
+    "back": "A convenience sample. It isn't random."
+  },
+  {
+    "id": "d8c-law-averages",
+    "area": "data8",
+    "lesson": "d8-empirical-distributions",
+    "front": "What does the law of averages say about a proportion?",
+    "back": "With more independent repetitions, it tends to get closer to the chance."
+  },
+  {
+    "id": "d8c-statistic",
+    "area": "data8",
+    "lesson": "d8-empirical-distributions",
+    "front": "What do you call a number computed from a sample?",
+    "back": "A statistic. A number about the population is a parameter."
+  },
+  {
+    "id": "d8c-sample-size-spread",
+    "area": "data8",
+    "lesson": "d8-empirical-distributions",
+    "front": "What makes simulated sample averages vary less: a larger sample or more repetitions?",
+    "back": "A larger sample."
+  },
+  {
+    "id": "d8c-tvd",
+    "area": "data8",
+    "lesson": "d8-models-statistics",
+    "front": "How do you compute the total variation distance between two distributions?",
+    "back": "Add up the absolute differences between the proportions, then divide by 2."
+  },
+  {
+    "id": "d8c-abs-when",
+    "area": "data8",
+    "lesson": "d8-models-statistics",
+    "front": "When does a test statistic need an absolute value?",
+    "back": "When the question is whether something is different, in either direction."
+  },
+  {
+    "id": "d8c-null-needs",
+    "area": "data8",
+    "lesson": "d8-hypothesis-test",
+    "front": "What must a null hypothesis provide so that you can simulate it?",
+    "back": "A complete chance model with exact chances."
+  },
+  {
+    "id": "d8c-p-value",
+    "area": "data8",
+    "lesson": "d8-p-values-ab",
+    "front": "What is a p-value?",
+    "back": "The chance, if the null is true, of a statistic equal to the observed one or further toward the alternative."
+  },
+  {
+    "id": "d8c-ab-shuffle",
+    "area": "data8",
+    "lesson": "d8-p-values-ab",
+    "front": "Why shuffle the labels in an A/B test?",
+    "back": "If the null is true, the labels don't matter, so each shuffle shows a difference chance could make."
+  }
+]

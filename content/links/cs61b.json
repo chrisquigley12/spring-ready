@@ -1,0 +1,2760 @@
+[
+  {
+    "id": "61b-home-fa26",
+    "url": "https://fa26.datastructur.es/",
+    "title": "CS 61B Fall 2026 home page and schedule",
+    "area": "cs61b",
+    "kind": "schedule",
+    "term": "Fall 2026",
+    "topics": [
+      "schedule",
+      "course-info"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The lecture, worksheet, lab and deadline table is on this page."
+  },
+  {
+    "id": "61b-calendar-fa26",
+    "url": "https://fa26.datastructur.es/calendar/",
+    "title": "Calendar (weekly events)",
+    "area": "cs61b",
+    "kind": "schedule",
+    "term": "Fall 2026",
+    "topics": [
+      "schedule"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Google Calendar of section and office hour times; the topic schedule is on the home page."
+  },
+  {
+    "id": "61b-deadlines-fa26",
+    "url": "https://fa26.datastructur.es/deadlines/",
+    "title": "Deadlines",
+    "area": "cs61b",
+    "kind": "schedule",
+    "term": "Fall 2026",
+    "topics": [
+      "schedule",
+      "deadlines"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-announcements-fa26",
+    "url": "https://fa26.datastructur.es/announcements/",
+    "title": "Announcements (all weeks)",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "course-info"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-home-sp26",
+    "url": "https://sp26.datastructur.es/",
+    "title": "CS 61B Spring 2026 home page and schedule",
+    "area": "cs61b",
+    "kind": "schedule",
+    "term": "Spring 2026",
+    "topics": [
+      "schedule",
+      "course-info"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Best guide to the pacing of a spring term."
+  },
+  {
+    "id": "61b-faq-sp26",
+    "url": "https://sp26.datastructur.es/faq/",
+    "title": "FAQ",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Spring 2026",
+    "topics": [
+      "course-info",
+      "before-class"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Includes what to do before class starts; details are specific to that term."
+  },
+  {
+    "id": "61b-policies-fa26",
+    "url": "https://fa26.datastructur.es/policies/",
+    "title": "Policies",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "policies",
+      "collaboration",
+      "ai-tools",
+      "reuse-of-work"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Holds the collaboration, LLM and own-code reuse rules."
+  },
+  {
+    "id": "61b-policies-exams-fa26",
+    "url": "https://fa26.datastructur.es/policies/exams/",
+    "title": "Exam Policies",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "policies",
+      "exams"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-policies-misconduct-fa26",
+    "url": "https://fa26.datastructur.es/policies/misconduct-resolution/",
+    "title": "Misconduct Resolution (academic misconduct policy)",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "policies",
+      "academic-misconduct",
+      "reuse-of-work"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The \"Reusing Work\" section covers work done ahead of time."
+  },
+  {
+    "id": "61b-policies-code-interviews-fa26",
+    "url": "https://fa26.datastructur.es/policies/code-interviews/",
+    "title": "Code Interviews",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "policies",
+      "ai-tools"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-policies-extensions-fa26",
+    "url": "https://fa26.datastructur.es/policies/lateness/",
+    "title": "Extensions Policy",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "policies",
+      "deadlines"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-resources-fa26",
+    "url": "https://fa26.datastructur.es/resources/",
+    "title": "Resources",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Fall 2026",
+    "topics": [
+      "study-resources"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-hw01-setup-fa26",
+    "url": "https://fa26.datastructur.es/homeworks/hw01/",
+    "title": "HW01: Setup",
+    "area": "cs61b",
+    "kind": "setup",
+    "term": "Fall 2026",
+    "topics": [
+      "setup",
+      "git",
+      "intellij",
+      "java-install"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Several steps need enrollment; see research notes."
+  },
+  {
+    "id": "61b-hw01-setup-sp26",
+    "url": "https://sp26.datastructur.es/homeworks/hw01/",
+    "title": "HW01: Setup",
+    "area": "cs61b",
+    "kind": "setup",
+    "term": "Spring 2026",
+    "topics": [
+      "setup",
+      "git",
+      "intellij",
+      "java-install"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-intellij-download",
+    "url": "https://www.jetbrains.com/idea/download/",
+    "title": "Download IntelliJ IDEA",
+    "area": "cs61b",
+    "kind": "setup",
+    "term": null,
+    "topics": [
+      "setup",
+      "intellij"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The download page HW1 links to."
+  },
+  {
+    "id": "61b-provenance-guide-fa26",
+    "url": "https://fa26.datastructur.es/resources/provenance-guide/",
+    "title": "Provenance Setup",
+    "area": "cs61b",
+    "kind": "setup",
+    "term": "Fall 2026",
+    "topics": [
+      "setup",
+      "intellij",
+      "policies"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Activity-logging plugin required for graded work after HW1."
+  },
+  {
+    "id": "61b-guide-assignment-workflow",
+    "url": "https://fa26.datastructur.es/resources/assignment-workflow/",
+    "title": "61B Assignment Workflow",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "setup",
+      "intellij",
+      "git"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-guide-git",
+    "url": "https://fa26.datastructur.es/resources/using-git/",
+    "title": "Using Git",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "git"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-guide-terminal",
+    "url": "https://fa26.datastructur.es/resources/using-terminal/",
+    "title": "Using the Terminal",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "terminal"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-guide-git-wtfs",
+    "url": "https://fa26.datastructur.es/troubleshooting/git-wtfs/",
+    "title": "Git WTFS (troubleshooting)",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "git",
+      "troubleshooting"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-guide-intellij-wtfs",
+    "url": "https://fa26.datastructur.es/troubleshooting/intellij-wtfs/",
+    "title": "IntelliJ WTFS (troubleshooting)",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "intellij",
+      "troubleshooting"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-guide-style",
+    "url": "https://fa26.datastructur.es/resources/style-guide/",
+    "title": "61B Style Guide",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "style"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-guide-office-hours",
+    "url": "https://fa26.datastructur.es/resources/using-oh/",
+    "title": "Using Office Hours",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "office-hours"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-guide-exam-study-tips",
+    "url": "https://fa26.datastructur.es/resources/exam-study-tips/",
+    "title": "Exam Study Tips",
+    "area": "cs61b",
+    "kind": "guide",
+    "term": "Fall 2026",
+    "topics": [
+      "exams",
+      "study-method"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-archive",
+    "url": "https://fa26.datastructur.es/resources/exam-archive/",
+    "title": "Exam Archive",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Fall 2026",
+    "topics": [
+      "exams"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Also has a problem bank sorted by topic, difficulty and question type."
+  },
+  {
+    "id": "61b-textbook-root",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026",
+    "title": "CS61B Textbook Fall 2026",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "textbook"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch01",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/1.-introduction",
+    "title": "1. Introduction",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "intro",
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists."
+  },
+  {
+    "id": "61b-textbook-ch01-1",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/1.-introduction/1.1-your-first-java-program",
+    "title": "1.1 Your First Java Program",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "intro",
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch01-2",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/1.-introduction/1.2-basic-java-features",
+    "title": "1.2 Basic Java Features",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "intro",
+      "java-basics",
+      "static-types"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch01-3",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/1.-introduction/1.3-java-workflow",
+    "title": "1.3 Java Workflow",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "intro",
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch02",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/2.-defining-and-using-classes",
+    "title": "2. Defining and Using Classes",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "classes",
+      "static-vs-instance",
+      "lists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch03",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/3.-references-recursion-and-lists",
+    "title": "3. References, Recursion, and Lists",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "references",
+      "recursion",
+      "lists",
+      "arrays",
+      "maps"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch04",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/4.-intlists",
+    "title": "4. IntLists",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "intlists",
+      "recursion"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch05",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/5.-testing",
+    "title": "5. Testing",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch06",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/6.-sllists",
+    "title": "6. SLLists",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "sllists",
+      "sentinels",
+      "nested-classes"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch07",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/7.-dllists-and-arrays",
+    "title": "7. DLLists and Arrays",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "dllists",
+      "arrays",
+      "generics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch08",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/8.-resizing-arraylist",
+    "title": "8. Resizing ArrayList",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "alists",
+      "resizing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch09",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/9.-inheritance-i-interface-and-implementation-inheritance",
+    "title": "9. Inheritance I: Interface and Implementation Inheritance",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "inheritance",
+      "interfaces",
+      "default-methods"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists."
+  },
+  {
+    "id": "61b-textbook-ch10",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/10.-inheritance-ii-extends-casting-higher-order-functions",
+    "title": "10. Inheritance II: Subtype Polymorphism, Comparators, Comparables, Generic Functions",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "comparators",
+      "comparables",
+      "subtype-polymorphism"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists. Goes with Lecture 11; despite the URL it does not teach casting."
+  },
+  {
+    "id": "61b-textbook-ch10-2",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/10.-inheritance-ii-extends-casting-higher-order-functions/10.2-encapsulation",
+    "title": "10.2 Comparables and Comparators",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "comparators",
+      "comparables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The URL says encapsulation, but the page is about comparators."
+  },
+  {
+    "id": "61b-textbook-ch10-3",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/10.-inheritance-ii-extends-casting-higher-order-functions/10.3-casting",
+    "title": "10.3 Writing a Max Function",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "comparators",
+      "comparables",
+      "generics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The URL says casting, but the page is about a generic max function."
+  },
+  {
+    "id": "61b-textbook-ch11-3",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/11.-inheritance-iv-iterators-object-methods/11.3-iteration",
+    "title": "11.3 Iteration",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "iterators"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch11-4",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/11.-inheritance-iv-iterators-object-methods/11.4-object-methods",
+    "title": "11.4 Object Methods",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "object-methods",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch11",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/11.-inheritance-iv-iterators-object-methods",
+    "title": "11. Inheritance III: Iterators, Object Methods",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "iterators",
+      "object-methods",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists. Goes with Lecture 10."
+  },
+  {
+    "id": "61b-textbook-ch11-6",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/11.-inheritance-iv-iterators-object-methods/11.6-exercises",
+    "title": "11.6 Exercises",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "iterators",
+      "object-methods",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch12",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/12.-asymptotics-i",
+    "title": "12. Asymptotics I",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists."
+  },
+  {
+    "id": "61b-textbook-ch12-7",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/12.-asymptotics-i/12.7-exercises",
+    "title": "12.7 Exercises",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch13",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/13.-asymptotics-ii",
+    "title": "13. Asymptotics II",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists."
+  },
+  {
+    "id": "61b-textbook-ch13-6",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/13.-asymptotics-ii/13.6-exercises",
+    "title": "13.6 Exercises",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch14",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/14.-asymptotics-iii",
+    "title": "14. Asymptotics III",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics",
+      "recursion",
+      "binary-search",
+      "mergesort"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists."
+  },
+  {
+    "id": "61b-textbook-ch15",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets",
+    "title": "15. Disjoint Sets",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists."
+  },
+  {
+    "id": "61b-textbook-ch15-6",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets/15.6-exercises",
+    "title": "15.6 Exercises",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-ch16",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/16.-bsts",
+    "title": "16. Binary Search Trees",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "bsts",
+      "sets",
+      "maps"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Landing page only; the text is on the sub-pages it lists."
+  },
+  {
+    "id": "61b-textbook-ch16-8",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/16.-bsts/16.8-exercises",
+    "title": "16.8 Exercises",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": "Fall 2026",
+    "topics": [
+      "bsts"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-textbook-old-extends",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook/10.-inheritance-ii-extends-casting-higher-order-functions/10.1-implementation-inheritance-extends",
+    "title": "10.1 Implementation Inheritance: Extends (older edition)",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "extends",
+      "inheritance"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From an older edition of the textbook; goes beyond the Fall 2026 scope."
+  },
+  {
+    "id": "61b-textbook-old-casting",
+    "url": "https://cs61b-2.gitbook.io/cs61b-textbook/10.-inheritance-ii-extends-casting-higher-order-functions/10.3-casting",
+    "title": "10.3 Casting (older edition)",
+    "area": "cs61b",
+    "kind": "textbook",
+    "term": null,
+    "topics": [
+      "casting",
+      "extends"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "From an older edition of the textbook; goes beyond the Fall 2026 scope."
+  },
+  {
+    "id": "61b-sp21-site",
+    "url": "https://sp21.datastructur.es/",
+    "title": "CS 61B Spring 2021 site (the version open to auditors)",
+    "area": "cs61b",
+    "kind": "site",
+    "term": "Spring 2021",
+    "topics": [
+      "self-study"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Policies page points auditors here, with a public autograder; uses older Java."
+  },
+  {
+    "id": "61b-sp21-skeleton",
+    "url": "https://github.com/Berkeley-CS61B/skeleton-sp21",
+    "title": "Spring 2021 starter code (GitHub)",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Spring 2021",
+    "topics": [
+      "self-study",
+      "homework"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The starter code auditors are told to clone."
+  },
+  {
+    "id": "61b-lec01-video-fa26",
+    "url": "https://www.youtube.com/watch?v=SFj_57CSe2I",
+    "title": "Lecture 1 video: Introduction",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "intro",
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec01-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1WT8Eh0j24SQcKNXsFdnl3JRxnGE7woaviuldogP5Fjo/edit?usp=sharing",
+    "title": "Lecture 1 slides: Introduction",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "intro",
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec02-video-fa26",
+    "url": "https://www.youtube.com/watch?v=LVDkfictvQw",
+    "title": "Lecture 2 video: Defining and Using Classes, Using Lists and Arrays",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "classes",
+      "lists",
+      "static-vs-instance"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec02-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/17LS70-8P3AAJT4_bvqn-6YzYlROYLNECGq4wsMC_sec/edit?usp=sharing",
+    "title": "Lecture 2 slides: Defining and Using Classes, Using Lists and Arrays",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "classes",
+      "lists",
+      "static-vs-instance"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec03-video-fa26",
+    "url": "https://www.youtube.com/watch?v=J32eOPaJ5AE",
+    "title": "Lecture 3 video: Modern Lists, Arrays, Maps, References, 2D Arrays",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "lists",
+      "arrays",
+      "maps",
+      "references"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec03-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1N01uiAblWZu5DePHTreIYfyuCd_Ck1QChgoNQhun1II/edit?usp=sharing",
+    "title": "Lecture 3 slides: Modern Lists, Arrays, Maps, References, 2D Arrays",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "lists",
+      "arrays",
+      "maps",
+      "references"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec04-video-fa26",
+    "url": "https://www.youtube.com/watch?v=s9YPq_zyj8Y",
+    "title": "Lecture 4 video: Lists 1: Packages, Recursion, IntLists",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "packages",
+      "recursion",
+      "intlists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec04-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1Bkb89qGWcKynr7dz1Mi4nApcZ0fGU8UiGrBvScAZTBA/edit?usp=sharing",
+    "title": "Lecture 4 slides: Lists 1: Packages, Recursion, IntLists",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "packages",
+      "recursion",
+      "intlists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec05-video-fa26",
+    "url": "https://www.youtube.com/watch?v=UjB226Ai--o",
+    "title": "Lecture 5 video: Testing",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec05-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1tCv8ZCieKJIDimxOoIz_b4p8ffVZIE3OaNi0SwNHUnk/edit?usp=sharing",
+    "title": "Lecture 5 slides: Testing",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec06-video",
+    "url": "https://www.youtube.com/playlist?list=PLnp31xXvnfRqyuN_xxm4o1Woa44dXW_N8",
+    "title": "Lecture 6 videos (studio playlist): Lists 2: SLLists",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "2023-24",
+    "topics": [
+      "sllists",
+      "sentinels",
+      "nested-classes"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Playlist linked for Fall 2026 Lecture 6, recorded in 2023-24, so it uses older Java syntax."
+  },
+  {
+    "id": "61b-lec06-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/14gxP96Rb3jdM9xZFUBcHMtWQu8i8d1WyPZkn99ws7nQ/edit?usp=sharing",
+    "title": "Lecture 6 slides: Lists 2: SLLists",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "sllists",
+      "sentinels",
+      "nested-classes"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec07-video-fa26",
+    "url": "https://www.youtube.com/watch?v=wt14Y1Z2XpA",
+    "title": "Lecture 7 video: Lists 3: DLLists and Basic ALists",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "dllists",
+      "alists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec07-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1CCojwBBHmvDg8f3qBclvnEZFHyAfcQMGwHmAq7dEThU/edit?usp=sharing",
+    "title": "Lecture 7 slides: Lists 3: DLLists and Basic ALists",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "dllists",
+      "alists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec08-video-fa26",
+    "url": "https://www.youtube.com/watch?v=dEzAR4wPDGI",
+    "title": "Lecture 8 video: Lists 4: Arraylists",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "alists",
+      "resizing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec08-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1bq6NKOePg8YgjvobThMyQMT8pQ_LeNE8ZT9ncb4-FvA/edit?usp=sharing",
+    "title": "Lecture 8 slides: Lists 4: Arraylists",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "alists",
+      "resizing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec09-video-fa26",
+    "url": "https://www.youtube.com/watch?v=yr7hnlw6q-Y",
+    "title": "Lecture 9 video: Inheritance 1",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "inheritance",
+      "interfaces",
+      "default-methods"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec09-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1bzaJpzMuNqCwgTOEtntzcE5pb1gf9fICb1gcP8fVZjg/edit?usp=sharing",
+    "title": "Lecture 9 slides: Inheritance 1",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "inheritance",
+      "interfaces",
+      "default-methods"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Has the instructor notes on what the first midterm covers."
+  },
+  {
+    "id": "61b-lec10-video-fa26",
+    "url": "https://www.youtube.com/watch?v=yb3jNXmIXng",
+    "title": "Lecture 10 video: Inheritance 2: Iterators, Object Methods",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "iterators",
+      "object-methods",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec10-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1yIhkD30fDoe_c3-nccbPhTVgKklsO84BUHl1E4eWmf0/edit?usp=sharing",
+    "title": "Lecture 10 slides: Inheritance 2: Iterators, Object Methods",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "iterators",
+      "object-methods",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Opens with the first midterm rules and how to practise."
+  },
+  {
+    "id": "61b-lec11-video-fa26",
+    "url": "https://www.youtube.com/watch?v=hJa876u4oek",
+    "title": "Lecture 11 video: Inheritance 3 (Subtype Polymorphism, Comparables, Comparators)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "comparators",
+      "comparables",
+      "subtype-polymorphism"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec11-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1xzyhQR7MS3VaviPBuqzJy33fFJCxrA79dSnGVbDxOXM/edit?usp=sharing",
+    "title": "Lecture 11 slides: Inheritance 3 (Subtype Polymorphism, Comparables, Comparators)",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "comparators",
+      "comparables",
+      "subtype-polymorphism"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec12-video-fa26",
+    "url": "https://www.youtube.com/watch?v=JOu6InGan-8",
+    "title": "Lecture 12 video: Midterm Practice",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "review",
+      "exams"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec12-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1KeX1rI3qB9lobAZ2VvFONYjiooPJXpDCpwLQ4F3Ov4M/edit?usp=sharing",
+    "title": "Lecture 12 slides: Midterm Practice",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "review",
+      "exams"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Lists topics on old exams that are no longer in scope."
+  },
+  {
+    "id": "61b-lec13-video-fa26",
+    "url": "https://www.youtube.com/watch?v=Qq8OdOWq2s4",
+    "title": "Lecture 13 video: Asymptotics I",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec13-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/10ogu9bJ_1b2eDHgMmhb57PApLDsP8MRrdAHsVmh49HQ/edit?usp=sharing",
+    "title": "Lecture 13 slides: Asymptotics I",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec14-video-fa26",
+    "url": "https://www.youtube.com/playlist?list=PLAVnDmsP8Bl0",
+    "title": "Lecture 14 videos (studio playlist): Disjoint Sets",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec14-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1fFuqSy-3upeeul020QhAenNPNRgME2XDbm1dkyYkPw8/edit?usp=sharing",
+    "title": "Lecture 14 slides: Data Structures 1: Disjoint Sets",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec15-video-fa26",
+    "url": "https://www.youtube.com/watch?v=hYu15Oi-7oU",
+    "title": "Lecture 15 video: Asymptotics II",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec15-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1S3Px-KO0pe0kMAFjVW3tj-Z2ps5qN5L9Pv9kIXO-tpw/edit?usp=sharing",
+    "title": "Lecture 15 slides: Asymptotics II",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec16-video-fa26",
+    "url": "https://www.youtube.com/watch?v=QgkqAXp_y2E",
+    "title": "Lecture 16 video: Asymptotics III",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec16-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1COG4kCRB4-br-o4U0Mo47D_oQvQtQ1F_zJxm0VCnYDU/edit?usp=sharing",
+    "title": "Lecture 16 slides: Asymptotics III",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lec17-video-fa26",
+    "url": "https://www.youtube.com/watch?v=IAu6d1b8xmw",
+    "title": "Lecture 17 video: Data Structures 2: ADTs, BSTs",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2026",
+    "topics": [
+      "bsts",
+      "sets",
+      "maps",
+      "extends"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Live lecture recording; the YouTube title gives only the number and date."
+  },
+  {
+    "id": "61b-lec17-slides-fa26",
+    "url": "https://docs.google.com/presentation/d/1fXetdkyyy2GUy1OCR2bovVgD607ONEXbzvy74afrwNc/edit?usp=sharing",
+    "title": "Lecture 17 slides: Data Structures 2: ADTs, BSTs",
+    "area": "cs61b",
+    "kind": "slides",
+    "term": "Fall 2026",
+    "topics": [
+      "bsts",
+      "sets",
+      "maps",
+      "extends"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Introduces the extends keyword before BSTs."
+  },
+  {
+    "id": "61b-testing-bonus-video",
+    "url": "https://www.youtube.com/watch?v=1MzbwZwos6Q",
+    "title": "Bonus video on testing philosophy",
+    "area": "cs61b",
+    "kind": "video",
+    "term": null,
+    "topics": [
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Linked with Lecture 5 in Fall 2026."
+  },
+  {
+    "id": "61b-playlist-sp26",
+    "url": "https://www.youtube.com/playlist?list=PL8FaHk7qbOD44fDmItR1wrkor8XdfUXC6",
+    "title": "Spring 2026 live lecture recordings (playlist)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Spring 2026",
+    "topics": [
+      "lectures"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lecture-code-fa26",
+    "url": "https://github.com/Berkeley-CS61B/lectureCode-fa26",
+    "title": "Fall 2026 lecture code (GitHub)",
+    "area": "cs61b",
+    "kind": "lecture",
+    "term": "Fall 2026",
+    "topics": [
+      "lecture-code"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lecture-code-sp26",
+    "url": "https://github.com/Berkeley-CS61B/lectureCode-sp26",
+    "title": "Spring 2026 lecture code (GitHub)",
+    "area": "cs61b",
+    "kind": "lecture",
+    "term": "Spring 2026",
+    "topics": [
+      "lecture-code"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-library-fa26",
+    "url": "https://github.com/Berkeley-CS61B/library-fa26",
+    "title": "Fall 2026 library JARs (GitHub)",
+    "area": "cs61b",
+    "kind": "tool",
+    "term": "Fall 2026",
+    "topics": [
+      "setup",
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Public repo with the JUnit, Truth and algs4 JARs used in class."
+  },
+  {
+    "id": "61b-skeleton-fa26",
+    "url": "https://github.com/Berkeley-CS61B/skeleton-fa26",
+    "title": "Fall 2026 starter code (GitHub)",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "setup",
+      "homework"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Public to read; graded copies go through a course-made repo after enrollment."
+  },
+  {
+    "id": "61b-disc01-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc01.pdf",
+    "title": "Discussion 1: Lists, Maps, Arrays, References",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "classes",
+      "lists",
+      "maps",
+      "arrays",
+      "references"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc01-sols-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc01-sols.pdf",
+    "title": "Discussion 1: Lists, Maps, Arrays, References (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2026",
+    "topics": [
+      "classes",
+      "lists",
+      "maps",
+      "arrays",
+      "references"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc02-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc02.pdf",
+    "title": "Discussion 2: Testing, SLLists, IntLists",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "intlists",
+      "sllists",
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc02-sols-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc02-sols.pdf",
+    "title": "Discussion 2: Testing, SLLists, IntLists (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2026",
+    "topics": [
+      "intlists",
+      "sllists",
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc03-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc03.pdf",
+    "title": "Discussion 3: SLLists, DLLists, ALists",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "sllists",
+      "dllists",
+      "alists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc03-sols-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc03-sols.pdf",
+    "title": "Discussion 3: SLLists, DLLists, ALists (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2026",
+    "topics": [
+      "sllists",
+      "dllists",
+      "alists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc04-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc04.pdf",
+    "title": "Discussion 4: Default Methods, Iterators, Equals",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "default-methods",
+      "iterators",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc04-sols-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc04-sols.pdf",
+    "title": "Discussion 4: Default Methods, Iterators, Equals (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2026",
+    "topics": [
+      "default-methods",
+      "iterators",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc05-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc05.pdf",
+    "title": "Discussion 5: Comparison, Intro to Asymptotics",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics",
+      "comparators",
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc05-sols-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc05-sols.pdf",
+    "title": "Discussion 5: Comparison, Intro to Asymptotics (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics",
+      "comparators",
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc06-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc06.pdf",
+    "title": "Discussion 6: Asymptotics II",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics",
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc06-sols-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc06-sols.pdf",
+    "title": "Discussion 6: Asymptotics II (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics",
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc07-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc07.pdf",
+    "title": "Discussion 7: BSTs, B-Trees, and LLRBs",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Fall 2026",
+    "topics": [
+      "bsts",
+      "b-trees",
+      "llrbs"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Only the BST part matches Lectures 1-17."
+  },
+  {
+    "id": "61b-disc07-sols-fa26",
+    "url": "https://fa26.datastructur.es/assets/discussions/cs61b-fa26-disc07-sols.pdf",
+    "title": "Discussion 7: BSTs, B-Trees, and LLRBs (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2026",
+    "topics": [
+      "bsts",
+      "b-trees",
+      "llrbs"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Only the BST part matches Lectures 1-17."
+  },
+  {
+    "id": "61b-disc01-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc01.pdf",
+    "title": "Discussion 1: Programming Review",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Spring 2026",
+    "topics": [
+      "python-review",
+      "intro"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Python review and a first look at Java; good first-day warm-up."
+  },
+  {
+    "id": "61b-disc01-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc01-sols.pdf",
+    "title": "Discussion 1: Programming Review (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "python-review",
+      "intro"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Python review and a first look at Java; good first-day warm-up."
+  },
+  {
+    "id": "61b-examprep02-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep02.pdf",
+    "title": "Exam-level worksheet 2: Lists, Maps, Arrays, References",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Spring 2026",
+    "topics": [
+      "references",
+      "lists",
+      "maps",
+      "arrays",
+      "static-vs-instance"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-examprep02-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep02-sols.pdf",
+    "title": "Exam-level worksheet 2: Lists, Maps, Arrays, References (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "references",
+      "lists",
+      "maps",
+      "arrays",
+      "static-vs-instance"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-examprep03-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep03.pdf",
+    "title": "Exam-level worksheet 3: Testing, IntLists, SLLists",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Spring 2026",
+    "topics": [
+      "intlists",
+      "sllists",
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The PDF header says Discussion 02; the file and topics are week 3."
+  },
+  {
+    "id": "61b-examprep03-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep03-sols.pdf",
+    "title": "Exam-level worksheet 3: Testing, IntLists, SLLists (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "intlists",
+      "sllists",
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The PDF header says Discussion 02; the file and topics are week 3."
+  },
+  {
+    "id": "61b-examprep04-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep04.pdf",
+    "title": "Exam-level worksheet 4: Linked Lists, ArrayLists, Deques, Default",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Spring 2026",
+    "topics": [
+      "dllists",
+      "alists",
+      "default-methods"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-examprep04-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep04-sols.pdf",
+    "title": "Exam-level worksheet 4: Linked Lists, ArrayLists, Deques, Default (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "dllists",
+      "alists",
+      "default-methods"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-disc05-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc05-sols.pdf",
+    "title": "Discussion 5 solutions: comparators, iterators and iterables",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "comparators",
+      "iterators"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "No blank worksheet was linked for this week."
+  },
+  {
+    "id": "61b-examprep06-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep06.pdf",
+    "title": "Exam-level worksheet 6: Asymptotics I, Disjoint Sets",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Spring 2026",
+    "topics": [
+      "asymptotics",
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-examprep06-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep06-sols.pdf",
+    "title": "Exam-level worksheet 6: Asymptotics I, Disjoint Sets (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "asymptotics",
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-examprep07-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep07.pdf",
+    "title": "Exam-level worksheet 7: Asymptotics II",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Spring 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-examprep07-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep07-sols.pdf",
+    "title": "Exam-level worksheet 7: Asymptotics II (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "asymptotics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-examprep08-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep08.pdf",
+    "title": "Exam-level worksheet 8: BSTs, 2-3 Trees, LLRBs",
+    "area": "cs61b",
+    "kind": "worksheet",
+    "term": "Spring 2026",
+    "topics": [
+      "bsts",
+      "b-trees",
+      "llrbs"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Only the BST questions match Lectures 1-17."
+  },
+  {
+    "id": "61b-examprep08-sols-sp26",
+    "url": "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep08-sols.pdf",
+    "title": "Exam-level worksheet 8: BSTs, 2-3 Trees, LLRBs (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2026",
+    "topics": [
+      "bsts",
+      "b-trees",
+      "llrbs"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Only the BST questions match Lectures 1-17."
+  },
+  {
+    "id": "61b-lab01-fa26",
+    "url": "https://fa26.datastructur.es/labs/lab01/",
+    "title": "Lab 1",
+    "area": "cs61b",
+    "kind": "lab",
+    "term": "Fall 2026",
+    "topics": [
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The exercises sit on hugcode.com, which needs a Berkeley email account."
+  },
+  {
+    "id": "61b-lab02-fa26",
+    "url": "https://fa26.datastructur.es/labs/lab02/",
+    "title": "Lab 2: Debugging",
+    "area": "cs61b",
+    "kind": "lab",
+    "term": "Fall 2026",
+    "topics": [
+      "debugging",
+      "classes",
+      "lists",
+      "maps"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lab03-fa26",
+    "url": "https://fa26.datastructur.es/labs/lab03/",
+    "title": "Lab 3: Linked Lists",
+    "area": "cs61b",
+    "kind": "lab",
+    "term": "Fall 2026",
+    "topics": [
+      "intlists",
+      "sllists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lab04-fa26",
+    "url": "https://fa26.datastructur.es/labs/lab04/",
+    "title": "Lab 4: Git",
+    "area": "cs61b",
+    "kind": "lab",
+    "term": "Fall 2026",
+    "topics": [
+      "git"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Self-checking and not submitted."
+  },
+  {
+    "id": "61b-lab05-fa26",
+    "url": "https://fa26.datastructur.es/labs/lab05/",
+    "title": "Lab 5: Comparables and Comparators",
+    "area": "cs61b",
+    "kind": "lab",
+    "term": "Fall 2026",
+    "topics": [
+      "comparators",
+      "comparables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lab06-fa26",
+    "url": "https://fa26.datastructur.es/labs/lab06/",
+    "title": "Lab 6: Disjoint Sets",
+    "area": "cs61b",
+    "kind": "lab",
+    "term": "Fall 2026",
+    "topics": [
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-lab07-fa26",
+    "url": "https://fa26.datastructur.es/labs/lab07/",
+    "title": "Lab 7: Timing Experiments",
+    "area": "cs61b",
+    "kind": "lab",
+    "term": "Fall 2026",
+    "topics": [
+      "asymptotics",
+      "resizing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-hw02-fa26",
+    "url": "https://fa26.datastructur.es/homeworks/hw02/",
+    "title": "HW02: Java Intro",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "java-basics",
+      "python-to-java"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Has a clear Python-to-Java syntax comparison. Graded in a live course; for reference on scope only."
+  },
+  {
+    "id": "61b-hw03-fa26",
+    "url": "https://fa26.datastructur.es/homeworks/hw03/",
+    "title": "HW03: IntLists",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "intlists",
+      "debugging"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Graded in a live course; for reference on scope only."
+  },
+  {
+    "id": "61b-proj0-fa26",
+    "url": "https://fa26.datastructur.es/projects/proj0/",
+    "title": "Project 0: Particle Simulator",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "classes",
+      "maps"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Graded in a live course; for reference on scope only."
+  },
+  {
+    "id": "61b-proj1a-fa26",
+    "url": "https://fa26.datastructur.es/projects/proj1/proj1a/",
+    "title": "Project 1A: Deques and Tests",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "testing",
+      "dllists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Graded in a live course; for reference on scope only."
+  },
+  {
+    "id": "61b-proj1b-fa26",
+    "url": "https://fa26.datastructur.es/projects/proj1/proj1b/",
+    "title": "Project 1B: LinkedListDeque",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "dllists",
+      "sentinels"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Graded in a live course; for reference on scope only."
+  },
+  {
+    "id": "61b-proj2-fa26",
+    "url": "https://fa26.datastructur.es/projects/proj2/",
+    "title": "Project 2: ArrayDeque61B",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "alists",
+      "resizing",
+      "iterators",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Graded in a live course; for reference on scope only."
+  },
+  {
+    "id": "61b-proj3-fa26",
+    "url": "https://fa26.datastructur.es/projects/proj3/",
+    "title": "Project 3: Percolation",
+    "area": "cs61b",
+    "kind": "homework",
+    "term": "Fall 2026",
+    "topics": [
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Graded in a live course; for reference on scope only."
+  },
+  {
+    "id": "61b-exam-mt1-fa25",
+    "url": "https://drive.google.com/file/d/1JgeEzo5QL3UxhZnQufMjTuL3LvuS7M3u/view",
+    "title": "Midterm 1, Fall 2025",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Fall 2025",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Named by the instructor as the closest match to the Fall 2026 first midterm."
+  },
+  {
+    "id": "61b-exam-mt1-fa25-sols",
+    "url": "https://drive.google.com/file/d/1UMUQrPH8VGi7Rg4Y41txtG-D2ebfFUSz/view",
+    "title": "Midterm 1, Fall 2025 (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2025",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-fa25-walkthrough",
+    "url": "https://www.youtube.com/playlist?list=PLnp31xXvnfRo9aDzuC_uhilih_h3yFf6n",
+    "title": "Midterm 1, Fall 2025 walkthrough videos (playlist)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2025",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp25",
+    "url": "https://drive.google.com/file/d/14XrrtR40_1CgEe_YySzUg7zsrS_EgqsW/view",
+    "title": "Midterm 1, Spring 2025",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Spring 2025",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Includes comparators, which were out of scope for the Fall 2026 first midterm."
+  },
+  {
+    "id": "61b-exam-mt1-sp25-sols",
+    "url": "https://drive.google.com/file/d/1qdjKy3cjzyS7QKKxq5_OAV68jZAvQDWP/view",
+    "title": "Midterm 1, Spring 2025 (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2025",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp25-walkthrough",
+    "url": "https://www.youtube.com/playlist?list=PLnp31xXvnfRoWtFaX4r_wzmJ3KX0wctGU",
+    "title": "Midterm 1, Spring 2025 walkthrough videos (playlist)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Spring 2025",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-fa24",
+    "url": "https://drive.google.com/file/d/10NunD17-SlYqwasw0WTaeGo2NkFr8EJO/view",
+    "title": "Midterm 1, Fall 2024",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Fall 2024",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Includes extends and comparators, which were out of scope for the Fall 2026 first midterm."
+  },
+  {
+    "id": "61b-exam-mt1-fa24-sols",
+    "url": "https://drive.google.com/file/d/1aPFbJ_6iF_DIxW3gjJHPBAUUh-u2QG1i/view",
+    "title": "Midterm 1, Fall 2024 (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2024",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-fa24-walkthrough",
+    "url": "https://www.youtube.com/playlist?list=PLnp31xXvnfRooW8FcOFWBN9b85G0SAbwg",
+    "title": "Midterm 1, Fall 2024 walkthrough videos (playlist)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2024",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp24",
+    "url": "https://drive.google.com/file/d/1K8oZCuc37EqWlVmrBsES52Vkh-eWmYU-/view",
+    "title": "Midterm 1, Spring 2024",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Spring 2024",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Uses extends, casting and comparators, which were out of scope for the Fall 2026 first midterm."
+  },
+  {
+    "id": "61b-exam-mt1-sp24-sols",
+    "url": "https://drive.google.com/file/d/1v7odiqpkBhEIVFoHnpfO5uzTKDROO6IP/view",
+    "title": "Midterm 1, Spring 2024 (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2024",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp24-walkthrough",
+    "url": "https://www.youtube.com/playlist?list=PLnp31xXvnfRoF48vXCeY1h0qMhoBFW_Ue",
+    "title": "Midterm 1, Spring 2024 walkthrough videos (playlist)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Spring 2024",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-fa23",
+    "url": "https://drive.google.com/file/d/1t65JX1RtaEoSyU05hi0b9i7aPMmqLrDV/view",
+    "title": "Midterm 1, Fall 2023",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Fall 2023",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Question 2 uses extends, which was out of scope for the Fall 2026 first midterm."
+  },
+  {
+    "id": "61b-exam-mt1-fa23-sols",
+    "url": "https://drive.google.com/file/d/1XJOuVk9IXIbzNlNUuVBodUEHQQYrMSDy/view",
+    "title": "Midterm 1, Fall 2023 (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Fall 2023",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-fa23-walkthrough",
+    "url": "https://www.youtube.com/playlist?list=PLnp31xXvnfRo6vm6ttPycMiKz-GyAz4Q8",
+    "title": "Midterm 1, Fall 2023 walkthrough videos (playlist)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Fall 2023",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp23",
+    "url": "https://drive.google.com/file/d/14-IEeTJsYHvK6Ogyro4xcDT8KH_KbB9A/view",
+    "title": "Midterm 1, Spring 2023",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Spring 2023",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp23-sols",
+    "url": "https://drive.google.com/file/d/1IB3II-zbgUAlYMikmeSg0c-0uNi7rSnQ/view",
+    "title": "Midterm 1, Spring 2023 (solutions)",
+    "area": "cs61b",
+    "kind": "solutions",
+    "term": "Spring 2023",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp23-walkthrough",
+    "url": "https://www.youtube.com/playlist?list=PLnp31xXvnfRrKdxnh1E0IMy8bw8aDN10D",
+    "title": "Midterm 1, Spring 2023 walkthrough videos (playlist)",
+    "area": "cs61b",
+    "kind": "video",
+    "term": "Spring 2023",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-exam-mt1-sp25-refcard",
+    "url": "https://drive.google.com/file/d/11dyvOERaz0WGWGFiKbdDqa_i6KKxLYJ7/view",
+    "title": "Midterm 1, Spring 2025 reference card",
+    "area": "cs61b",
+    "kind": "exam",
+    "term": "Spring 2025",
+    "topics": [
+      "exams",
+      "midterm-1"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "The archive says exams have shared one standard card since 2025."
+  },
+  {
+    "id": "61b-devjava-getting-started",
+    "url": "https://dev.java/learn/first-steps/first-java-code/getting-started/",
+    "title": "Getting Started with Java (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "intro",
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-basics",
+    "url": "https://dev.java/learn/language/constructs/basics/",
+    "title": "Java Language Basics (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "java-basics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-control-flow",
+    "url": "https://dev.java/learn/language/constructs/basics/controlling-flow/",
+    "title": "Control Flow Statements (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "java-basics",
+      "control-flow"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-arrays",
+    "url": "https://dev.java/learn/language/constructs/basics/arrays/",
+    "title": "Creating Arrays in Your Programs (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "arrays"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-strings",
+    "url": "https://dev.java/learn/language/constructs/numbers-strings/strings/",
+    "title": "Strings (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "strings"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-classes",
+    "url": "https://dev.java/learn/language/oop/classes-objects/",
+    "title": "Classes and Objects (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "classes"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-inheritance",
+    "url": "https://dev.java/learn/language/oop/inheritance/",
+    "title": "Inheritance (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "inheritance",
+      "extends"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-interfaces",
+    "url": "https://dev.java/learn/language/oop/interfaces/",
+    "title": "Interfaces (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "interfaces"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-generics",
+    "url": "https://dev.java/learn/language/fp/generics/",
+    "title": "Generics (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "generics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-devjava-collections",
+    "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/",
+    "title": "The Collections Framework (dev.java)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "lists",
+      "maps",
+      "sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-java25",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/index.html",
+    "title": "Java SE 25 API documentation (overview)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "java-api"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-string",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html",
+    "title": "String (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "strings"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-list",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html",
+    "title": "List (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "lists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-arraylist",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html",
+    "title": "ArrayList (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "lists",
+      "alists"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-map",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html",
+    "title": "Map (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "maps"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-hashmap",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+    "title": "HashMap (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "maps"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-iterator",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Iterator.html",
+    "title": "Iterator (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "iterators"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-iterable",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html",
+    "title": "Iterable (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "iterators"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-comparable",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html",
+    "title": "Comparable (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "comparables"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-comparator",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html",
+    "title": "Comparator (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "comparators"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-object",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html",
+    "title": "Object (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "object-methods",
+      "equals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-api-io",
+    "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IO.html",
+    "title": "IO (Java SE 25 API)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "java-basics",
+      "printing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-jep-512",
+    "url": "https://openjdk.org/jeps/512",
+    "title": "JEP 512: Compact Source Files and Instance Main Methods",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "java-basics",
+      "java-25-syntax"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Explains the void main() and IO.println style used in Lecture 1."
+  },
+  {
+    "id": "61b-junit5-guide",
+    "url": "https://docs.junit.org/5.13.4/user-guide/",
+    "title": "JUnit 5 User Guide (5.13.4)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-junit-current-guide",
+    "url": "https://docs.junit.org/current/user-guide/",
+    "title": "JUnit User Guide (current)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Redirects to version 6.1.3, the version in the Fall 2026 library folder."
+  },
+  {
+    "id": "61b-truth",
+    "url": "https://truth.dev/",
+    "title": "Truth: fluent assertions for Java and Android",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "testing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-intellij-debug-tutorial",
+    "url": "https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html",
+    "title": "Tutorial: Debug your first Java application (IntelliJ IDEA)",
+    "area": "cs61b",
+    "kind": "docs",
+    "term": null,
+    "topics": [
+      "debugging",
+      "intellij"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "61b-java-visualizer-web",
+    "url": "https://cscircles.cemc.uwaterloo.ca/java_visualize/",
+    "title": "Java Visualizer (web)",
+    "area": "cs61b",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "references",
+      "box-and-pointer"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Linked from the course Resources page; Java 25 syntax support not checked."
+  },
+  {
+    "id": "61b-java-visualizer-plugin",
+    "url": "https://plugins.jetbrains.com/plugin/11512-java-visualizer",
+    "title": "Java Visualizer plugin for IntelliJ",
+    "area": "cs61b",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "references",
+      "box-and-pointer",
+      "intellij"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "HW1 tells students to install it from inside IntelliJ."
+  },
+  {
+    "id": "61b-usfca-visualizations",
+    "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html",
+    "title": "Data Structure Visualizations (USF)",
+    "area": "cs61b",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "bsts",
+      "disjoint-sets"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Linked from the course Resources page."
+  }
+]

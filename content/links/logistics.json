@@ -1,0 +1,527 @@
+[
+  {
+    "id": "log-academic-calendar",
+    "url": "https://registrar.berkeley.edu/calendars/academic-calendar/",
+    "title": "Academic Calendar (Office of the Registrar)",
+    "area": "logistics",
+    "kind": "deadline",
+    "term": null,
+    "topics": [
+      "calendar"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-academic-calendar-2026-27-pdf",
+    "url": "https://registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf",
+    "title": "2026-27 Berkeley Academic Calendar (PDF)",
+    "area": "logistics",
+    "kind": "deadline",
+    "term": "2026-27",
+    "topics": [
+      "calendar",
+      "holidays",
+      "finals"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-enrollment-calendar",
+    "url": "https://registrar.berkeley.edu/calendars/enrollment-calendar/",
+    "title": "Enrollment Calendar (Office of the Registrar)",
+    "area": "logistics",
+    "kind": "deadline",
+    "term": null,
+    "topics": [
+      "add/drop",
+      "grading option",
+      "deadlines"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Links to the registrar's Google Calendar, which holds the Spring 2027 dates."
+  },
+  {
+    "id": "log-enrollment-calendar-view",
+    "url": "https://calendar.google.com/calendar/embed?src=c_lublpqqigfijlbc1l4rudcpi5s%40group.calendar.google.com&ctz=America%2FLos_Angeles",
+    "title": "Student Enrollment Calendar (registrar's public Google Calendar)",
+    "area": "logistics",
+    "kind": "deadline",
+    "term": "Spring 2027",
+    "topics": [
+      "add/drop",
+      "grading option",
+      "fees",
+      "waitlist"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "No sign-in needed; page forward to February 2027 for add/drop."
+  },
+  {
+    "id": "log-how-to-enroll",
+    "url": "https://registrar.berkeley.edu/enrollment/how-to-enroll-in-classes/",
+    "title": "How to Enroll in Classes",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "enrollment",
+      "add/drop",
+      "waitlist",
+      "late fees"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-registration-and-payment",
+    "url": "https://registrar.berkeley.edu/enrollment/registration-and-payment/",
+    "title": "Registration and Payment",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "registration",
+      "fees"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-final-exam-groups",
+    "url": "https://registrar.berkeley.edu/calendars/final-exam-groups/",
+    "title": "Final Exam Groups",
+    "area": "logistics",
+    "kind": "schedule",
+    "term": null,
+    "topics": [
+      "final exams"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "No Spring 2027 heading was found on the check date."
+  },
+  {
+    "id": "log-student-central",
+    "url": "https://studentcentral.berkeley.edu/",
+    "title": "Cal Student Central",
+    "area": "logistics",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "fees",
+      "financial aid",
+      "enrollment help"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Lists winter closure dates and Spring 2027 aid disbursement."
+  },
+  {
+    "id": "log-calcentral",
+    "url": "https://calcentral.berkeley.edu/",
+    "title": "CalCentral (sign-in page)",
+    "area": "logistics",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "enrollment",
+      "fees",
+      "tasks"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "CalNet sign-in needed; only the sign-in page was checked."
+  },
+  {
+    "id": "log-class-schedule",
+    "url": "https://classes.berkeley.edu/",
+    "title": "UCB Class Search",
+    "area": "logistics",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "class schedule"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-class-schedule-sp27",
+    "url": "https://classes.berkeley.edu/search/class?search=DATA%20C104&f[]=term:8589",
+    "title": "UCB Class Search filtered to Spring 2027 (example search)",
+    "area": "logistics",
+    "kind": "tool",
+    "term": "Spring 2027",
+    "topics": [
+      "class schedule"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Change the search box text; the Spring 2027 filter stays in the link."
+  },
+  {
+    "id": "log-cs-schedule-sp27",
+    "url": "https://www2.eecs.berkeley.edu/Scheduling/CS/schedule-next.html",
+    "title": "CS Spring 2027 Class Schedule",
+    "area": "logistics",
+    "kind": "schedule",
+    "term": "Spring 2027",
+    "topics": [
+      "CS classes",
+      "rooms",
+      "times"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "This address always shows the next term, so it will change later."
+  },
+  {
+    "id": "log-catalog",
+    "url": "https://undergraduate.catalog.berkeley.edu/",
+    "title": "UC Berkeley Undergraduate Catalog",
+    "area": "logistics",
+    "kind": "site",
+    "term": "2026-2027",
+    "topics": [
+      "catalog"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-cdss-advising",
+    "url": "https://cdss.berkeley.edu/advising",
+    "title": "CDSS College Advising",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "advising",
+      "CDSS"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-cdss-policies",
+    "url": "https://cdss.berkeley.edu/academics/college-degree-requirements-and-policies",
+    "title": "CDSS Undergraduate Degree Requirements and Policies",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "policies",
+      "CDSS"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-cdss-registration-enrollment",
+    "url": "https://cdss.berkeley.edu/academics/policies/registration-enrollment",
+    "title": "CDSS Registration and Enrollment (late change of schedule)",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "late add/drop",
+      "holds"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-cdss-unit-limits",
+    "url": "https://cdss.berkeley.edu/academics/policies/unit-semester-limits",
+    "title": "CDSS Unit and Semester Limits",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "units",
+      "semester limit"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-cdss-forms",
+    "url": "https://cdss.berkeley.edu/academics/forms-and-petitions",
+    "title": "CDSS Forms and Petitions",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "petitions",
+      "APR correction"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-ls-advising-enrollment",
+    "url": "https://lsadvising.berkeley.edu/progress-planning/schedule-planning-and-enrollment/enrollment-add-or-drop-course",
+    "title": "L&S Advising: Enrollment (Add or Drop a Course)",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "add/drop",
+      "waitlist"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "L&S page; CDSS students should follow CDSS advising where they differ."
+  },
+  {
+    "id": "log-eecs-cs-advising",
+    "url": "https://eecs.berkeley.edu/resources/undergrads/cs/advising/",
+    "title": "EECS Undergraduate Advising & Support",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "advising",
+      "CS major"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-eecs-cs-transfers",
+    "url": "https://eecs.berkeley.edu/resources/undergrads/cs/faq-4/",
+    "title": "Computer Science Junior Transfers",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "transfer students",
+      "CS major"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-eecs-cs-enrollment-policy",
+    "url": "https://eecs.berkeley.edu/resources/undergrads/cs/enrollment-policy/",
+    "title": "Getting into CS Classes",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "enrollment",
+      "CS classes"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-eecs-academic-misconduct",
+    "url": "https://eecs.berkeley.edu/resources/students/academic-misconduct/",
+    "title": "EECS Department Policy on Academic Misconduct",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "academic integrity"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-apr",
+    "url": "https://ceu.berkeley.edu/degree-progress-and-requirements/academic-progress-report/",
+    "title": "Academic Progress Report (Central Evaluation Unit)",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "degree progress",
+      "APR"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-dsp",
+    "url": "https://dsp.berkeley.edu/",
+    "title": "Disabled Students' Program",
+    "area": "logistics",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "accommodations"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-dsp-apply",
+    "url": "https://dsp.berkeley.edu/students/new-students/application-process",
+    "title": "DSP Application Process",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "accommodations",
+      "apply"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-slc",
+    "url": "https://slc.berkeley.edu/",
+    "title": "Student Learning Center",
+    "area": "logistics",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "tutoring"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-slc-math-stats",
+    "url": "https://slc.berkeley.edu/mathematics-and-statistics",
+    "title": "SLC Mathematics and Statistics",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "tutoring",
+      "math",
+      "statistics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-hkn-tutoring",
+    "url": "https://hkn.eecs.berkeley.edu/tutor",
+    "title": "HKN Tutoring Schedule (EECS honor society)",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "tutoring",
+      "CS"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Student-run; Spring 2027 hours not confirmed."
+  },
+  {
+    "id": "log-bcourses",
+    "url": "https://bcourses.berkeley.edu/",
+    "title": "bCourses (CalNet sign-in)",
+    "area": "logistics",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "course materials"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "CalNet sign-in needed; only the sign-in page was checked."
+  },
+  {
+    "id": "log-ed",
+    "url": "https://edstem.org/us/dashboard",
+    "title": "Ed Discussion (sign-in page)",
+    "area": "logistics",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "course forum"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Sign-in needed; only the sign-in page was checked."
+  },
+  {
+    "id": "log-datahub",
+    "url": "https://datahub.berkeley.edu/",
+    "title": "Berkeley DataHub (JupyterHub sign-in)",
+    "area": "logistics",
+    "kind": "tool",
+    "term": null,
+    "topics": [
+      "jupyter"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "CalNet sign-in needed; only the sign-in page was checked."
+  },
+  {
+    "id": "log-step",
+    "url": "https://studenttech.berkeley.edu/step",
+    "title": "Student Technology Equity Program (STEP)",
+    "area": "logistics",
+    "kind": "guide",
+    "term": null,
+    "topics": [
+      "laptop lending"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-financial-aid",
+    "url": "https://financialaid.berkeley.edu/",
+    "title": "Financial Aid & Scholarships",
+    "area": "logistics",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "financial aid"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-uhs",
+    "url": "https://uhs.berkeley.edu/",
+    "title": "University Health Services",
+    "area": "logistics",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "health"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-caps",
+    "url": "https://uhs.berkeley.edu/caps",
+    "title": "Counseling and Psychological Services (CAPS)",
+    "area": "logistics",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "counseling"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "log-basic-needs",
+    "url": "https://basicneeds.berkeley.edu/",
+    "title": "Basic Needs",
+    "area": "logistics",
+    "kind": "site",
+    "term": null,
+    "topics": [
+      "food",
+      "housing"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  }
+]

@@ -1,0 +1,492 @@
+[
+  {
+    "id": "jb-alist-resizing-1",
+    "area": "cs61b",
+    "lesson": "alist-resizing",
+    "front": "In an AList, which box does the next `addLast` use?",
+    "back": "`items[size]`. The last item is in `items[size - 1]`."
+  },
+  {
+    "id": "jb-alist-resizing-2",
+    "area": "cs61b",
+    "lesson": "alist-resizing",
+    "front": "Why does an AList need a `size` field as well as `items.length`?",
+    "back": "`items.length` counts boxes, and some of them are unused. `size` counts the items you have."
+  },
+  {
+    "id": "jb-alist-resizing-3",
+    "area": "cs61b",
+    "lesson": "alist-resizing",
+    "front": "An AList doubles when full. About how many copies do N calls to `addLast` cause in total?",
+    "back": "Fewer than 2N."
+  },
+  {
+    "id": "jb-alist-resizing-4",
+    "area": "cs61b",
+    "lesson": "alist-resizing",
+    "front": "Why set the box to `null` after `removeLast` in a generic AList?",
+    "back": "So the array doesn't keep an object alive that nobody needs any more."
+  },
+  {
+    "id": "jb-alist-resizing-5",
+    "area": "cs61b",
+    "lesson": "alist-resizing",
+    "front": "When you shift items right to make room, which end do you start from?",
+    "back": "The right end. Starting from the left overwrites items before you copy them."
+  },
+  {
+    "id": "jb-circular-arrays-1",
+    "area": "cs61b",
+    "lesson": "circular-arrays",
+    "front": "In a circular array, which box holds item `i`?",
+    "back": "`(start + i) % items.length`"
+  },
+  {
+    "id": "jb-circular-arrays-2",
+    "area": "cs61b",
+    "lesson": "circular-arrays",
+    "front": "What is `-1 % 8` in Java?",
+    "back": "-1. Python gives 7."
+  },
+  {
+    "id": "jb-circular-arrays-3",
+    "area": "cs61b",
+    "lesson": "circular-arrays",
+    "front": "How do you step one box back in a circular array without getting a negative index?",
+    "back": "`(i - 1 + items.length) % items.length`"
+  },
+  {
+    "id": "jb-circular-arrays-4",
+    "area": "cs61b",
+    "lesson": "circular-arrays",
+    "front": "Why is adding at the front fast in a circular array?",
+    "back": "Only the start index moves. No items are shifted."
+  },
+  {
+    "id": "jb-java-exceptions-1",
+    "area": "cs61b",
+    "lesson": "java-exceptions",
+    "front": "What is Java's version of Python's `raise ValueError(\"...\")`?",
+    "back": "`throw new IllegalArgumentException(\"...\");`"
+  },
+  {
+    "id": "jb-java-exceptions-2",
+    "area": "cs61b",
+    "lesson": "java-exceptions",
+    "front": "Which exception should an iterator's `next()` throw when nothing is left?",
+    "back": "`NoSuchElementException`"
+  },
+  {
+    "id": "jb-java-exceptions-3",
+    "area": "cs61b",
+    "lesson": "java-exceptions",
+    "front": "In JUnit, how do you check that a call throws an exception?",
+    "back": "`assertThrows(SomeException.class, () -> call());`"
+  },
+  {
+    "id": "jb-interfaces-1",
+    "area": "cs61b",
+    "lesson": "interfaces",
+    "front": "What does an interface contain?",
+    "back": "The methods a class promises to have. It can also have `default` methods with a body."
+  },
+  {
+    "id": "jb-interfaces-2",
+    "area": "cs61b",
+    "lesson": "interfaces",
+    "front": "Can you write `new List<String>()`?",
+    "back": "No. `List` is an interface. Use a class that implements it, such as `new ArrayList<>()`."
+  },
+  {
+    "id": "jb-interfaces-3",
+    "area": "cs61b",
+    "lesson": "interfaces",
+    "front": "What does `@Override` do?",
+    "back": "The compiler checks that you really are overriding a method, so it catches a misspelled name or a wrong parameter."
+  },
+  {
+    "id": "jb-interfaces-4",
+    "area": "cs61b",
+    "lesson": "interfaces",
+    "front": "What is a `default` method?",
+    "back": "A method with a body inside an interface. Classes get it for free and may override it."
+  },
+  {
+    "id": "jb-interfaces-5",
+    "area": "cs61b",
+    "lesson": "interfaces",
+    "front": "Why declare a variable as `List<String>` and not `ArrayList<String>`?",
+    "back": "You can switch to another kind of list by changing one line."
+  },
+  {
+    "id": "jb-static-vs-dynamic-type-1",
+    "area": "cs61b",
+    "lesson": "static-vs-dynamic-type",
+    "front": "`Bag b = new ListBag();` Which methods can you call on `b`?",
+    "back": "Only the ones that `Bag` has."
+  },
+  {
+    "id": "jb-static-vs-dynamic-type-2",
+    "area": "cs61b",
+    "lesson": "static-vs-dynamic-type",
+    "front": "`Bag b = new ListBag();` If both have a method, whose version runs?",
+    "back": "`ListBag`'s. The object's own override runs."
+  },
+  {
+    "id": "jb-static-vs-dynamic-type-3",
+    "area": "cs61b",
+    "lesson": "static-vs-dynamic-type",
+    "front": "Does a cast change the object?",
+    "back": "No. It only asks the compiler to trust you about the type."
+  },
+  {
+    "id": "jb-static-vs-dynamic-type-4",
+    "area": "cs61b",
+    "lesson": "static-vs-dynamic-type",
+    "front": "What happens when a cast is wrong at run time?",
+    "back": "`ClassCastException`"
+  },
+  {
+    "id": "jb-extends-and-super-1",
+    "area": "cs61b",
+    "lesson": "extends-and-super",
+    "front": "What is Java's version of Python's `super().__init__(x)`?",
+    "back": "`super(x);` as the first call in the constructor."
+  },
+  {
+    "id": "jb-extends-and-super-2",
+    "area": "cs61b",
+    "lesson": "extends-and-super",
+    "front": "What does a subclass get from its superclass?",
+    "back": "All its methods and fields. Private ones are there, but the subclass can't use them by name."
+  },
+  {
+    "id": "jb-extends-and-super-3",
+    "area": "cs61b",
+    "lesson": "extends-and-super",
+    "front": "What class does a class extend if you don't write `extends`?",
+    "back": "`Object`"
+  },
+  {
+    "id": "jb-comparable-and-comparator-1",
+    "area": "cs61b",
+    "lesson": "comparable-and-comparator",
+    "front": "What does `a.compareTo(b)` return when `a` comes before `b`?",
+    "back": "A negative number. It isn't always -1."
+  },
+  {
+    "id": "jb-comparable-and-comparator-2",
+    "area": "cs61b",
+    "lesson": "comparable-and-comparator",
+    "front": "`Comparable` or `Comparator`: which one is the class's own natural order?",
+    "back": "`Comparable`. A `Comparator` is a separate object with one particular order."
+  },
+  {
+    "id": "jb-comparable-and-comparator-3",
+    "area": "cs61b",
+    "lesson": "comparable-and-comparator",
+    "front": "Why not write `return a - b;` in a comparator for ints?",
+    "back": "It can overflow and give the wrong sign. Use `Integer.compare(a, b)`."
+  },
+  {
+    "id": "jb-comparable-and-comparator-4",
+    "area": "cs61b",
+    "lesson": "comparable-and-comparator",
+    "front": "How do you write \"by length, then alphabetically\" in a comparator?",
+    "back": "Compare the lengths. If the result isn't 0, return it. Otherwise return `a.compareTo(b)`."
+  },
+  {
+    "id": "jb-comparable-and-comparator-5",
+    "area": "cs61b",
+    "lesson": "comparable-and-comparator",
+    "front": "What does `<T extends Comparable<T>>` promise?",
+    "back": "That items of type `T` have `compareTo` for other `T`s."
+  },
+  {
+    "id": "jb-list-patterns-1",
+    "area": "cs61b",
+    "lesson": "list-patterns",
+    "front": "To remove a node from a singly linked list, which node do you stand on?",
+    "back": "The one before it."
+  },
+  {
+    "id": "jb-list-patterns-2",
+    "area": "cs61b",
+    "lesson": "list-patterns",
+    "front": "After you unlink `p.next`, should `p` move forward?",
+    "back": "No. The new `p.next` may have to go as well."
+  },
+  {
+    "id": "jb-list-patterns-3",
+    "area": "cs61b",
+    "lesson": "list-patterns",
+    "front": "Which list type gets item `i` in constant time?",
+    "back": "An array-backed list. A linked list has to walk."
+  },
+  {
+    "id": "jb-list-patterns-4",
+    "area": "cs61b",
+    "lesson": "list-patterns",
+    "front": "Which exception do you get from `p.next.item` when `p` is the last node?",
+    "back": "`NullPointerException`"
+  },
+  {
+    "id": "jb-reteach-list-surgery-1",
+    "area": "cs61b",
+    "lesson": "reteach-list-surgery",
+    "front": "When you insert `n` after `p`, which arrow do you set first?",
+    "back": "`n.next = p.next`. If you set `p.next` first, you lose the rest of the list."
+  },
+  {
+    "id": "jb-iterators-and-iterable-1",
+    "area": "cs61b",
+    "lesson": "iterators-and-iterable",
+    "front": "What is the difference between `Iterable` and `Iterator`?",
+    "back": "An `Iterable` can give you a new iterator. An `Iterator` hands out the items and remembers its place."
+  },
+  {
+    "id": "jb-iterators-and-iterable-2",
+    "area": "cs61b",
+    "lesson": "iterators-and-iterable",
+    "front": "Which method must an `Iterable<T>` have?",
+    "back": "`Iterator<T> iterator()`"
+  },
+  {
+    "id": "jb-iterators-and-iterable-3",
+    "area": "cs61b",
+    "lesson": "iterators-and-iterable",
+    "front": "What does `for (String s : bag)` turn into?",
+    "back": "`bag.iterator()`, then a loop that calls `hasNext()` and `next()`."
+  },
+  {
+    "id": "jb-iterators-and-iterable-4",
+    "area": "cs61b",
+    "lesson": "iterators-and-iterable",
+    "front": "What must `hasNext()` never do?",
+    "back": "Change the state of the iterator."
+  },
+  {
+    "id": "jb-object-methods-1",
+    "area": "cs61b",
+    "lesson": "object-methods",
+    "front": "What does `==` compare for two objects?",
+    "back": "Whether they are the same object, not whether their contents match."
+  },
+  {
+    "id": "jb-object-methods-2",
+    "area": "cs61b",
+    "lesson": "object-methods",
+    "front": "What is the parameter type of `equals`?",
+    "back": "`Object`. With any other type you overload it, and collections won't use your version."
+  },
+  {
+    "id": "jb-object-methods-3",
+    "area": "cs61b",
+    "lesson": "object-methods",
+    "front": "What does `o instanceof Date d` do when `o` is `null`?",
+    "back": "It is false, so you don't need a separate `null` check."
+  },
+  {
+    "id": "jb-object-methods-4",
+    "area": "cs61b",
+    "lesson": "object-methods",
+    "front": "If you override `equals`, what else should you override?",
+    "back": "`hashCode`. Equal objects must have equal hash codes."
+  },
+  {
+    "id": "jb-object-methods-5",
+    "area": "cs61b",
+    "lesson": "object-methods",
+    "front": "Which method does Java call to print an object?",
+    "back": "`toString()`, like Python's `__str__`."
+  },
+  {
+    "id": "jb-iterators-that-look-ahead-1",
+    "area": "cs61b",
+    "lesson": "iterators-that-look-ahead",
+    "front": "When does an iterator need to look ahead?",
+    "back": "When it skips items, so it can't tell from its position alone whether anything is left."
+  },
+  {
+    "id": "jb-iterators-that-look-ahead-2",
+    "area": "cs61b",
+    "lesson": "iterators-that-look-ahead",
+    "front": "In a look-ahead iterator, where do you search for the next item?",
+    "back": "Once in the constructor and once at the end of each `next()`."
+  },
+  {
+    "id": "jb-iterators-that-look-ahead-3",
+    "area": "cs61b",
+    "lesson": "iterators-that-look-ahead",
+    "front": "Why is `null` a poor sign for \"nothing left\" in a look-ahead iterator?",
+    "back": "`null` may be a real item. Keep a separate boolean or a position."
+  },
+  {
+    "id": "jb-asymptotics-counting-1",
+    "area": "cs61b",
+    "lesson": "asymptotics-counting",
+    "front": "What is the order of growth of 1 + 2 + 3 + ... + N?",
+    "back": "Θ(N²)"
+  },
+  {
+    "id": "jb-asymptotics-counting-2",
+    "area": "cs61b",
+    "lesson": "asymptotics-counting",
+    "front": "What is the order of growth of 1 + 2 + 4 + ... + N?",
+    "back": "Θ(N). The total is about 2N."
+  },
+  {
+    "id": "jb-asymptotics-counting-3",
+    "area": "cs61b",
+    "lesson": "asymptotics-counting",
+    "front": "How many times does `for (int i = 1; i < N; i *= 2)` run?",
+    "back": "About log₂ N times."
+  },
+  {
+    "id": "jb-asymptotics-counting-4",
+    "area": "cs61b",
+    "lesson": "asymptotics-counting",
+    "front": "What is the difference between Θ and O?",
+    "back": "Θ means it grows at the same rate. O means it grows no faster."
+  },
+  {
+    "id": "jb-asymptotics-counting-5",
+    "area": "cs61b",
+    "lesson": "asymptotics-counting",
+    "front": "N doubles and the time goes up 4 times. What is the likely order of growth?",
+    "back": "Θ(N²)"
+  },
+  {
+    "id": "jb-asymptotics-counting-6",
+    "area": "cs61b",
+    "lesson": "asymptotics-counting",
+    "front": "What is the \"best case\" about?",
+    "back": "The easiest input of size N. It is not about a small N."
+  },
+  {
+    "id": "jb-asymptotics-recursion-and-amortized-1",
+    "area": "cs61b",
+    "lesson": "asymptotics-recursion-and-amortized",
+    "front": "A method calls itself once on N / 2 and does constant work. What is its order of growth?",
+    "back": "Θ(log N)"
+  },
+  {
+    "id": "jb-asymptotics-recursion-and-amortized-2",
+    "area": "cs61b",
+    "lesson": "asymptotics-recursion-and-amortized",
+    "front": "A method calls itself twice on N / 2 and does N work of its own. What is its order of growth?",
+    "back": "Θ(N log N). Each of the log N levels costs N."
+  },
+  {
+    "id": "jb-asymptotics-recursion-and-amortized-3",
+    "area": "cs61b",
+    "lesson": "asymptotics-recursion-and-amortized",
+    "front": "A method calls itself twice on N - 1 and does constant work. What is its order of growth?",
+    "back": "Θ(2ᴺ)"
+  },
+  {
+    "id": "jb-asymptotics-recursion-and-amortized-4",
+    "area": "cs61b",
+    "lesson": "asymptotics-recursion-and-amortized",
+    "front": "What does it mean that `addLast` is Θ(1) amortized?",
+    "back": "Over a long run of calls the average is constant, even though one call can cost Θ(N)."
+  },
+  {
+    "id": "jb-disjoint-sets-1",
+    "area": "cs61b",
+    "lesson": "disjoint-sets",
+    "front": "In quick find, how do you check whether two items are connected?",
+    "back": "Compare their group numbers: `id[p] == id[q]`."
+  },
+  {
+    "id": "jb-disjoint-sets-2",
+    "area": "cs61b",
+    "lesson": "disjoint-sets",
+    "front": "When you connect two items in quick union, what gets linked?",
+    "back": "One item's root to the other item's root."
+  },
+  {
+    "id": "jb-disjoint-sets-3",
+    "area": "cs61b",
+    "lesson": "disjoint-sets",
+    "front": "In weighted quick union, which root goes under the other?",
+    "back": "The root of the group with fewer items."
+  },
+  {
+    "id": "jb-disjoint-sets-4",
+    "area": "cs61b",
+    "lesson": "disjoint-sets",
+    "front": "What is the greatest height of a weighted quick union tree with N items?",
+    "back": "About log₂ N"
+  },
+  {
+    "id": "jb-tree-recursion-review-1",
+    "area": "cs61b",
+    "lesson": "tree-recursion-review",
+    "front": "What is the usual base case for a method on a tree?",
+    "back": "`t == null`, the empty tree."
+  },
+  {
+    "id": "jb-tree-recursion-review-2",
+    "area": "cs61b",
+    "lesson": "tree-recursion-review",
+    "front": "Why is \"is it a leaf?\" not enough as the only base case?",
+    "back": "A node with one child would call the method on `null` and crash."
+  },
+  {
+    "id": "jb-bst-basics-1",
+    "area": "cs61b",
+    "lesson": "bst-basics",
+    "front": "What is the rule for a binary search tree?",
+    "back": "For every node, the whole left subtree is smaller and the whole right subtree is bigger."
+  },
+  {
+    "id": "jb-bst-basics-2",
+    "area": "cs61b",
+    "lesson": "bst-basics",
+    "front": "Where does a new item go in a BST?",
+    "back": "Where the search for it falls off the tree. It becomes a leaf."
+  },
+  {
+    "id": "jb-bst-basics-3",
+    "area": "cs61b",
+    "lesson": "bst-basics",
+    "front": "In what order do you visit a BST to get sorted items?",
+    "back": "Left side, node, right side."
+  },
+  {
+    "id": "jb-bst-basics-4",
+    "area": "cs61b",
+    "lesson": "bst-basics",
+    "front": "You insert N items into a BST in sorted order. What is its height?",
+    "back": "N - 1. It is one long path."
+  },
+  {
+    "id": "jb-reteach-iterators-and-trees-1",
+    "area": "cs61b",
+    "lesson": "reteach-iterators-and-trees",
+    "front": "You turn a loop into an iterator. Where does the loop's variable go?",
+    "back": "Into a field."
+  },
+  {
+    "id": "jb-reteach-iterators-and-trees-2",
+    "area": "cs61b",
+    "lesson": "reteach-iterators-and-trees",
+    "front": "A tree method needs to know the parent's item. How do you pass it?",
+    "back": "Write a helper method with an extra parameter."
+  },
+  {
+    "id": "jb-cheat-sheet-by-pattern-1",
+    "area": "cs61b",
+    "lesson": "cheat-sheet-by-pattern",
+    "front": "A problem says \"in place\" and \"no `new`\". Which pattern should you try?",
+    "back": "Move the arrows, and stand on the node before the change."
+  },
+  {
+    "id": "jb-cheat-sheet-by-pattern-2",
+    "area": "cs61b",
+    "lesson": "cheat-sheet-by-pattern",
+    "front": "A problem asks \"how many of each\". Which pattern should you try?",
+    "back": "A map from item to count."
+  }
+]

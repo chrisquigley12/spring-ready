@@ -1,0 +1,135 @@
+[
+  {
+    "id": "ivc-two-pointer-condition",
+    "area": "interview",
+    "lesson": "iv-two-pointers",
+    "front": "What must each step of a two-pointer solution do?",
+    "back": "Rule out at least one element for good."
+  },
+  {
+    "id": "ivc-two-sum-too-small",
+    "area": "interview",
+    "lesson": "iv-two-pointers",
+    "front": "With sorted input and pointers at both ends, which one moves when the sum is too small?",
+    "back": "The left one, to a larger number."
+  },
+  {
+    "id": "ivc-three-sum-cost",
+    "area": "interview",
+    "lesson": "iv-two-pointers",
+    "front": "What is the time cost of 3Sum with sorting and two pointers?",
+    "back": "O(n²): one O(n) pair search for each first number."
+  },
+  {
+    "id": "ivc-container-move",
+    "area": "interview",
+    "lesson": "iv-two-pointers",
+    "front": "In Container With Most Water, which side moves?",
+    "back": "The shorter wall. It can't do better with any closer partner."
+  },
+  {
+    "id": "ivc-window-length",
+    "area": "interview",
+    "lesson": "iv-sliding-window",
+    "front": "How long is a window from `left` to `right`, both included?",
+    "back": "`right - left + 1`"
+  },
+  {
+    "id": "ivc-window-cost",
+    "area": "interview",
+    "lesson": "iv-sliding-window",
+    "front": "Why is a sliding window O(n) with a loop inside a loop?",
+    "back": "Each end only moves forward, at most n times."
+  },
+  {
+    "id": "ivc-stock-fact",
+    "area": "interview",
+    "lesson": "iv-sliding-window",
+    "front": "What one fact do you remember while scanning prices for the best single trade?",
+    "back": "The lowest price so far."
+  },
+  {
+    "id": "ivc-invariant",
+    "area": "interview",
+    "lesson": "iv-re-solve",
+    "front": "What is an invariant of a loop?",
+    "back": "Something that stays true after every step."
+  },
+  {
+    "id": "ivc-stack-signal",
+    "area": "interview",
+    "lesson": "iv-stack",
+    "front": "Which pattern fits when each item deals with the most recent unfinished one?",
+    "back": "A stack."
+  },
+  {
+    "id": "ivc-stack-empty",
+    "area": "interview",
+    "lesson": "iv-stack",
+    "front": "What must you check before reading `stack[-1]`?",
+    "back": "That the stack isn't empty."
+  },
+  {
+    "id": "ivc-rpn-order",
+    "area": "interview",
+    "lesson": "iv-stack",
+    "front": "In reverse Polish notation, is the first value popped the left or the right operand?",
+    "back": "The right one."
+  },
+  {
+    "id": "ivc-bs-exact-loop",
+    "area": "interview",
+    "lesson": "iv-binary-search",
+    "front": "In an exact-value binary search with both ends included, what is the loop condition?",
+    "back": "`while low <= high`"
+  },
+  {
+    "id": "ivc-bs-first-yes",
+    "area": "interview",
+    "lesson": "iv-binary-search",
+    "front": "In a search for the first value that works, what do you do when `mid` works?",
+    "back": "Set `high = mid`, because `mid` may be the answer."
+  },
+  {
+    "id": "ivc-dummy-node",
+    "area": "interview",
+    "lesson": "iv-linked-lists",
+    "front": "When does a dummy node help in a linked list problem?",
+    "back": "When the first node might change or be removed."
+  },
+  {
+    "id": "ivc-fast-check",
+    "area": "interview",
+    "lesson": "iv-linked-lists",
+    "front": "What must a slow and fast loop check before `fast.next.next`?",
+    "back": "That `fast` and `fast.next` are both not `None`."
+  },
+  {
+    "id": "ivc-nth-from-end",
+    "area": "interview",
+    "lesson": "iv-linked-lists",
+    "front": "How do you find the n-th node from the end in one pass?",
+    "back": "Move two pointers with a gap of n between them."
+  },
+  {
+    "id": "ivc-tree-first-line",
+    "area": "interview",
+    "lesson": "iv-trees",
+    "front": "What should a recursive tree function check first?",
+    "back": "Whether the node is `None`."
+  },
+  {
+    "id": "ivc-tree-space",
+    "area": "interview",
+    "lesson": "iv-trees",
+    "front": "How much space do the calls of a tree recursion use?",
+    "back": "O(h), where h is the height of the tree."
+  },
+  {
+    "id": "ivc-bst-limits",
+    "area": "interview",
+    "lesson": "iv-trees",
+    "front": "Why is comparing each node with its two children not enough to validate a search tree?",
+    "back": "A deeper node can break the rule for an ancestor. Pass limits down."
+  }
+]

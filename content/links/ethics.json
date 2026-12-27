@@ -1,0 +1,288 @@
+[
+  {
+    "id": "eth-eecs-compare-majors",
+    "url": "https://eecs.berkeley.edu/academics/undergraduate/compare-majors/",
+    "title": "Undergraduate Program Comparison (EECS, ECE, CS)",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "CS BA",
+      "ethics requirement",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Says the CS major has no ethics requirement but the college requires HSDDT; dated August 5, 2025."
+  },
+  {
+    "id": "eth-cdss-degree-requirements",
+    "url": "https://cdss.berkeley.edu/academics/policies/degree-requirements",
+    "title": "CDSS Degree Requirements",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "essential skills",
+      "HSDDT",
+      "transfer students"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "eth-cdss-essential-skills-list",
+    "url": "https://docs.google.com/spreadsheets/d/1Yi3u_fffPB2_4g127U55ZRRGF0Qt1IcpRRtCQruxO_w/edit?gid=0#gid=0",
+    "title": "CDSS Essential Skills Full List (approved courses)",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "HSDDT",
+      "approved courses",
+      "statistical reasoning"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Official list linked from the CDSS degree requirements page; first tab is HSDDT."
+  },
+  {
+    "id": "eth-cdss-transfer-credit",
+    "url": "https://cdss.berkeley.edu/academics/policies/transfer-credit",
+    "title": "CDSS Transfer Credit",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "IGETC",
+      "HSDDT",
+      "transfer students"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Table shows full IGETC/Cal-GETC does not satisfy HSDDT, though a transfer course can."
+  },
+  {
+    "id": "eth-cdss-faqs-undergrads",
+    "url": "https://cdss.berkeley.edu/faqs-undergrads",
+    "title": "FAQs: Undergraduate Students in Computer Science, Data Science, and Statistics",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "essential skills",
+      "admit term"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "States which admit terms must follow CDSS rather than L&S requirements."
+  },
+  {
+    "id": "eth-catalog-cs-ba",
+    "url": "https://undergraduate.catalog.berkeley.edu/programs/A5201U",
+    "title": "Computer Science, Bachelor of Arts (Undergraduate Catalog)",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": "2026-2027",
+    "topics": [
+      "CS BA",
+      "college requirements"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Open the Requirements tab and expand all to see the Essential Skills sets."
+  },
+  {
+    "id": "eth-cs-upper-div",
+    "url": "https://eecs.berkeley.edu/resources/undergrads/cs/degree-reqs-upperdiv/",
+    "title": "CS Major Upper Division Degree Requirements",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "CS BA",
+      "upper division"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Says course number 195 does not count toward the major."
+  },
+  {
+    "id": "eth-cs-lower-div",
+    "url": "https://eecs.berkeley.edu/resources/undergrads/cs/degree-reqs-lowerdiv/",
+    "title": "CS Major Lower Division Degree Requirements",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "CS BA",
+      "lower division"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http"
+  },
+  {
+    "id": "eth-cs-tech-electives",
+    "url": "https://eecs.berkeley.edu/academics/courses/tech-electives/",
+    "title": "Technical Electives for the Computer Science Major",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "CS BA",
+      "technical electives",
+      "DATA C104"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "DATA C104 is on the pre-approved list."
+  },
+  {
+    "id": "eth-ds-hce",
+    "url": "https://cdss.berkeley.edu/dsus/academics/majorrequirements",
+    "title": "Data Science Major Requirements (Human Contexts and Ethics list)",
+    "area": "ethics",
+    "kind": "requirement",
+    "term": null,
+    "topics": [
+      "Human Contexts and Ethics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "Applies to the Data Science major, not to CS."
+  },
+  {
+    "id": "eth-cs195",
+    "url": "https://www2.eecs.berkeley.edu/Courses/CS195/",
+    "title": "CS 195. Social Implications of Computer Technology",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "CS 195",
+      "ethics"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "http",
+    "note": "1 unit, Pass/Not Pass; not on the CDSS HSDDT list."
+  },
+  {
+    "id": "eth-cs195-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-compsci-195-001-lec-001",
+    "title": "2027 Spring COMPSCI 195 001 LEC 001",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "CS 195"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Not on the CDSS HSDDT list."
+  },
+  {
+    "id": "eth-data-c104-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-data-c104-001-lec-001",
+    "title": "2027 Spring DATA C104 001 LEC 001: Human Contexts and Ethics of Data",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "DATA C104",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "On the HSDDT list; also offered as HISTORY C184D."
+  },
+  {
+    "id": "eth-cdss-60-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-cdss-60-001-lec-001",
+    "title": "2027 Spring CDSS 60 001 LEC 001: Anthropology of Science, Data, and Technology",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "CDSS 60",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Class notes say it satisfies HSDDT."
+  },
+  {
+    "id": "eth-cdss-94-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-cdss-94-002-lec-002",
+    "title": "2027 Spring CDSS 94 002 LEC 002: Computational Thinking and Social Dynamics",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "CDSS 94",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "Class notes say this section satisfies HSDDT; confirm with a CDSS advisor."
+  },
+  {
+    "id": "eth-isf-100j-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-isf-100j-001-lec-001",
+    "title": "2027 Spring ISF 100J 001 LEC 001: The Social Life of Computing",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "ISF 100J",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "On the HSDDT list."
+  },
+  {
+    "id": "eth-isf-100d-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-isf-100d-001-lec-001",
+    "title": "2027 Spring ISF 100D 001 LEC 001: Introduction to Technology, Society, and Culture",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "ISF 100D",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "On the HSDDT list."
+  },
+  {
+    "id": "eth-ls-22-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-ls-22-1-lec-1",
+    "title": "2027 Spring LS 22 1 LEC 1: Sense and Sensibility and Science",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "LS 22",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "On the HSDDT list; full with a waitlist on the check date."
+  },
+  {
+    "id": "eth-espm-c167-sp27",
+    "url": "https://classes.berkeley.edu/content/2027-spring-espm-c167-001-lec-001",
+    "title": "2027 Spring ESPM C167 001 LEC 001: Environmental Health and Development",
+    "area": "ethics",
+    "kind": "course",
+    "term": "Spring 2027",
+    "topics": [
+      "ESPM C167",
+      "HSDDT"
+    ],
+    "checkedOn": "2026-12-26",
+    "checkMethod": "browser",
+    "note": "On the HSDDT list; most seats are reserved for other majors."
+  }
+]

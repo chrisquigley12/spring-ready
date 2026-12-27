@@ -1,0 +1,492 @@
+[
+  {
+    "id": "ja-java-setup-1",
+    "area": "cs61b",
+    "lesson": "java-setup",
+    "front": "Which file do you look for when you open the practice project in IntelliJ?",
+    "back": "pom.xml. Open the folder that contains it."
+  },
+  {
+    "id": "ja-java-setup-2",
+    "area": "cs61b",
+    "lesson": "java-setup",
+    "front": "In a Maven project, which folder holds the code you write, and which holds the tests?",
+    "back": "src/main/java holds your code. src/test/java holds the tests."
+  },
+  {
+    "id": "ja-java-first-program-1",
+    "area": "cs61b",
+    "lesson": "java-first-program",
+    "front": "When does Java find a type error: before the program runs, or when it reaches that line?",
+    "back": "Before it runs, while compiling."
+  },
+  {
+    "id": "ja-java-first-program-2",
+    "area": "cs61b",
+    "lesson": "java-first-program",
+    "front": "What does Java do if a method that returns int can reach its end without a return?",
+    "back": "It refuses to compile: \"missing return statement\". Python would return None."
+  },
+  {
+    "id": "ja-java-first-program-3",
+    "area": "cs61b",
+    "lesson": "java-first-program",
+    "front": "What is the long form of Java's main method?",
+    "back": "public static void main(String[] args)"
+  },
+  {
+    "id": "ja-java-types-and-control-flow-1",
+    "area": "cs61b",
+    "lesson": "java-types-and-control-flow",
+    "front": "What is 7 / 2 in Java?",
+    "back": "3. int divided by int drops the fraction."
+  },
+  {
+    "id": "ja-java-types-and-control-flow-2",
+    "area": "cs61b",
+    "lesson": "java-types-and-control-flow",
+    "front": "What is -7 / 2 in Java, and what is -7 // 2 in Python?",
+    "back": "-3 in Java, which moves toward 0. -4 in Python, which moves down."
+  },
+  {
+    "id": "ja-java-types-and-control-flow-3",
+    "area": "cs61b",
+    "lesson": "java-types-and-control-flow",
+    "front": "What is -7 % 3 in Java?",
+    "back": "-1. The sign follows the left number. Python gives 2."
+  },
+  {
+    "id": "ja-java-types-and-control-flow-4",
+    "area": "cs61b",
+    "lesson": "java-types-and-control-flow",
+    "front": "What value does double half = 1 / 2; store?",
+    "back": "0.0. Both numbers are int, so the fraction is lost before it is stored."
+  },
+  {
+    "id": "ja-java-types-and-control-flow-5",
+    "area": "cs61b",
+    "lesson": "java-types-and-control-flow",
+    "front": "What are the three parts of a for header, in order?",
+    "back": "Start; keep going while; after each pass."
+  },
+  {
+    "id": "ja-java-types-and-control-flow-6",
+    "area": "cs61b",
+    "lesson": "java-types-and-control-flow",
+    "front": "Write range(4, -1, -1) as a Java for header.",
+    "back": "for (int i = 4; i >= 0; i -= 1)"
+  },
+  {
+    "id": "ja-java-types-and-control-flow-7",
+    "area": "cs61b",
+    "lesson": "java-types-and-control-flow",
+    "front": "How do you write Python's and, or and not in Java?",
+    "back": "&&, || and !"
+  },
+  {
+    "id": "ja-java-strings-1",
+    "area": "cs61b",
+    "lesson": "java-strings",
+    "front": "How do you get the last character of a String s?",
+    "back": "s.charAt(s.length() - 1). There are no negative positions."
+  },
+  {
+    "id": "ja-java-strings-2",
+    "area": "cs61b",
+    "lesson": "java-strings",
+    "front": "What is the difference between 'a' and \"a\" in Java?",
+    "back": "'a' is a char, one character. \"a\" is a String."
+  },
+  {
+    "id": "ja-java-strings-3",
+    "area": "cs61b",
+    "lesson": "java-strings",
+    "front": "How do you check whether two Strings hold the same text?",
+    "back": "s.equals(t)"
+  },
+  {
+    "id": "ja-java-strings-4",
+    "area": "cs61b",
+    "lesson": "java-strings",
+    "front": "What does s.indexOf(\"z\") return when there is no z in s?",
+    "back": "-1"
+  },
+  {
+    "id": "ja-java-strings-5",
+    "area": "cs61b",
+    "lesson": "java-strings",
+    "front": "What does \"a\" + 1 + 2 give in Java?",
+    "back": "\"a12\". Java joins from left to right."
+  },
+  {
+    "id": "ja-git-basics-1",
+    "area": "cs61b",
+    "lesson": "git-basics",
+    "front": "Which two commands save a snapshot of your changes, in order?",
+    "back": "git add, then git commit -m \"message\""
+  },
+  {
+    "id": "ja-git-basics-2",
+    "area": "cs61b",
+    "lesson": "git-basics",
+    "front": "Which Git command is always safe to run when you are unsure?",
+    "back": "git status. It only reports."
+  },
+  {
+    "id": "ja-git-basics-3",
+    "area": "cs61b",
+    "lesson": "git-basics",
+    "front": "What does git restore FILE do to changes you haven't staged or committed?",
+    "back": "It throws them away for good."
+  },
+  {
+    "id": "ja-java-arrays-1",
+    "area": "cs61b",
+    "lesson": "java-arrays",
+    "front": "What is in each box of new int[4] right after it is made?",
+    "back": "0"
+  },
+  {
+    "id": "ja-java-arrays-2",
+    "area": "cs61b",
+    "lesson": "java-arrays",
+    "front": "What is in each box of new String[4] right after it is made?",
+    "back": "null"
+  },
+  {
+    "id": "ja-java-arrays-3",
+    "area": "cs61b",
+    "lesson": "java-arrays",
+    "front": "How do you ask for the length of an array, a String and a List?",
+    "back": "a.length, s.length() and list.size()"
+  },
+  {
+    "id": "ja-java-arrays-4",
+    "area": "cs61b",
+    "lesson": "java-arrays",
+    "front": "Does for (int x : a) { x = 0; } change the array a?",
+    "back": "No. x is a copy of each value."
+  },
+  {
+    "id": "ja-java-arrays-5",
+    "area": "cs61b",
+    "lesson": "java-arrays",
+    "front": "Which loop condition makes sure you visit every position of a and don't go past the end?",
+    "back": "i < a.length"
+  },
+  {
+    "id": "ja-java-arrays-6",
+    "area": "cs61b",
+    "lesson": "java-arrays",
+    "front": "You need an array that holds only some values of another. What must you do before you can make it?",
+    "back": "Count how many values stay, because an array's length is fixed."
+  },
+  {
+    "id": "ja-java-lists-and-maps-1",
+    "area": "cs61b",
+    "lesson": "java-lists-and-maps",
+    "front": "How do you make an empty list of whole numbers in Java?",
+    "back": "List<Integer> list = new ArrayList<>();"
+  },
+  {
+    "id": "ja-java-lists-and-maps-2",
+    "area": "cs61b",
+    "lesson": "java-lists-and-maps",
+    "front": "Why can't you write List<int>?",
+    "back": "The type in the angle brackets must be an object type. Use Integer."
+  },
+  {
+    "id": "ja-java-lists-and-maps-3",
+    "area": "cs61b",
+    "lesson": "java-lists-and-maps",
+    "front": "What does map.get(key) return when the key is missing?",
+    "back": "null"
+  },
+  {
+    "id": "ja-java-lists-and-maps-4",
+    "area": "cs61b",
+    "lesson": "java-lists-and-maps",
+    "front": "How do you add 1 to the count stored for k in a map?",
+    "back": "map.put(k, map.get(k) + 1), once you know k is there."
+  },
+  {
+    "id": "ja-java-lists-and-maps-5",
+    "area": "cs61b",
+    "lesson": "java-lists-and-maps",
+    "front": "A map's values are lists. After map.get(k).add(x), do you have to put the list back?",
+    "back": "No. get returns an arrow to the list that is in the map."
+  },
+  {
+    "id": "ja-java-classes-1",
+    "area": "cs61b",
+    "lesson": "java-classes",
+    "front": "What is a constructor's name, and what is its return type?",
+    "back": "The name of the class. It has no return type, not even void."
+  },
+  {
+    "id": "ja-java-classes-2",
+    "area": "cs61b",
+    "lesson": "java-classes",
+    "front": "In a constructor with a parameter called size, what does size = size; do?",
+    "back": "It copies the parameter to itself. The instance variable keeps its default value. Write this.size = size."
+  },
+  {
+    "id": "ja-java-classes-3",
+    "area": "cs61b",
+    "lesson": "java-classes",
+    "front": "What does private mean on an instance variable?",
+    "back": "Only code inside the same class can use it."
+  },
+  {
+    "id": "ja-java-classes-4",
+    "area": "cs61b",
+    "lesson": "java-classes",
+    "front": "Can a Fraction method read other.top if top is private?",
+    "back": "Yes. private is per class, not per object."
+  },
+  {
+    "id": "ja-static-vs-instance-1",
+    "area": "cs61b",
+    "lesson": "static-vs-instance",
+    "front": "How many copies of a static variable are there when you have ten objects?",
+    "back": "One. It belongs to the class."
+  },
+  {
+    "id": "ja-static-vs-instance-2",
+    "area": "cs61b",
+    "lesson": "static-vs-instance",
+    "front": "Why can't a static method use an instance variable by its plain name?",
+    "back": "It has no this, so there is no object whose variable it could mean."
+  },
+  {
+    "id": "ja-static-vs-instance-3",
+    "area": "cs61b",
+    "lesson": "static-vs-instance",
+    "front": "What question helps you decide whether a method should be static?",
+    "back": "Does it make sense without one particular object? If yes, static."
+  },
+  {
+    "id": "ja-references-golden-rule-1",
+    "area": "cs61b",
+    "lesson": "references-golden-rule",
+    "front": "What does y = x copy?",
+    "back": "Whatever is in x's box: a value for a primitive, an arrow for anything else."
+  },
+  {
+    "id": "ja-references-golden-rule-2",
+    "area": "cs61b",
+    "lesson": "references-golden-rule",
+    "front": "After int[] b = a; how many arrays did that line create?",
+    "back": "None. b and a point to the same array."
+  },
+  {
+    "id": "ja-references-golden-rule-3",
+    "area": "cs61b",
+    "lesson": "references-golden-rule",
+    "front": "Can a method make its caller's variable point to a different array?",
+    "back": "No. The method has only a copy of the arrow."
+  },
+  {
+    "id": "ja-references-golden-rule-4",
+    "area": "cs61b",
+    "lesson": "references-golden-rule",
+    "front": "A method runs nums[0] = 5 on its parameter. Does the caller see it?",
+    "back": "Yes. It follows the arrow to the caller's array."
+  },
+  {
+    "id": "ja-equality-and-null-1",
+    "area": "cs61b",
+    "lesson": "equality-and-null",
+    "front": "What does == compare for two arrays or objects?",
+    "back": "Whether they are the same object, like Python's is."
+  },
+  {
+    "id": "ja-equality-and-null-2",
+    "area": "cs61b",
+    "lesson": "equality-and-null",
+    "front": "How do you check whether two int arrays hold the same values?",
+    "back": "Arrays.equals(a, b)"
+  },
+  {
+    "id": "ja-equality-and-null-3",
+    "area": "cs61b",
+    "lesson": "equality-and-null",
+    "front": "Which of these is safe when s is null: s != null && s.isEmpty(), or s.isEmpty() && s != null?",
+    "back": "The first. && stops when its left side is false."
+  },
+  {
+    "id": "ja-equality-and-null-4",
+    "area": "cs61b",
+    "lesson": "equality-and-null",
+    "front": "a is a real String and b is null. What does a.equals(b) do?",
+    "back": "It returns false. Only the thing before the dot has to exist."
+  },
+  {
+    "id": "ja-recursion-in-java-1",
+    "area": "cs61b",
+    "lesson": "recursion-in-java",
+    "front": "What are the three questions to answer before writing a recursive method?",
+    "back": "What is the smallest input and its answer? What is a smaller version? How do I finish from that answer?"
+  },
+  {
+    "id": "ja-recursion-in-java-2",
+    "area": "cs61b",
+    "lesson": "recursion-in-java",
+    "front": "What usually causes a StackOverflowError?",
+    "back": "Recursion that never reaches its base case."
+  },
+  {
+    "id": "ja-recursion-in-java-3",
+    "area": "cs61b",
+    "lesson": "recursion-in-java",
+    "front": "How do you make an array \"smaller\" for a recursive call without copying it?",
+    "back": "Pass the same array with a start position that moves."
+  },
+  {
+    "id": "ja-recursion-in-java-4",
+    "area": "cs61b",
+    "lesson": "recursion-in-java",
+    "front": "In what order do the lines after a recursive call run, compared with the lines before it?",
+    "back": "The opposite order: the deepest call finishes first."
+  },
+  {
+    "id": "ja-intlist-from-link-1",
+    "area": "cs61b",
+    "lesson": "intlist-from-link",
+    "front": "How is the empty IntList written?",
+    "back": "null"
+  },
+  {
+    "id": "ja-intlist-from-link-2",
+    "area": "cs61b",
+    "lesson": "intlist-from-link",
+    "front": "Write the loop header that visits every node of an IntList called list.",
+    "back": "for (IntList p = list; p != null; p = p.rest)"
+  },
+  {
+    "id": "ja-intlist-from-link-3",
+    "area": "cs61b",
+    "lesson": "intlist-from-link",
+    "front": "Does p = p.rest change the list?",
+    "back": "No. It moves the variable p."
+  },
+  {
+    "id": "ja-junit-test-first-1",
+    "area": "cs61b",
+    "lesson": "junit-test-first",
+    "front": "What happens to a test method if you forget @Test?",
+    "back": "It never runs, and nothing warns you."
+  },
+  {
+    "id": "ja-junit-test-first-2",
+    "area": "cs61b",
+    "lesson": "junit-test-first",
+    "front": "In assertThat(x).isEqualTo(y), which one is the value your code produced?",
+    "back": "x"
+  },
+  {
+    "id": "ja-junit-test-first-3",
+    "area": "cs61b",
+    "lesson": "junit-test-first",
+    "front": "How do you compare two double values in Truth?",
+    "back": "assertThat(x).isWithin(1e-9).of(y)"
+  },
+  {
+    "id": "ja-debugger-basics-1",
+    "area": "cs61b",
+    "lesson": "debugger-basics",
+    "front": "Does the program pause before or after the line with the breakpoint runs?",
+    "back": "Before."
+  },
+  {
+    "id": "ja-debugger-basics-2",
+    "area": "cs61b",
+    "lesson": "debugger-basics",
+    "front": "What is the difference between Step Over and Step Into?",
+    "back": "Step Over runs the whole line. Step Into goes inside the method it calls."
+  },
+  {
+    "id": "ja-intlist-mutation-1",
+    "area": "cs61b",
+    "lesson": "intlist-mutation",
+    "front": "What is a destructive method?",
+    "back": "One that changes the object it is given."
+  },
+  {
+    "id": "ja-intlist-mutation-2",
+    "area": "cs61b",
+    "lesson": "intlist-mutation",
+    "front": "Which single assignment removes the node after p?",
+    "back": "p.rest = p.rest.rest;"
+  },
+  {
+    "id": "ja-intlist-mutation-3",
+    "area": "cs61b",
+    "lesson": "intlist-mutation",
+    "front": "You want to put a node after p. Which arrow do you set first?",
+    "back": "The new node's own: added.rest = p.rest. Then p.rest = added."
+  },
+  {
+    "id": "ja-intlist-mutation-4",
+    "area": "cs61b",
+    "lesson": "intlist-mutation",
+    "front": "Why can't a void method remove the first node of an IntList?",
+    "back": "It can't move the caller's arrow to the front. It has to return the new front."
+  },
+  {
+    "id": "ja-sllist-encapsulation-1",
+    "area": "cs61b",
+    "lesson": "sllist-encapsulation",
+    "front": "What are two things a list class gives you that a bare IntList doesn't?",
+    "back": "An empty list you can call methods on, and a stored size."
+  },
+  {
+    "id": "ja-sllist-encapsulation-2",
+    "area": "cs61b",
+    "lesson": "sllist-encapsulation",
+    "front": "What is an invariant?",
+    "back": "A rule about an object that is true before and after every method call."
+  },
+  {
+    "id": "ja-sentinel-nodes-1",
+    "area": "cs61b",
+    "lesson": "sentinel-nodes",
+    "front": "In a list with a sentinel, where is the first real item?",
+    "back": "sentinel.next"
+  },
+  {
+    "id": "ja-sentinel-nodes-2",
+    "area": "cs61b",
+    "lesson": "sentinel-nodes",
+    "front": "To change the arrow that leads into some node, where do you start p in a list with a sentinel?",
+    "back": "At the sentinel, looking ahead at p.next."
+  },
+  {
+    "id": "ja-dllist-circular-sentinel-1",
+    "area": "cs61b",
+    "lesson": "dllist-circular-sentinel",
+    "front": "In an empty circular list, where do the sentinel's next and prev point?",
+    "back": "At the sentinel itself."
+  },
+  {
+    "id": "ja-dllist-circular-sentinel-2",
+    "area": "cs61b",
+    "lesson": "dllist-circular-sentinel",
+    "front": "How many assignments insert a node into a doubly linked list, and how many remove one?",
+    "back": "Four to insert, two to remove."
+  },
+  {
+    "id": "ja-dllist-circular-sentinel-3",
+    "area": "cs61b",
+    "lesson": "dllist-circular-sentinel",
+    "front": "What is the loop condition for visiting every item of a circular list?",
+    "back": "p != sentinel, starting from sentinel.next"
+  },
+  {
+    "id": "ja-java-generics-1",
+    "area": "cs61b",
+    "lesson": "java-generics",
+    "front": "In public class Box<T>, what is T?",
+    "back": "A type parameter: a blank that is filled in when someone writes Box<String>."
+  }
+]
